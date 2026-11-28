@@ -42,6 +42,11 @@ def to_json(payload: dict) -> str:
              .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
 
 
+def compact_json(payload: dict) -> str:
+    """紧凑存档：分时这类数万个数字的存档不缩进，体积约为带缩进的一半。"""
+    return json.dumps(_clean(payload), ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n"
+
+
 def archive_json(payload: dict) -> str:
     """存档用 JSON：与页面内嵌的数据相同，但带缩进便于在 GitHub 上阅读。"""
     return json.dumps(_clean(payload), ensure_ascii=False, allow_nan=False, indent=1) + "\n"

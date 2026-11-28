@@ -550,6 +550,8 @@ def test_archive_writes_payload_named_by_trade_date(tmp_path, monkeypatch):
     page = json.loads(extract_data_json(out.read_text(encoding="utf-8")))
     # 财经日历只存交易日当天的事件，其余与页面一致
     pe, ae = page.pop("eco_calendar"), data.pop("eco_calendar")
+    # 资金跷跷板不存可重算的半年序列，其余与页面一致
+    page["seesaw"] = {k: v for k, v in page["seesaw"].items() if k not in build.ARCHIVE_SEESAW_DROP}
     assert data == page
     assert ae["events"] == [e for e in pe["events"] if e["date"] == td]
     assert {k: v for k, v in ae.items() if k != "events"} == {k: v for k, v in pe.items() if k != "events"}
@@ -565,6 +567,15 @@ def test_archive_trims_eco_calendar_to_trade_date(tmp_path):
     assert got == {"today": "20261108", "start": "20260510", "status": "ok", "events": [evs[1]]}
     assert len(payload["eco_calendar"]["events"]) == 3   # 不改动页面用的 payload
     build.archive({"meta": {"trade_date": "20261106"}}, str(tmp_path / "x"))   # 没有日历也能存
+
+
+def test_archive_drops_recomputable_seesaw_series(tmp_path):
+    seesaw = {"status": "ok", "windows": {"5": {"flow_spread_pct": 1.0}}, "etf_windows": {}, "thresholds": {},
+              "baskets": {}, "timeline": {"dates": ["2026-11-27"]}, "history": [{"date": "2026-11-27"}]}
+    path = build.archive({"meta": {"trade_date": "20261127"}, "seesaw": seesaw}, str(tmp_path))
+    got = json.loads(path.read_text(encoding="utf-8"))["seesaw"]
+    assert "timeline" not in got and "history" not in got and got["windows"] == seesaw["windows"]
+    assert "timeline" in seesaw   # 不改动页面用的 payload
 
 
 def test_archive_overwrites_same_trade_date(tmp_path, monkeypatch):

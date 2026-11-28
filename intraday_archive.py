@@ -3,7 +3,7 @@ from datetime import date, datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from render import archive_json
+from render import archive_json, compact_json
 
 SH = ZoneInfo("Asia/Shanghai")
 CLOSE = "15:00"
@@ -59,20 +59,26 @@ def _atomic_write(path: Path, data: bytes) -> None:
     tmp.replace(path)
 
 
-def archive_intraday(payload: dict, directory: str | Path, *, requested_date: str,
-                     now: datetime) -> Path | None:
-    """Write a chart only for today's actual trading session, after its close."""
+def archive_intraday(payload: dict, directory: str | Path, *, now: datetime) -> Path | None:
+    """把一张已完整收盘的分时图存到它自己的交易日下。
+
+    以分时数据自带的交易日为准，不看构建请求的是哪天：CI 定时任务常晚到午夜后或周末才跑，
+    东财此时返回的仍是上一交易日的完整分时，照样存；当天 15:00 前、未来日期、演示数据或不完整的图都不存。
+    同一交易日已存过的不覆盖。
+    """
     now = now.astimezone(SH) if now.tzinfo else now.replace(tzinfo=SH)
-    trade_date = now.date().isoformat()
     meta = payload.get("meta") or {}
     intraday = payload.get("intraday")
-    if (now.time() < time(15) or meta.get("demo") or _iso_date(requested_date) != trade_date
-            or _iso_date(meta.get("trade_date")) != trade_date
-            or not isinstance(intraday, dict) or not _complete(intraday, trade_date)):
+    if meta.get("demo") or not isinstance(intraday, dict):
+        return None
+    trade_date = _iso_date((intraday.get("meta") or {}).get("trade_date"))
+    today = now.date().isoformat()
+    if (trade_date is None or trade_date > today or (trade_date == today and now.time() < time(15))
+            or not _complete(intraday, trade_date)):
         return None
     path = Path(directory) / "intraday" / f"{trade_date}.json"
     if not path.exists():
-        _atomic_write(path, archive_json(intraday).encode("utf-8"))
+        _atomic_write(path, compact_json(intraday).encode("utf-8"))
     return path
 
 
@@ -88,3 +94,13 @@ def publish_intraday(directory: str | Path, out_dir: str | Path) -> None:
     manifest = archive_json({"dates": [p.stem for p in files]}).encode("utf-8")
     _atomic_write(source / "manifest.json", manifest)
     _atomic_write(target / "manifest.json", manifest)
+
+
+def publish_daily(directory: str | Path, out_dir: str | Path) -> None:
+    """把每日存档 directory/YYYY-MM-DD.json 发布到 out_dir/history/，并写最新在前的日期清单，供页面「历史」回看。"""
+    source, target = Path(directory), Path(out_dir) / "history"
+    files = sorted((p for p in source.glob("*.json") if p.is_file() and _iso_date(p.stem) == p.stem), reverse=True)
+    if source.resolve() != target.resolve():
+        for path in files:
+            _atomic_write(target / path.name, path.read_bytes())
+    _atomic_write(target / "manifest.json", archive_json({"dates": [p.stem for p in files]}).encode("utf-8"))

@@ -96,7 +96,6 @@ def store_closed_chart(payload: dict, directory: Path = ROOT / "history") -> Non
         archive_intraday(
             {"meta": {"trade_date": day, "demo": False}, "intraday": payload},
             directory,
-            requested_date=str(day),
             now=datetime.now(SH),
         )
         publish_intraday(directory, directory.parent)

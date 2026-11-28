@@ -30,7 +30,7 @@ import metrics_seesaw as mss
 import metrics_sentiment as ms
 import metrics_value as mvl
 import store
-from intraday_archive import archive_intraday, publish_intraday
+from intraday_archive import archive_intraday, publish_daily, publish_intraday
 from render import archive_json, render
 from summary import build_conclusions, signed
 
@@ -1471,14 +1471,20 @@ def _make_sources(demo: bool):
     return TushareSource.from_env(), FredSource.from_env()
 
 
+ARCHIVE_SEESAW_DROP = ("timeline", "history")
+
+
 def archive(payload: dict, directory: str) -> Path:
     """把 payload 写成 directory/<交易日 YYYY-MM-DD>.json；先写临时文件再替换，同一交易日覆盖。
-    财经日历全量已在 data/eco_cal.json，这里只存交易日当天的事件。"""
+    财经日历全量已在 data/eco_cal.json，这里只存交易日当天的事件；资金跷跷板不存可重算的半年序列。"""
     td = payload["meta"]["trade_date"]
     eco = payload.get("eco_calendar")
     if isinstance(eco, dict):
         eco = dict(eco, events=[e for e in eco.get("events") or [] if e.get("date") == td])
         payload = dict(payload, eco_calendar=eco)
+    seesaw = payload.get("seesaw")
+    if isinstance(seesaw, dict):  # 半年时间轴与滚动历史每天都能重算，当天窗口值已写入 db/daily.csv
+        payload = dict(payload, seesaw={k: v for k, v in seesaw.items() if k not in ARCHIVE_SEESAW_DROP})
     path = Path(directory) / f"{td[:4]}-{td[4:6]}-{td[6:]}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
@@ -1551,10 +1557,11 @@ def main(argv: list[str] | None = None) -> int:
             log.warning("独立盘中分时看板写出失败（%s: %s）", type(e).__name__, _short(e))
     if args.archive and not args.demo:
         log.info("已存档 %s", archive(payload, args.archive))
-        intraday_path = archive_intraday(payload, args.archive, requested_date=date, now=now)
+        intraday_path = archive_intraday(payload, args.archive, now=now)
         if intraday_path:
             log.info("已存档分时图 %s", intraday_path)
         publish_intraday(args.archive, out_dir)
+        publish_daily(args.archive, out_dir)
     _write_db(args, payload, extras)
     ws = payload["meta"]["warnings"]
     log.info("已生成 %s（交易日 %s，demo=%s，%d 条警告）", args.out, payload["meta"]["trade_date"], args.demo, len(ws))
