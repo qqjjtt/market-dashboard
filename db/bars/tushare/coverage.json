@@ -1,0 +1,146 @@
+[
+  {
+    "trade_date": "20261106",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-11-29T11:37:24.883758+08:00",
+    "sha256": "b6c99ed0b732d9feea85796bdf9c4f8dd84d20c42d76a8520ba0948790986bd4",
+    "snapshot": "archived"
+  },
+  {
+    "trade_date": "20261109",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-11-29T11:37:25.283339+08:00",
+    "sha256": "71a443e9b16855e02ea379a60d41953e421dd9225ed68f0878db3a94e8bd8405",
+    "snapshot": "archived"
+  },
+  {
+    "trade_date": "20261110",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-11-29T11:37:25.592444+08:00",
+    "sha256": "e9259707e39737b62dfc488774a1d8e579a201e776edd49d183984de375056a8",
+    "snapshot": "archived"
+  },
+  {
+    "trade_date": "20261111",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-11-29T11:37:25.928268+08:00",
+    "sha256": "cc4ad081003242eb9a9aaad7cbde568383f4c0463e43d5f8ef4c85bc6a108adf",
+    "snapshot": "archived"
+  },
+  {
+    "trade_date": "20261112",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-11-29T11:37:26.333086+08:00",
+    "sha256": "02edaa4be22590089a0d2d08dbcffc577b68614cd3862d20d03c5925419a6f03",
+    "snapshot": "archived"
+  },
+  {
+    "trade_date": "20261113",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-11-29T11:37:26.738812+08:00",
+    "sha256": "f7606de170ed5595f71c9f2ade13b51ab7c948153e2079246b0c1b3400bbdc59",
+    "snapshot": "archived"
+  },
+  {
+    "trade_date": "20261116",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-11-29T11:37:27.062110+08:00",
+    "sha256": "913b65b0d8b41f9b9e7184aa4d7ffa65e6c20b4105990d0f46ac336f4291fab3",
+    "snapshot": "archived"
+  },
+  {
+    "trade_date": "20261117",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-11-29T11:37:27.412752+08:00",
+    "sha256": "0e83ae1bf9435b217d68314c353167a2189103e68a9f52e7ccf2918790513752",
+    "snapshot": "archived"
+  },
+  {
+    "trade_date": "20261118",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-11-29T11:37:27.785110+08:00",
+    "sha256": "2fc10e7706150241a657a3eec20f81ea4d092f18417b5a53995325af1d40083d",
+    "snapshot": "archived"
+  },
+  {
+    "trade_date": "20261119",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-11-29T11:37:28.075635+08:00",
+    "sha256": "467623b386c214f5c2f3fb803926d38ce1e3465c400ca2063936a6bacbc3991b",
+    "snapshot": "archived"
+  },
+  {
+    "trade_date": "20261120",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-11-29T11:37:28.447576+08:00",
+    "sha256": "24e9f8d246767318c71c50dc75aa21bbfc002986de166be4bbf636523687c271",
+    "snapshot": "archived"
+  },
+  {
+    "trade_date": "20261123",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-11-29T11:37:28.833881+08:00",
+    "sha256": "36276b80d1b8702cee88d10c86bf2539bfa208f28b1533a93228b49165ea2469",
+    "snapshot": "archived"
+  },
+  {
+    "trade_date": "20261124",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-11-29T11:37:29.123773+08:00",
+    "sha256": "bdbdf25cc4942279680f2bdb6366997d21fae5af75fc5608da296dbb25ff0812",
+    "snapshot": "archived"
+  },
+  {
+    "trade_date": "20261125",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-11-29T11:37:29.541838+08:00",
+    "sha256": "735888f8f33ffc70777a013b36d659f49ef4b9d0e7efa06172e891dd4ec8eaba",
+    "snapshot": "archived"
+  },
+  {
+    "trade_date": "20261126",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-11-29T11:37:29.887371+08:00",
+    "sha256": "aeeee738b9591758d1ebd9be129c9dddaaf55564f0a3b53d79bf97bcde8ad6ca",
+    "snapshot": "archived"
+  },
+  {
+    "trade_date": "20261127",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-11-29T11:36:49.909107+08:00",
+    "sha256": "7edd800fe77d11b0bc158463fba69648151b234e26245d53f0f67122bd889aa9",
+    "snapshot": "archived"
+  }
+]
