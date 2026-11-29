@@ -108,6 +108,7 @@ def fallback_intraday(intraday, directory: str | Path, *, now: datetime):
         if isinstance(old, dict) and _complete(old, day):
             old_meta = old.setdefault("meta", {})
             old_meta["archived"] = True
+            old_meta["live_diag"] = meta.get("diag")  # 保留本次实时取数为何失败
             old_meta["source"] = f"{old_meta.get('source') or '存档'} · 存档"
             return old
     return intraday

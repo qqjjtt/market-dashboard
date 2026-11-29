@@ -353,15 +353,24 @@ def fetch_yahoo_intraday(code: str, http_get=_http_get) -> dict | None:
     sym = to_yahoo_sym(code)
     if not sym:
         return None
-    for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
+    for attempt, host in enumerate(("query1.finance.yahoo.com", "query2.finance.yahoo.com",
+                                    "query1.finance.yahoo.com")):
+        if attempt:
+            time.sleep(1.5 * attempt)  # 云主机常被 Yahoo 限流（429），稍等再换域名重试
         try:
             res = _parse_yahoo_intraday(http_get(
                 f"https://{host}/v8/finance/chart/{sym}?interval=1m&range=1d", timeout=8))
             if res:
                 return res
-        except Exception:  # noqa: BLE001
+            _YAHOO_ERRORS["empty"] = _YAHOO_ERRORS.get("empty", 0) + 1
+        except Exception as e:  # noqa: BLE001
+            key = f"{type(e).__name__} {getattr(e, 'code', '') or ''}".strip()
+            _YAHOO_ERRORS[key] = _YAHOO_ERRORS.get(key, 0) + 1
             continue
     return None
+
+
+_YAHOO_ERRORS: dict[str, int] = {}  # 诊断用：构建机上 Yahoo 失败的原因计数，写进 meta.diag
 
 
 def fetch_symbol_intraday(code: str, http_get=_http_get, prefer: str = "em") -> dict | None:
@@ -729,7 +738,9 @@ def collect_intraday_payload(http_get=_http_get, now: datetime | None = None, to
                 pass
         # 国内三源都没取到的（典型是境外 CI），再用 Yahoo 补一遍
         missing = [code for code in intraday_targets if code not in intraday_map]
+        diag = {"missing_domestic": len(missing)}
         if missing:
+            _YAHOO_ERRORS.clear()
             fut_yh = {ex.submit(fetch_yahoo_intraday, code, http_get): code for code in missing}
             for fut, code in fut_yh.items():
                 try:
@@ -738,8 +749,10 @@ def collect_intraday_payload(http_get=_http_get, now: datetime | None = None, to
                         intraday_map[code] = res
                 except Exception:  # noqa: BLE001
                     pass
-            log.info("分时：国内源缺 %d 只，Yahoo 补到 %d 只", len(missing),
-                     sum(1 for c in missing if c in intraday_map))
+            diag["yahoo_filled"] = sum(1 for c in missing if c in intraday_map)
+            diag["yahoo_errors"] = dict(_YAHOO_ERRORS)
+            log.info("分时：国内源缺 %d 只，Yahoo 补到 %d 只，失败 %s", len(missing),
+                     diag["yahoo_filled"], diag["yahoo_errors"])
         try:
             vol_curve = fut_vol.result(timeout=12)
         except Exception:  # noqa: BLE001
@@ -871,6 +884,7 @@ def collect_intraday_payload(http_get=_http_get, now: datetime | None = None, to
             "up_stocks": up_stocks if up_stocks > 0 else None,
             "down_stocks": down_stocks if down_stocks > 0 else None,
             "source": "/".join(sorted(sources_used)) if sources_used else "无分时数据",
+            "diag": diag,
         },
         "grid": MINUTE_GRID,
         "volume": vol_curve,
