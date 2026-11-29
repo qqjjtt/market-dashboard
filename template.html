@@ -52,6 +52,12 @@
   nav a { flex: none; padding: 8px 14px 10px; color: var(--muted); text-decoration: none; font-weight: 550; font-size: 15px;
           border-bottom: 2px solid transparent; white-space: nowrap; }
   nav a:hover { color: var(--ink); }
+  nav a { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  nav.reordering a { cursor: grabbing; }
+  nav a.dragging { color: var(--ink); background: var(--surface); border-radius: 8px 8px 0 0; box-shadow: 0 2px 10px rgba(31, 43, 77, .14); }
+  nav .nav-reset { flex: none; align-self: center; margin-left: 4px; width: 28px; height: 28px; border: 0; border-radius: 50%;
+                   background: transparent; color: var(--muted); font: inherit; font-size: 16px; cursor: pointer; }
+  nav .nav-reset:hover { background: var(--surface); color: var(--ink); }
   nav a.on { color: var(--ink); border-bottom-color: var(--ink); }
   nav a .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-left: 6px; vertical-align: 2px; background: var(--tone, var(--muted)); }
 
@@ -3354,6 +3360,87 @@ function navReveal(key) {
   }
   navEdges();
 }
+/* ================= 标签可拖动排序：鼠标按住拖、手机长按后拖；顺序存在本机浏览器 ================= */
+var NAV_KEY = "dashboard-nav-order";
+function navOrder() {
+  try { var o = JSON.parse(localStorage.getItem(NAV_KEY) || "null"); return Array.isArray(o) ? o : null; } catch (e) { return null; }
+}
+function saveNavOrder(keys) {
+  try { if (keys) localStorage.setItem(NAV_KEY, JSON.stringify(keys)); else localStorage.removeItem(NAV_KEY); } catch (e) { /* 隐私模式等：只是不记住 */ }
+}
+function buildNav(nav) {
+  var order = navOrder() || [], rank = {};
+  order.forEach(function (k, i) { rank[k] = i; });
+  var pages = PAGES.slice().sort(function (a, b) {      /* 存过的按存的顺序，新加的页面排在后面保持原序 */
+    var ra = a.key in rank ? rank[a.key] : 1000 + PAGES.indexOf(a), rb = b.key in rank ? rank[b.key] : 1000 + PAGES.indexOf(b);
+    return ra - rb;
+  });
+  nav.textContent = "";
+  pages.forEach(function (x) {
+    var a = el("a", null, x.name);
+    a.href = "#" + x.key; a.dataset.key = x.key; a.draggable = false;
+    if (concl[x.key]) { var d = el("span", "dot"); d.style.setProperty("--tone", TONE_COLOR[concl[x.key].tone] || C.muted); a.appendChild(d); }
+    nav.appendChild(a);
+  });
+  var custom = pages.some(function (x, i) { return x !== PAGES[i]; });
+  if (custom) {
+    var r = el("button", "nav-reset", "↺");
+    r.type = "button"; r.title = "恢复默认顺序"; r.setAttribute("aria-label", "恢复标签默认顺序");
+    r.addEventListener("click", function () { saveNavOrder(null); buildNav(nav); route(); });
+    nav.appendChild(r);
+  }
+}
+function navDrag(nav) {
+  var drag = null, timer = null, swallowClick = false;
+  function begin(st) {
+    st.active = true;
+    st.a.classList.add("dragging"); nav.classList.add("reordering");
+    try { nav.setPointerCapture(st.id); } catch (e) { /* ignore */ }
+    if (st.touch && navigator.vibrate) navigator.vibrate(10);
+  }
+  nav.addEventListener("pointerdown", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[data-key]");
+    if (!a || ev.button > 0) return;
+    var st = { a: a, x: ev.clientX, y: ev.clientY, id: ev.pointerId, active: false, touch: ev.pointerType !== "mouse" };
+    drag = st;
+    if (st.touch) { clearTimeout(timer); timer = setTimeout(function () { if (drag === st) begin(st); }, 350); }
+  });
+  nav.addEventListener("pointermove", function (ev) {
+    if (!drag || ev.pointerId !== drag.id) return;
+    if (!drag.active) {
+      var moved = Math.abs(ev.clientX - drag.x) > 6 || Math.abs(ev.clientY - drag.y) > 6;
+      if (drag.touch) { if (moved) { clearTimeout(timer); drag = null; } return; }   /* 手机上没长按就滑：照常横向滚动 */
+      if (!moved) return;
+      begin(drag);
+    }
+    ev.preventDefault();
+    var x = ev.clientX;
+    Array.prototype.forEach.call(nav.querySelectorAll("a[data-key]"), function (b) {
+      if (b === drag.a) return;
+      var r = b.getBoundingClientRect();
+      if (x > r.left && x < r.right) nav.insertBefore(drag.a, x < r.left + r.width / 2 ? b : b.nextSibling);
+    });
+    var nr = nav.getBoundingClientRect();
+    if (x < nr.left + 32) nav.scrollLeft -= 10; else if (x > nr.right - 32) nav.scrollLeft += 10;
+  });
+  function finish() {
+    clearTimeout(timer);
+    var st = drag; drag = null;
+    if (!st || !st.active) return;
+    st.a.classList.remove("dragging"); nav.classList.remove("reordering");
+    swallowClick = true; setTimeout(function () { swallowClick = false; }, 300);
+    var keys = Array.prototype.map.call(nav.querySelectorAll("a[data-key]"), function (a) { return a.dataset.key; });
+    var isDefault = keys.every(function (k, i) { return PAGES[i] && PAGES[i].key === k; });
+    saveNavOrder(isDefault ? null : keys);
+    buildNav(nav); route();
+  }
+  nav.addEventListener("pointerup", finish);
+  nav.addEventListener("pointercancel", finish);
+  nav.addEventListener("click", function (ev) { if (swallowClick) { ev.preventDefault(); ev.stopPropagation(); swallowClick = false; } }, true);
+  nav.addEventListener("touchmove", function (ev) { if (drag && drag.active) ev.preventDefault(); }, { passive: false });
+  nav.addEventListener("contextmenu", function (ev) { if (drag) ev.preventDefault(); });
+  nav.addEventListener("dragstart", function (ev) { ev.preventDefault(); });
+}
 function route() {
   var key = (location.hash || "#home").slice(1);
   var page = PAGES.filter(function (x) { return x.key === key; })[0] || PAGES[0];
@@ -3410,12 +3497,8 @@ function bootPage() {
   if (m.demo) document.getElementById("demo-banner").style.display = "block";
   document.getElementById("meta").textContent = "交易日 " + (fmtDay(m.trade_date) || DASH) + " · " + (m.generated_at || DASH) + " 更新";
   var nav = document.getElementById("nav");
-  PAGES.forEach(function (x) {
-    var a = el("a", null, x.name);
-    a.href = "#" + x.key; a.dataset.key = x.key;
-    if (concl[x.key]) { var d = el("span", "dot"); d.style.setProperty("--tone", TONE_COLOR[concl[x.key].tone] || C.muted); a.appendChild(d); }
-    nav.appendChild(a);
-  });
+  buildNav(nav);
+  navDrag(nav);
   guard(document.getElementById("foot"), renderFooter);
   nav.addEventListener("scroll", navEdges, { passive: true });
   window.addEventListener("resize", navEdges);
