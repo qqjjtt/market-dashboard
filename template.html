@@ -434,27 +434,6 @@
   .ecal .ecal-ev .l { font-weight: 550; overflow-wrap: anywhere; }
   .ecal .ecal-ev .v { grid-column: 2 / -1; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .ecal .ecal-ev .v b { color: var(--ink); font-weight: 650; }
-  .earn { margin-top: 22px; }
-  .earn .earn-card { padding: 6px 16px 10px; }
-  .earn .earn-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 6px; }
-  .earn .earn-tabs button { border: 1px solid var(--hair); background: transparent; color: var(--muted); border-radius: 999px;
-                            padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
-  .earn .earn-tabs button.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-  .earn .earn-day { padding: 10px 0 2px; border-top: 1px solid var(--hair); }
-  .earn .earn-day:first-of-type { border-top: 0; }
-  .earn .earn-dt { font-weight: 650; font-size: 13.5px; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
-  .earn .earn-dt span { color: var(--muted); font-weight: 400; margin-left: 6px; }
-  .earn .earn-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 2px 8px; padding: 5px 0; font-size: 14px; }
-  .earn .earn-row .nm { font-weight: 550; overflow-wrap: anywhere; }
-  .earn .earn-row .nm small { color: var(--muted); font-weight: 400; margin-left: 6px; font-size: 12px; }
-  .earn .earn-row .v { color: var(--muted); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .earn .earn-row .v b { color: var(--ink); font-weight: 650; }
-  .earn .earn-empty { color: var(--muted); font-size: 13.5px; padding: 14px 0 8px; }
-  @media (max-width: 560px) {
-    .earn .earn-card { padding: 4px 10px 8px; }
-    .earn .earn-row { grid-template-columns: auto minmax(0, 1fr); }
-    .earn .earn-row .v { grid-column: 2; text-align: left; white-space: normal; }
-  }
   @media (max-width: 560px) {
     .ecal .ecal-card { padding: 12px 8px 10px; }
     .ecal .ecal-head { padding: 0 4px; }
@@ -2504,74 +2483,6 @@ function ecalDayTitle(d) {                          /* "20261113" -> "11月13日
 }
 function ecalText(v) { return v === null || v === undefined || v === "" ? DASH : String(v); }
 
-/* ================= 财报日历（美股大市值 Nasdaq + A 股前 100 大市值披露日） ================= */
-var EARN_NOTE = "美股：Nasdaq 财报日程，市值 500 亿美元以上，时间为美东口径（盘前/盘后）；A 股：总市值前 100 的定期报告预约/实际披露日（tushare）。";
-function renderEarnings(p) {
-  var E = DATA.earnings_calendar || {};
-  if (E.status === "off") return;
-  var evs = (Array.isArray(E.events) ? E.events : []).filter(function (e) {
-    return e && typeof e.date === "string" && /^\d{8}$/.test(e.date) && (e.region === "cn" || e.region === "us");
-  });
-  var box = el("div", "earn");
-  p.appendChild(box);
-  secTitle(box, "财报日历", "美股大市值 · A 股前 100 大市值");
-  if (E.status === "stale" || E.status === "partial") box.appendChild(el("div", "note", "部分日期本次未能刷新，显示的是存档数据"));
-  var today = typeof E.today === "string" && /^\d{8}$/.test(E.today) ? E.today : null;
-  if (!today) { var n = new Date(); today = n.getFullYear() + ecalPad(n.getMonth() + 1) + ecalPad(n.getDate()); }
-  var card = el("div", "card earn-card"), tabs = el("div", "earn-tabs"), list = el("div");
-  var modes = [["up", "即将发布"], ["past", "近两周已发布"]], mode = "up", region = "all";
-  var regions = [["all", "全部"], ["us", "美股"], ["cn", "A 股"]];
-  var btns = [];
-  function mkBtn(text, on) { var b = el("button", null, text); b.type = "button"; b.addEventListener("click", on); tabs.appendChild(b); btns.push(b); return b; }
-  modes.forEach(function (m) { m.btn = mkBtn(m[1], function () { mode = m[0]; draw(); }); });
-  regions.forEach(function (r) { r.btn = mkBtn(r[1], function () { region = r[0]; draw(); }); });
-  regions[0].btn.style.marginLeft = "auto";
-  add(card, tabs, list);
-  add(box, card, el("p", "ecal-foot", EARN_NOTE));
-  function wd(key) { var d = new Date(+key.slice(0, 4), +key.slice(4, 6) - 1, +key.slice(6, 8)); return "周" + "日一二三四五六"[d.getDay()]; }
-  function num(v, dp) { return isNum(v) ? Number(v).toFixed(dp) : DASH; }
-  function row(e) {
-    var r = el("div", "earn-row"), nm = el("span", "nm", e.name || e.code), v = el("span", "v");
-    nm.appendChild(el("small", null, e.code + (e.time ? " · " + e.time : "")));
-    if (e.region === "us") {
-      if (isNum(e.eps)) {
-        add(v, document.createTextNode("EPS "), el("b", null, num(e.eps, 2)), document.createTextNode(" / 预期 " + num(e.eps_fore, 2)));
-        if (isNum(e.surprise)) { var s = el("b", null, " " + fmtSigned(e.surprise, 1) + "%"); s.style.color = e.surprise >= 0 ? C.up : C.down; v.appendChild(s); }
-      } else v.appendChild(document.createTextNode("预期 EPS " + num(e.eps_fore, 2) + (e.period ? " · " + e.period : "")));
-    } else {
-      add(v, document.createTextNode((e.period || "") + " · "), el("b", null, e.status || "预约"));
-    }
-    add(r, badge(e.region === "cn" ? "A" : "美", "gray"), nm, v);
-    return r;
-  }
-  function draw() {
-    modes.forEach(function (m) { m.btn.classList.toggle("on", m[0] === mode); });
-    regions.forEach(function (r) { r.btn.classList.toggle("on", r[0] === region); });
-    list.textContent = "";
-    var pick = evs.filter(function (e) {
-      return (region === "all" || e.region === region) && (mode === "up" ? e.date >= today : e.date < today);
-    });
-    if (mode === "past") pick.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
-    if (!pick.length) {
-      var msg = mode === "up" ? "未来 45 天暂无" : "近两周没有";
-      msg += region === "cn" ? " A 股大市值公司的定期报告披露。年报预约时间表一般 12 月下旬起陆续公布，届时自动出现。" : "大市值公司财报。";
-      list.appendChild(el("div", "earn-empty", msg));
-      return;
-    }
-    var day = null, grp = null;
-    pick.forEach(function (e) {
-      if (e.date !== day) {
-        day = e.date; grp = el("div", "earn-day");
-        var dt = el("div", "earn-dt", +e.date.slice(4, 6) + "月" + +e.date.slice(6, 8) + "日");
-        dt.appendChild(el("span", null, wd(e.date) + (e.date === today ? " · 今天" : "")));
-        grp.appendChild(dt); list.appendChild(grp);
-      }
-      grp.appendChild(row(e));
-    });
-  }
-  draw();
-}
-
 function renderCalendar(p) {
   var E = DATA.eco_calendar || {};
   var evs = (Array.isArray(E.events) ? E.events : []).filter(function (e) {
@@ -3425,7 +3336,7 @@ var PAGES = [
   { key: "retail", name: "散户情绪", render: renderRetail },
   { key: "limit", name: "涨停地图", render: renderLimit },
   { key: "value", name: "估值·筹码", render: renderValue },
-  { key: "calendar", name: "日历", render: function (p) { renderCalendar(p); guard(p, renderEarnings); } }
+  { key: "calendar", name: "日历", render: renderCalendar }
 ];
 var rendered = {};
 /* 窄屏标签栏横向滚动：当前标签滚进视野，并按两侧是否还有标签加渐隐提示。 */

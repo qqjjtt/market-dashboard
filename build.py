@@ -22,7 +22,6 @@ import numpy as np
 import pandas as pd
 
 import config
-import earnings_calendar
 import econ_calendar
 import expiry
 import metrics_etf as me
@@ -627,16 +626,6 @@ def _eco_calendar(c: Ctx) -> dict:
         status = "stale" if (had_store or events) else "failed"
     c.shared["eco_events"] = events
     return {"today": today, "start": start, "events": events, "status": status}
-
-
-def _earnings_calendar(c: Ctx) -> dict:
-    """财报日历：美股大市值（Nasdaq）+ A 股前 100 大市值定期报告披露日。存档与财经日历放在同一目录。"""
-    pro = getattr(c.src, "pro", None)
-    if not c.eco_path or c.demo or pro is None:   # 演示数据、测试用的假数据源：不联网、不写存档
-        return {"events": [], "status": "off"}
-    path = Path(c.eco_path).with_name("earnings_cal.json")
-    return earnings_calendar.build(path, now=c.now.astimezone(SH), pro=pro,
-                                   trade_date=c.D, names=c.names)
 
 
 def _liquidity_index(c: Ctx) -> dict:
@@ -1424,7 +1413,6 @@ def _collect(src, fred, date, round_start, demo, now, eco_path=None, db_dir=None
     liquidity = _safe("流动性", lambda: _liquidity(c), lambda: {
         "domestic": [], "macro": [], "external": [],
         "vote": ml.liquidity_vote(None, None, None, None), "rate_expect": ml.rate_expectation(None, None)})
-    earnings = _safe("财报日历", lambda: _earnings_calendar(c), lambda: {"events": [], "status": "failed"})
     li = _safe("流动性指数", lambda: _liquidity_index(c), lambda: _empty_gauge(D))
     calendar = _safe("到期日提醒", lambda: _calendar(c), lambda: {"today": [], "upcoming": []})
     sector = _safe("板块资金流向", lambda: _sector_flow(c), _sector_default)
@@ -1457,7 +1445,6 @@ def _collect(src, fred, date, round_start, demo, now, eco_path=None, db_dir=None
         "liquidity_index": li,
         "calendar": calendar,
         "eco_calendar": eco,
-        "earnings_calendar": earnings,
         "policy_ops": policy,
         "news": news,
         "sector_flow": sector,

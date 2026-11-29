@@ -15,7 +15,6 @@ on:
     paths-ignore:
       - "history/**"
       - "data/eco_cal.json"
-      - "data/earnings_cal.json"
       - "db/**"  # 历史数据库的存档提交同样不重建
       - "docs/**"
       - "**.md"
@@ -98,7 +97,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add history
-          for p in data/eco_cal.json data/earnings_cal.json db; do if [ -e "$p" ]; then git add "$p"; fi; done  # 日历存档、历史库还不存在时跳过
+          for p in data/eco_cal.json db; do if [ -e "$p" ]; then git add "$p"; fi; done  # 日历存档、历史库还不存在时跳过
           if git diff --cached --quiet; then echo "存档无变化"; exit 0; fi
           git commit -q -m "data: 存档 $(git diff --cached --name-only | xargs -n1 basename | sed 's/\.json$//' | paste -sd ' ' -)"
           git pull -q --rebase origin main
