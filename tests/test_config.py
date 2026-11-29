@@ -25,7 +25,8 @@ def test_workflow_schedule():
     assert text.index('test "$STATUS"') < text.index("git add history") < text.index("actions/upload-pages-artifact")
     add_lines = [l for l in text.splitlines() if "git add" in l]
     assert any(l.strip() == "git add history" for l in add_lines)
-    assert 'for p in data/eco_cal.json db; do' in text    # 日历存档与历史库只在文件存在时才加入
+    assert 'for p in data/eco_cal.json data/earnings_cal.json db; do' in text    # 日历存档与历史库只在文件存在时才加入
+    assert '- "data/earnings_cal.json"' in text           # 财报日历存档提交不重建
     assert '- "db/**"' in text                            # 只提交 db 的存档不重建
 
 
