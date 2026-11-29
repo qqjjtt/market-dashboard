@@ -1,0 +1,10632 @@
+{
+"days": [
+{
+"v": 1,
+"date": "20260828",
+"date_fmt": "2026-08-28",
+"date_md": "8/28",
+"up_count": 82,
+"multi_count": 18,
+"max_board": 7,
+"leaders": [
+{
+"ts_code": "000017.SZ",
+"name": "深中华A",
+"primary_concept": "黄金",
+"sw_l2": "饰品"
+}
+],
+"concept": [
+{
+"name": "黄金",
+"up": 2,
+"multi": 2,
+"max": 7,
+"stocks": [
+{
+"ts_code": "000017.SZ",
+"name": "深中华A",
+"board": 7
+},
+{
+"ts_code": "603900.SH",
+"name": "莱绅通灵",
+"board": 2
+}
+]
+},
+{
+"name": "实控人变更",
+"up": 1,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002084.SZ",
+"name": "海鸥住工",
+"board": 5
+}
+]
+},
+{
+"name": "农业",
+"up": 15,
+"multi": 3,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600371.SH",
+"name": "万向德农",
+"board": 4
+},
+{
+"ts_code": "002942.SZ",
+"name": "新农股份",
+"board": 3
+},
+{
+"ts_code": "600540.SH",
+"name": "新赛股份",
+"board": 2
+}
+]
+},
+{
+"name": "医药",
+"up": 5,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002742.SZ",
+"name": "冀衡医药",
+"board": 4
+},
+{
+"ts_code": "600479.SH",
+"name": "千金药业",
+"board": 3
+}
+]
+},
+{
+"name": "消费电子",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002855.SZ",
+"name": "捷荣技术",
+"board": 4
+}
+]
+}
+],
+"sw": [
+{
+"name": "饰品",
+"up": 2,
+"multi": 2,
+"max": 7,
+"stocks": [
+{
+"ts_code": "000017.SZ",
+"name": "深中华A",
+"board": 7
+},
+{
+"ts_code": "603900.SH",
+"name": "莱绅通灵",
+"board": 2
+}
+]
+},
+{
+"name": "家居用品",
+"up": 3,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002084.SZ",
+"name": "海鸥住工",
+"board": 5
+}
+]
+},
+{
+"name": "种植业",
+"up": 3,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600371.SH",
+"name": "万向德农",
+"board": 4
+},
+{
+"ts_code": "600540.SH",
+"name": "新赛股份",
+"board": 2
+}
+]
+},
+{
+"name": "化学制药",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002742.SZ",
+"name": "冀衡医药",
+"board": 4
+}
+]
+},
+{
+"name": "消费电子",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002855.SZ",
+"name": "捷荣技术",
+"board": 4
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260831",
+"date_fmt": "2026-08-31",
+"date_md": "8/31",
+"up_count": 88,
+"multi_count": 18,
+"max_board": 6,
+"leaders": [
+{
+"ts_code": "002084.SZ",
+"name": "海鸥住工",
+"primary_concept": "实控人变更",
+"sw_l2": "家居用品"
+}
+],
+"concept": [
+{
+"name": "实控人变更",
+"up": 1,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "002084.SZ",
+"name": "海鸥住工",
+"board": 6
+}
+]
+},
+{
+"name": "农业",
+"up": 5,
+"multi": 5,
+"max": 5,
+"stocks": [
+{
+"ts_code": "600371.SH",
+"name": "万向德农",
+"board": 5
+},
+{
+"ts_code": "600540.SH",
+"name": "新赛股份",
+"board": 3
+},
+{
+"ts_code": "002679.SZ",
+"name": "福建金森",
+"board": 2
+},
+{
+"ts_code": "600227.SH",
+"name": "赤天化",
+"board": 2
+}
+]
+},
+{
+"name": "消费电子",
+"up": 2,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002855.SZ",
+"name": "捷荣技术",
+"board": 5
+}
+]
+},
+{
+"name": "证券",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000712.SZ",
+"name": "锦龙股份",
+"board": 4
+}
+]
+},
+{
+"name": "算力",
+"up": 15,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603269.SH",
+"name": "海鸥股份",
+"board": 3
+},
+{
+"ts_code": "603559.SH",
+"name": "中通国脉",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "家居用品",
+"up": 4,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "002084.SZ",
+"name": "海鸥住工",
+"board": 6
+}
+]
+},
+{
+"name": "种植业",
+"up": 2,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "600371.SH",
+"name": "万向德农",
+"board": 5
+},
+{
+"ts_code": "600540.SH",
+"name": "新赛股份",
+"board": 3
+}
+]
+},
+{
+"name": "消费电子",
+"up": 2,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002855.SZ",
+"name": "捷荣技术",
+"board": 5
+}
+]
+},
+{
+"name": "证券",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000712.SZ",
+"name": "锦龙股份",
+"board": 4
+}
+]
+},
+{
+"name": "通用设备",
+"up": 7,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603269.SH",
+"name": "海鸥股份",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260901",
+"date_fmt": "2026-09-01",
+"date_md": "9/1",
+"up_count": 83,
+"multi_count": 18,
+"max_board": 7,
+"leaders": [
+{
+"ts_code": "002084.SZ",
+"name": "海鸥住工",
+"primary_concept": "实控人变更",
+"sw_l2": "家居用品"
+}
+],
+"concept": [
+{
+"name": "实控人变更",
+"up": 1,
+"multi": 1,
+"max": 7,
+"stocks": [
+{
+"ts_code": "002084.SZ",
+"name": "海鸥住工",
+"board": 7
+}
+]
+},
+{
+"name": "农业",
+"up": 16,
+"multi": 3,
+"max": 6,
+"stocks": [
+{
+"ts_code": "600371.SH",
+"name": "万向德农",
+"board": 6
+},
+{
+"ts_code": "600540.SH",
+"name": "新赛股份",
+"board": 4
+},
+{
+"ts_code": "002679.SZ",
+"name": "福建金森",
+"board": 3
+}
+]
+},
+{
+"name": "消费电子",
+"up": 4,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "002855.SZ",
+"name": "捷荣技术",
+"board": 6
+}
+]
+},
+{
+"name": "AI应用",
+"up": 12,
+"multi": 8,
+"max": 3,
+"stocks": [
+{
+"ts_code": "003005.SZ",
+"name": "竞业达",
+"board": 3
+},
+{
+"ts_code": "600551.SH",
+"name": "时代出版",
+"board": 3
+},
+{
+"ts_code": "000892.SZ",
+"name": "欢瑞世纪",
+"board": 2
+},
+{
+"ts_code": "300413.SZ",
+"name": "芒果超媒",
+"board": 2
+}
+]
+},
+{
+"name": "零售",
+"up": 5,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "601086.SH",
+"name": "国芳集团",
+"board": 3
+}
+]
+}
+],
+"sw": [
+{
+"name": "家居用品",
+"up": 2,
+"multi": 1,
+"max": 7,
+"stocks": [
+{
+"ts_code": "002084.SZ",
+"name": "海鸥住工",
+"board": 7
+}
+]
+},
+{
+"name": "种植业",
+"up": 8,
+"multi": 2,
+"max": 6,
+"stocks": [
+{
+"ts_code": "600371.SH",
+"name": "万向德农",
+"board": 6
+},
+{
+"ts_code": "600540.SH",
+"name": "新赛股份",
+"board": 4
+}
+]
+},
+{
+"name": "消费电子",
+"up": 2,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "002855.SZ",
+"name": "捷荣技术",
+"board": 6
+}
+]
+},
+{
+"name": "出版",
+"up": 3,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600551.SH",
+"name": "时代出版",
+"board": 3
+},
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"board": 2
+}
+]
+},
+{
+"name": "一般零售",
+"up": 7,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "601086.SH",
+"name": "国芳集团",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260902",
+"date_fmt": "2026-09-02",
+"date_md": "9/2",
+"up_count": 52,
+"multi_count": 13,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "601086.SH",
+"name": "国芳集团",
+"primary_concept": "零售",
+"sw_l2": "一般零售"
+},
+{
+"ts_code": "003005.SZ",
+"name": "竞业达",
+"primary_concept": "AI应用",
+"sw_l2": "IT服务"
+}
+],
+"concept": [
+{
+"name": "AI应用",
+"up": 3,
+"multi": 3,
+"max": 4,
+"stocks": [
+{
+"ts_code": "003005.SZ",
+"name": "竞业达",
+"board": 4
+},
+{
+"ts_code": "000892.SZ",
+"name": "欢瑞世纪",
+"board": 3
+},
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"board": 3
+}
+]
+},
+{
+"name": "零售",
+"up": 2,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "601086.SH",
+"name": "国芳集团",
+"board": 4
+},
+{
+"ts_code": "600828.SH",
+"name": "茂业商业",
+"board": 2
+}
+]
+},
+{
+"name": "算力",
+"up": 6,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002909.SZ",
+"name": "集泰股份",
+"board": 3
+}
+]
+},
+{
+"name": "游戏",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600892.SH",
+"name": "大晟文化",
+"board": 3
+}
+]
+},
+{
+"name": "军工",
+"up": 5,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600967.SH",
+"name": "内蒙一机",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "一般零售",
+"up": 2,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "601086.SH",
+"name": "国芳集团",
+"board": 4
+},
+{
+"ts_code": "600828.SH",
+"name": "茂业商业",
+"board": 2
+}
+]
+},
+{
+"name": "IT服务",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "003005.SZ",
+"name": "竞业达",
+"board": 4
+}
+]
+},
+{
+"name": "出版",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"board": 3
+}
+]
+},
+{
+"name": "化学制品",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002909.SZ",
+"name": "集泰股份",
+"board": 3
+}
+]
+},
+{
+"name": "影视院线",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000892.SZ",
+"name": "欢瑞世纪",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260903",
+"date_fmt": "2026-09-03",
+"date_md": "9/3",
+"up_count": 44,
+"multi_count": 9,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "601086.SH",
+"name": "国芳集团",
+"primary_concept": "零售",
+"sw_l2": "一般零售"
+}
+],
+"concept": [
+{
+"name": "零售",
+"up": 3,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "601086.SH",
+"name": "国芳集团",
+"board": 5
+}
+]
+},
+{
+"name": "液冷",
+"up": 7,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002909.SZ",
+"name": "集泰股份",
+"board": 4
+},
+{
+"ts_code": "603270.SH",
+"name": "金帝股份",
+"board": 2
+}
+]
+},
+{
+"name": "AI应用",
+"up": 3,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"board": 4
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 6,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002708.SZ",
+"name": "光洋股份",
+"board": 2
+}
+]
+},
+{
+"name": "地产链",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600657.SH",
+"name": "信达地产",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "一般零售",
+"up": 3,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "601086.SH",
+"name": "国芳集团",
+"board": 5
+}
+]
+},
+{
+"name": "出版",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"board": 4
+}
+]
+},
+{
+"name": "化学制品",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002909.SZ",
+"name": "集泰股份",
+"board": 4
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 4,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002708.SZ",
+"name": "光洋股份",
+"board": 2
+}
+]
+},
+{
+"name": "通用设备",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603270.SH",
+"name": "金帝股份",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260904",
+"date_fmt": "2026-09-04",
+"date_md": "9/4",
+"up_count": 39,
+"multi_count": 7,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"primary_concept": "AI应用",
+"sw_l2": "出版"
+}
+],
+"concept": [
+{
+"name": "AI应用",
+"up": 5,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"board": 5
+},
+{
+"ts_code": "605398.SH",
+"name": "新炬网络",
+"board": 2
+}
+]
+},
+{
+"name": "农业",
+"up": 11,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600108.SH",
+"name": "亚盛集团",
+"board": 2
+}
+]
+},
+{
+"name": "海峡两岸",
+"up": 6,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603162.SH",
+"name": "海通发展",
+"board": 2
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002403.SZ",
+"name": "爱仕达",
+"board": 2
+}
+]
+},
+{
+"name": "金刚石概念",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "605580.SH",
+"name": "恒盛能源",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "出版",
+"up": 2,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"board": 5
+}
+]
+},
+{
+"name": "一般零售",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600865.SH",
+"name": "百大集团",
+"board": 2
+}
+]
+},
+{
+"name": "种植业",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600108.SH",
+"name": "亚盛集团",
+"board": 2
+}
+]
+},
+{
+"name": "IT服务",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "605398.SH",
+"name": "新炬网络",
+"board": 2
+}
+]
+},
+{
+"name": "小家电",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002403.SZ",
+"name": "爱仕达",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260907",
+"date_fmt": "2026-09-07",
+"date_md": "9/7",
+"up_count": 93,
+"multi_count": 13,
+"max_board": 6,
+"leaders": [
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"primary_concept": "AI应用",
+"sw_l2": "出版"
+}
+],
+"concept": [
+{
+"name": "AI应用",
+"up": 4,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"board": 6
+}
+]
+},
+{
+"name": "农业",
+"up": 13,
+"multi": 5,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600108.SH",
+"name": "亚盛集团",
+"board": 3
+},
+{
+"ts_code": "001366.SZ",
+"name": "播恩集团",
+"board": 2
+},
+{
+"ts_code": "600354.SH",
+"name": "敦煌种业",
+"board": 2
+},
+{
+"ts_code": "000798.SZ",
+"name": "中水渔业",
+"board": 2
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 13,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002403.SZ",
+"name": "爱仕达",
+"board": 3
+}
+]
+},
+{
+"name": "零售",
+"up": 6,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600865.SH",
+"name": "百大集团",
+"board": 3
+}
+]
+},
+{
+"name": "食品饮料",
+"up": 2,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002702.SZ",
+"name": "海欣食品",
+"board": 2
+},
+{
+"ts_code": "603696.SH",
+"name": "安记食品",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "出版",
+"up": 3,
+"multi": 2,
+"max": 6,
+"stocks": [
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"board": 6
+},
+{
+"ts_code": "601949.SH",
+"name": "中国出版",
+"board": 2
+}
+]
+},
+{
+"name": "种植业",
+"up": 4,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600108.SH",
+"name": "亚盛集团",
+"board": 3
+},
+{
+"ts_code": "600354.SH",
+"name": "敦煌种业",
+"board": 2
+}
+]
+},
+{
+"name": "一般零售",
+"up": 6,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600865.SH",
+"name": "百大集团",
+"board": 3
+}
+]
+},
+{
+"name": "小家电",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002403.SZ",
+"name": "爱仕达",
+"board": 3
+}
+]
+},
+{
+"name": "专用设备",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002564.SZ",
+"name": "天沃科技",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260908",
+"date_fmt": "2026-09-08",
+"date_md": "9/8",
+"up_count": 73,
+"multi_count": 18,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "002403.SZ",
+"name": "爱仕达",
+"primary_concept": "机器人概念",
+"sw_l2": "小家电"
+},
+{
+"ts_code": "600865.SH",
+"name": "百大集团",
+"primary_concept": "零售",
+"sw_l2": "一般零售"
+},
+{
+"ts_code": "600108.SH",
+"name": "亚盛集团",
+"primary_concept": "农业",
+"sw_l2": "种植业"
+}
+],
+"concept": [
+{
+"name": "农业",
+"up": 21,
+"multi": 3,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600108.SH",
+"name": "亚盛集团",
+"board": 4
+},
+{
+"ts_code": "600354.SH",
+"name": "敦煌种业",
+"board": 3
+},
+{
+"ts_code": "002470.SZ",
+"name": "金正大",
+"board": 2
+}
+]
+},
+{
+"name": "零售",
+"up": 3,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600865.SH",
+"name": "百大集团",
+"board": 4
+},
+{
+"ts_code": "000759.SZ",
+"name": "中百集团",
+"board": 2
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002403.SZ",
+"name": "爱仕达",
+"board": 4
+}
+]
+},
+{
+"name": "文化传媒",
+"up": 6,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "601949.SH",
+"name": "中国出版",
+"board": 3
+},
+{
+"ts_code": "603999.SH",
+"name": "读者传媒",
+"board": 2
+}
+]
+},
+{
+"name": "食品饮料",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002702.SZ",
+"name": "海欣食品",
+"board": 3
+}
+]
+}
+],
+"sw": [
+{
+"name": "一般零售",
+"up": 3,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600865.SH",
+"name": "百大集团",
+"board": 4
+},
+{
+"ts_code": "000759.SZ",
+"name": "中百集团",
+"board": 2
+}
+]
+},
+{
+"name": "种植业",
+"up": 3,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600108.SH",
+"name": "亚盛集团",
+"board": 4
+},
+{
+"ts_code": "600354.SH",
+"name": "敦煌种业",
+"board": 3
+}
+]
+},
+{
+"name": "小家电",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002403.SZ",
+"name": "爱仕达",
+"board": 4
+}
+]
+},
+{
+"name": "出版",
+"up": 4,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "601949.SH",
+"name": "中国出版",
+"board": 3
+},
+{
+"ts_code": "603999.SH",
+"name": "读者传媒",
+"board": 2
+}
+]
+},
+{
+"name": "食品加工",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002702.SZ",
+"name": "海欣食品",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260909",
+"date_fmt": "2026-09-09",
+"date_md": "9/9",
+"up_count": 48,
+"multi_count": 15,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "600865.SH",
+"name": "百大集团",
+"primary_concept": "零售",
+"sw_l2": "一般零售"
+}
+],
+"concept": [
+{
+"name": "零售",
+"up": 3,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "600865.SH",
+"name": "百大集团",
+"board": 5
+},
+{
+"ts_code": "000759.SZ",
+"name": "中百集团",
+"board": 3
+}
+]
+},
+{
+"name": "农业",
+"up": 10,
+"multi": 5,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002470.SZ",
+"name": "金正大",
+"board": 3
+},
+{
+"ts_code": "000523.SZ",
+"name": "红棉股份",
+"board": 2
+},
+{
+"ts_code": "000930.SZ",
+"name": "中粮科技",
+"board": 2
+},
+{
+"ts_code": "605077.SH",
+"name": "华康股份",
+"board": 2
+}
+]
+},
+{
+"name": "通信",
+"up": 4,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603042.SH",
+"name": "华脉科技",
+"board": 3
+}
+]
+},
+{
+"name": "旅游",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000978.SZ",
+"name": "桂林旅游",
+"board": 3
+}
+]
+},
+{
+"name": "煤炭",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600792.SH",
+"name": "云煤能源",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "一般零售",
+"up": 3,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "600865.SH",
+"name": "百大集团",
+"board": 5
+},
+{
+"ts_code": "000759.SZ",
+"name": "中百集团",
+"board": 3
+}
+]
+},
+{
+"name": "农化制品",
+"up": 2,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002470.SZ",
+"name": "金正大",
+"board": 3
+},
+{
+"ts_code": "000912.SZ",
+"name": "泸天化",
+"board": 2
+}
+]
+},
+{
+"name": "通信设备",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603042.SH",
+"name": "华脉科技",
+"board": 3
+}
+]
+},
+{
+"name": "旅游及景区",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000978.SZ",
+"name": "桂林旅游",
+"board": 3
+}
+]
+},
+{
+"name": "农产品加工",
+"up": 4,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000930.SZ",
+"name": "中粮科技",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260910",
+"date_fmt": "2026-09-10",
+"date_md": "9/10",
+"up_count": 35,
+"multi_count": 9,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "000978.SZ",
+"name": "桂林旅游",
+"primary_concept": "旅游",
+"sw_l2": "旅游及景区"
+}
+],
+"concept": [
+{
+"name": "旅游",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000978.SZ",
+"name": "桂林旅游",
+"board": 4
+}
+]
+},
+{
+"name": "化工",
+"up": 4,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600792.SH",
+"name": "云煤能源",
+"board": 3
+},
+{
+"ts_code": "000565.SZ",
+"name": "渝三峡Ａ",
+"board": 2
+}
+]
+},
+{
+"name": "地产链",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002790.SZ",
+"name": "瑞尔特",
+"board": 3
+}
+]
+},
+{
+"name": "智能电网",
+"up": 2,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603421.SH",
+"name": "鼎信通讯",
+"board": 2
+},
+{
+"ts_code": "600192.SH",
+"name": "长城电工",
+"board": 2
+}
+]
+},
+{
+"name": "绿色电力",
+"up": 5,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000993.SZ",
+"name": "闽东电力",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "旅游及景区",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000978.SZ",
+"name": "桂林旅游",
+"board": 4
+}
+]
+},
+{
+"name": "家居用品",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002790.SZ",
+"name": "瑞尔特",
+"board": 3
+}
+]
+},
+{
+"name": "焦炭",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600792.SH",
+"name": "云煤能源",
+"board": 3
+}
+]
+},
+{
+"name": "电力",
+"up": 5,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000993.SZ",
+"name": "闽东电力",
+"board": 2
+}
+]
+},
+{
+"name": "化学制品",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000565.SZ",
+"name": "渝三峡Ａ",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260911",
+"date_fmt": "2026-09-11",
+"date_md": "9/11",
+"up_count": 40,
+"multi_count": 7,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "002790.SZ",
+"name": "瑞尔特",
+"primary_concept": "地产链",
+"sw_l2": "家居用品"
+}
+],
+"concept": [
+{
+"name": "地产链",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002790.SZ",
+"name": "瑞尔特",
+"board": 4
+}
+]
+},
+{
+"name": "绿色电力",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000993.SZ",
+"name": "闽东电力",
+"board": 3
+}
+]
+},
+{
+"name": "电气设备",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603421.SH",
+"name": "鼎信通讯",
+"board": 3
+}
+]
+},
+{
+"name": "通信",
+"up": 11,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000823.SZ",
+"name": "超声电子",
+"board": 2
+}
+]
+},
+{
+"name": "AI应用",
+"up": 5,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002912.SZ",
+"name": "中新赛克",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "家居用品",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002790.SZ",
+"name": "瑞尔特",
+"board": 4
+}
+]
+},
+{
+"name": "电力",
+"up": 4,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000993.SZ",
+"name": "闽东电力",
+"board": 3
+}
+]
+},
+{
+"name": "通信设备",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603421.SH",
+"name": "鼎信通讯",
+"board": 3
+}
+]
+},
+{
+"name": "玻璃玻纤",
+"up": 2,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002201.SZ",
+"name": "九鼎新材",
+"board": 2
+},
+{
+"ts_code": "600876.SH",
+"name": "凯盛新能",
+"board": 2
+}
+]
+},
+{
+"name": "元件",
+"up": 9,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000823.SZ",
+"name": "超声电子",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260914",
+"date_fmt": "2026-09-14",
+"date_md": "9/14",
+"up_count": 55,
+"multi_count": 11,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "000993.SZ",
+"name": "闽东电力",
+"primary_concept": "电力",
+"sw_l2": "电力"
+}
+],
+"concept": [
+{
+"name": "电力",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000993.SZ",
+"name": "闽东电力",
+"board": 4
+}
+]
+},
+{
+"name": "AI应用",
+"up": 9,
+"multi": 3,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002912.SZ",
+"name": "中新赛克",
+"board": 3
+},
+{
+"ts_code": "605069.SH",
+"name": "正和生态",
+"board": 2
+},
+{
+"ts_code": "600088.SH",
+"name": "中视传媒",
+"board": 2
+}
+]
+},
+{
+"name": "通信",
+"up": 8,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000823.SZ",
+"name": "超声电子",
+"board": 3
+},
+{
+"ts_code": "605058.SH",
+"name": "澳弘电子",
+"board": 2
+}
+]
+},
+{
+"name": "光伏",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600876.SH",
+"name": "凯盛新能",
+"board": 3
+}
+]
+},
+{
+"name": "医药",
+"up": 4,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603439.SH",
+"name": "三力制药",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "电力",
+"up": 3,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000993.SZ",
+"name": "闽东电力",
+"board": 4
+}
+]
+},
+{
+"name": "元件",
+"up": 6,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000823.SZ",
+"name": "超声电子",
+"board": 3
+},
+{
+"ts_code": "605058.SH",
+"name": "澳弘电子",
+"board": 2
+}
+]
+},
+{
+"name": "玻璃玻纤",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600876.SH",
+"name": "凯盛新能",
+"board": 3
+}
+]
+},
+{
+"name": "计算机设备",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002912.SZ",
+"name": "中新赛克",
+"board": 3
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000980.SZ",
+"name": "众泰汽车",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260915",
+"date_fmt": "2026-09-15",
+"date_md": "9/15",
+"up_count": 32,
+"multi_count": 7,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "000993.SZ",
+"name": "闽东电力",
+"primary_concept": "风电",
+"sw_l2": "电力"
+}
+],
+"concept": [
+{
+"name": "风电",
+"up": 6,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "000993.SZ",
+"name": "闽东电力",
+"board": 5
+}
+]
+},
+{
+"name": "AI应用",
+"up": 4,
+"multi": 3,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002912.SZ",
+"name": "中新赛克",
+"board": 4
+},
+{
+"ts_code": "002232.SZ",
+"name": "启明信息",
+"board": 2
+},
+{
+"ts_code": "688004.SH",
+"name": "博汇科技",
+"board": 2
+}
+]
+},
+{
+"name": "通信",
+"up": 4,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "605058.SH",
+"name": "澳弘电子",
+"board": 3
+}
+]
+},
+{
+"name": "元器件",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002585.SZ",
+"name": "双星新材",
+"board": 3
+}
+]
+},
+{
+"name": "算力",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603090.SH",
+"name": "宏盛股份",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "电力",
+"up": 3,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "000993.SZ",
+"name": "闽东电力",
+"board": 5
+}
+]
+},
+{
+"name": "计算机设备",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002912.SZ",
+"name": "中新赛克",
+"board": 4
+}
+]
+},
+{
+"name": "元件",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "605058.SH",
+"name": "澳弘电子",
+"board": 3
+}
+]
+},
+{
+"name": "塑料",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002585.SZ",
+"name": "双星新材",
+"board": 3
+}
+]
+},
+{
+"name": "IT服务",
+"up": 2,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002232.SZ",
+"name": "启明信息",
+"board": 2
+},
+{
+"ts_code": "688004.SH",
+"name": "博汇科技",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260916",
+"date_fmt": "2026-09-16",
+"date_md": "9/16",
+"up_count": 89,
+"multi_count": 12,
+"max_board": 6,
+"leaders": [
+{
+"ts_code": "000993.SZ",
+"name": "闽东电力",
+"primary_concept": "海峡两岸",
+"sw_l2": "电力"
+}
+],
+"concept": [
+{
+"name": "海峡两岸",
+"up": 6,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "000993.SZ",
+"name": "闽东电力",
+"board": 6
+}
+]
+},
+{
+"name": "通信",
+"up": 20,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "605058.SH",
+"name": "澳弘电子",
+"board": 4
+},
+{
+"ts_code": "002491.SZ",
+"name": "通鼎互联",
+"board": 2
+}
+]
+},
+{
+"name": "AI应用",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "688004.SH",
+"name": "博汇科技",
+"board": 3
+}
+]
+},
+{
+"name": "芯片",
+"up": 13,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "003026.SZ",
+"name": "中晶科技",
+"board": 2
+},
+{
+"ts_code": "002631.SZ",
+"name": "德尔未来",
+"board": 2
+}
+]
+},
+{
+"name": "化工",
+"up": 10,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002584.SZ",
+"name": "西陇科学",
+"board": 2
+},
+{
+"ts_code": "603082.SH",
+"name": "北自科技",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "电力",
+"up": 3,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "000993.SZ",
+"name": "闽东电力",
+"board": 6
+}
+]
+},
+{
+"name": "元件",
+"up": 4,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "605058.SH",
+"name": "澳弘电子",
+"board": 4
+}
+]
+},
+{
+"name": "IT服务",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "688004.SH",
+"name": "博汇科技",
+"board": 3
+}
+]
+},
+{
+"name": "家居用品",
+"up": 3,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "001216.SZ",
+"name": "华瓷股份",
+"board": 2
+},
+{
+"ts_code": "002631.SZ",
+"name": "德尔未来",
+"board": 2
+}
+]
+},
+{
+"name": "通信设备",
+"up": 6,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002491.SZ",
+"name": "通鼎互联",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260917",
+"date_fmt": "2026-09-17",
+"date_md": "9/17",
+"up_count": 47,
+"multi_count": 9,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "605058.SH",
+"name": "澳弘电子",
+"primary_concept": "通信",
+"sw_l2": "元件"
+}
+],
+"concept": [
+{
+"name": "通信",
+"up": 3,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "605058.SH",
+"name": "澳弘电子",
+"board": 5
+},
+{
+"ts_code": "003001.SZ",
+"name": "中岩大地",
+"board": 2
+}
+]
+},
+{
+"name": "芯片",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "003026.SZ",
+"name": "中晶科技",
+"board": 3
+}
+]
+},
+{
+"name": "风电",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603248.SH",
+"name": "锡华科技",
+"board": 3
+}
+]
+},
+{
+"name": "元器件",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "001216.SZ",
+"name": "华瓷股份",
+"board": 3
+}
+]
+},
+{
+"name": "农业",
+"up": 4,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600371.SH",
+"name": "万向德农",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "元件",
+"up": 1,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "605058.SH",
+"name": "澳弘电子",
+"board": 5
+}
+]
+},
+{
+"name": "半导体",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "003026.SZ",
+"name": "中晶科技",
+"board": 3
+}
+]
+},
+{
+"name": "风电设备",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603248.SH",
+"name": "锡华科技",
+"board": 3
+}
+]
+},
+{
+"name": "家居用品",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "001216.SZ",
+"name": "华瓷股份",
+"board": 3
+}
+]
+},
+{
+"name": "出版",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603230.SH",
+"name": "内蒙新华",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260918",
+"date_fmt": "2026-09-18",
+"date_md": "9/18",
+"up_count": 78,
+"multi_count": 12,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "001216.SZ",
+"name": "华瓷股份",
+"primary_concept": "元器件",
+"sw_l2": "家居用品"
+},
+{
+"ts_code": "603248.SH",
+"name": "锡华科技",
+"primary_concept": "次新股",
+"sw_l2": "风电设备"
+}
+],
+"concept": [
+{
+"name": "次新股",
+"up": 9,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603248.SH",
+"name": "锡华科技",
+"board": 4
+}
+]
+},
+{
+"name": "元器件",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "001216.SZ",
+"name": "华瓷股份",
+"board": 4
+}
+]
+},
+{
+"name": "地产链",
+"up": 5,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002285.SZ",
+"name": "世联行",
+"board": 3
+}
+]
+},
+{
+"name": "文化传媒",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603230.SH",
+"name": "内蒙新华",
+"board": 3
+}
+]
+},
+{
+"name": "芯片",
+"up": 11,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002453.SZ",
+"name": "华软科技",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "家居用品",
+"up": 4,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "001216.SZ",
+"name": "华瓷股份",
+"board": 4
+}
+]
+},
+{
+"name": "风电设备",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603248.SH",
+"name": "锡华科技",
+"board": 4
+}
+]
+},
+{
+"name": "出版",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603230.SH",
+"name": "内蒙新华",
+"board": 3
+}
+]
+},
+{
+"name": "房地产服务",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002285.SZ",
+"name": "世联行",
+"board": 3
+}
+]
+},
+{
+"name": "服装家纺",
+"up": 4,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600630.SH",
+"name": "龙头股份",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260921",
+"date_fmt": "2026-09-21",
+"date_md": "9/21",
+"up_count": 103,
+"multi_count": 21,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "001216.SZ",
+"name": "华瓷股份",
+"primary_concept": "元器件",
+"sw_l2": "家居用品"
+}
+],
+"concept": [
+{
+"name": "元器件",
+"up": 2,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "001216.SZ",
+"name": "华瓷股份",
+"board": 5
+}
+]
+},
+{
+"name": "地产链",
+"up": 12,
+"multi": 3,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002285.SZ",
+"name": "世联行",
+"board": 4
+},
+{
+"ts_code": "600606.SH",
+"name": "绿地控股",
+"board": 2
+},
+{
+"ts_code": "000910.SZ",
+"name": "大亚圣象",
+"board": 2
+}
+]
+},
+{
+"name": "文化传媒",
+"up": 3,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603230.SH",
+"name": "内蒙新华",
+"board": 4
+},
+{
+"ts_code": "601811.SH",
+"name": "新华文轩",
+"board": 2
+}
+]
+},
+{
+"name": "芯片",
+"up": 5,
+"multi": 3,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002453.SZ",
+"name": "华软科技",
+"board": 3
+},
+{
+"ts_code": "603316.SH",
+"name": "诚邦股份",
+"board": 2
+},
+{
+"ts_code": "603068.SH",
+"name": "博通集成",
+"board": 2
+}
+]
+},
+{
+"name": "服装家纺",
+"up": 4,
+"multi": 3,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600630.SH",
+"name": "龙头股份",
+"board": 3
+},
+{
+"ts_code": "600448.SH",
+"name": "华纺股份",
+"board": 3
+},
+{
+"ts_code": "603001.SH",
+"name": "奥康国际",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "家居用品",
+"up": 3,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "001216.SZ",
+"name": "华瓷股份",
+"board": 5
+},
+{
+"ts_code": "000910.SZ",
+"name": "大亚圣象",
+"board": 2
+}
+]
+},
+{
+"name": "出版",
+"up": 3,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603230.SH",
+"name": "内蒙新华",
+"board": 4
+},
+{
+"ts_code": "601811.SH",
+"name": "新华文轩",
+"board": 2
+}
+]
+},
+{
+"name": "房地产服务",
+"up": 3,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002285.SZ",
+"name": "世联行",
+"board": 4
+}
+]
+},
+{
+"name": "服装家纺",
+"up": 4,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600630.SH",
+"name": "龙头股份",
+"board": 3
+},
+{
+"ts_code": "603001.SH",
+"name": "奥康国际",
+"board": 2
+}
+]
+},
+{
+"name": "化学制品",
+"up": 5,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002453.SZ",
+"name": "华软科技",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260922",
+"date_fmt": "2026-09-22",
+"date_md": "9/22",
+"up_count": 63,
+"multi_count": 24,
+"max_board": 6,
+"leaders": [
+{
+"ts_code": "001216.SZ",
+"name": "华瓷股份",
+"primary_concept": "元器件",
+"sw_l2": "家居用品"
+}
+],
+"concept": [
+{
+"name": "元器件",
+"up": 1,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "001216.SZ",
+"name": "华瓷股份",
+"board": 6
+}
+]
+},
+{
+"name": "文化传媒",
+"up": 1,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "603230.SH",
+"name": "内蒙新华",
+"board": 5
+}
+]
+},
+{
+"name": "医药",
+"up": 6,
+"multi": 5,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000504.SZ",
+"name": "南华生物",
+"board": 4
+},
+{
+"ts_code": "600664.SH",
+"name": "哈药股份",
+"board": 2
+},
+{
+"ts_code": "000756.SZ",
+"name": "新华制药",
+"board": 2
+},
+{
+"ts_code": "300110.SZ",
+"name": "华仁药业",
+"board": 2
+}
+]
+},
+{
+"name": "并购重组",
+"up": 3,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "601811.SH",
+"name": "新华文轩",
+"board": 3
+},
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 2
+}
+]
+},
+{
+"name": "PCB",
+"up": 5,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000910.SZ",
+"name": "大亚圣象",
+"board": 3
+}
+]
+}
+],
+"sw": [
+{
+"name": "家居用品",
+"up": 5,
+"multi": 2,
+"max": 6,
+"stocks": [
+{
+"ts_code": "001216.SZ",
+"name": "华瓷股份",
+"board": 6
+},
+{
+"ts_code": "000910.SZ",
+"name": "大亚圣象",
+"board": 3
+}
+]
+},
+{
+"name": "出版",
+"up": 4,
+"multi": 3,
+"max": 5,
+"stocks": [
+{
+"ts_code": "603230.SH",
+"name": "内蒙新华",
+"board": 5
+},
+{
+"ts_code": "601811.SH",
+"name": "新华文轩",
+"board": 3
+},
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 2
+}
+]
+},
+{
+"name": "医疗服务",
+"up": 2,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000504.SZ",
+"name": "南华生物",
+"board": 4
+},
+{
+"ts_code": "600721.SH",
+"name": "百花医药",
+"board": 2
+}
+]
+},
+{
+"name": "半导体",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603068.SH",
+"name": "博通集成",
+"board": 3
+}
+]
+},
+{
+"name": "铁路公路",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "001317.SZ",
+"name": "三羊马",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260923",
+"date_fmt": "2026-09-23",
+"date_md": "9/23",
+"up_count": 51,
+"multi_count": 12,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "601811.SH",
+"name": "新华文轩",
+"primary_concept": "并购重组",
+"sw_l2": "出版"
+},
+{
+"ts_code": "000910.SZ",
+"name": "大亚圣象",
+"primary_concept": "通信",
+"sw_l2": "家居用品"
+}
+],
+"concept": [
+{
+"name": "通信",
+"up": 7,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000910.SZ",
+"name": "大亚圣象",
+"board": 4
+},
+{
+"ts_code": "605058.SH",
+"name": "澳弘电子",
+"board": 2
+}
+]
+},
+{
+"name": "并购重组",
+"up": 2,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "601811.SH",
+"name": "新华文轩",
+"board": 4
+},
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 3
+}
+]
+},
+{
+"name": "地产链",
+"up": 6,
+"multi": 3,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600743.SH",
+"name": "华远控股",
+"board": 3
+},
+{
+"ts_code": "000560.SZ",
+"name": "我爱我家",
+"board": 3
+},
+{
+"ts_code": "600503.SH",
+"name": "华丽家族",
+"board": 3
+}
+]
+},
+{
+"name": "AI应用",
+"up": 3,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603636.SH",
+"name": "南威软件",
+"board": 3
+},
+{
+"ts_code": "002238.SZ",
+"name": "天威视讯",
+"board": 2
+}
+]
+},
+{
+"name": "外贸",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "001234.SZ",
+"name": "泰慕士",
+"board": 3
+}
+]
+}
+],
+"sw": [
+{
+"name": "出版",
+"up": 2,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "601811.SH",
+"name": "新华文轩",
+"board": 4
+},
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 3
+}
+]
+},
+{
+"name": "家居用品",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000910.SZ",
+"name": "大亚圣象",
+"board": 4
+}
+]
+},
+{
+"name": "房地产服务",
+"up": 2,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600743.SH",
+"name": "华远控股",
+"board": 3
+},
+{
+"ts_code": "000560.SZ",
+"name": "我爱我家",
+"board": 3
+}
+]
+},
+{
+"name": "IT服务",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603636.SH",
+"name": "南威软件",
+"board": 3
+}
+]
+},
+{
+"name": "其他家电",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002614.SZ",
+"name": "奥佳华",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260924",
+"date_fmt": "2026-09-24",
+"date_md": "9/24",
+"up_count": 52,
+"multi_count": 13,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "601811.SH",
+"name": "新华文轩",
+"primary_concept": "并购重组",
+"sw_l2": "出版"
+}
+],
+"concept": [
+{
+"name": "并购重组",
+"up": 2,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "601811.SH",
+"name": "新华文轩",
+"board": 5
+},
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 4
+}
+]
+},
+{
+"name": "海峡两岸",
+"up": 12,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002614.SZ",
+"name": "奥佳华",
+"board": 4
+},
+{
+"ts_code": "600802.SH",
+"name": "福建水泥",
+"board": 2
+}
+]
+},
+{
+"name": "外贸",
+"up": 2,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "001234.SZ",
+"name": "泰慕士",
+"board": 4
+},
+{
+"ts_code": "000850.SZ",
+"name": "华茂股份",
+"board": 2
+}
+]
+},
+{
+"name": "文化传媒",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002238.SZ",
+"name": "天威视讯",
+"board": 3
+}
+]
+},
+{
+"name": "芯片",
+"up": 4,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002119.SZ",
+"name": "康强电子",
+"board": 2
+},
+{
+"ts_code": "603396.SH",
+"name": "金辰股份",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "出版",
+"up": 3,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "601811.SH",
+"name": "新华文轩",
+"board": 5
+},
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 4
+}
+]
+},
+{
+"name": "服装家纺",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "001234.SZ",
+"name": "泰慕士",
+"board": 4
+}
+]
+},
+{
+"name": "其他家电",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002614.SZ",
+"name": "奥佳华",
+"board": 4
+}
+]
+},
+{
+"name": "电视广播",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002238.SZ",
+"name": "天威视讯",
+"board": 3
+}
+]
+},
+{
+"name": "通用设备",
+"up": 5,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002819.SZ",
+"name": "东方中科",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260928",
+"date_fmt": "2026-09-28",
+"date_md": "9/28",
+"up_count": 33,
+"multi_count": 7,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"primary_concept": "并购重组",
+"sw_l2": "出版"
+}
+],
+"concept": [
+{
+"name": "并购重组",
+"up": 2,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 5
+}
+]
+},
+{
+"name": "汽车类",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603949.SH",
+"name": "雪龙集团",
+"board": 3
+}
+]
+},
+{
+"name": "海峡两岸",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600802.SH",
+"name": "福建水泥",
+"board": 3
+}
+]
+},
+{
+"name": "玻璃基板",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603396.SH",
+"name": "金辰股份",
+"board": 3
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 4,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000678.SZ",
+"name": "襄阳轴承",
+"board": 2
+},
+{
+"ts_code": "603278.SH",
+"name": "大业股份",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "出版",
+"up": 1,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 5
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 3,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603949.SH",
+"name": "雪龙集团",
+"board": 3
+},
+{
+"ts_code": "000678.SZ",
+"name": "襄阳轴承",
+"board": 2
+}
+]
+},
+{
+"name": "光伏设备",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603396.SH",
+"name": "金辰股份",
+"board": 3
+}
+]
+},
+{
+"name": "水泥",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600802.SH",
+"name": "福建水泥",
+"board": 3
+}
+]
+},
+{
+"name": "通用设备",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603278.SH",
+"name": "大业股份",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260929",
+"date_fmt": "2026-09-29",
+"date_md": "9/29",
+"up_count": 57,
+"multi_count": 10,
+"max_board": 6,
+"leaders": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"primary_concept": "并购重组",
+"sw_l2": "出版"
+}
+],
+"concept": [
+{
+"name": "并购重组",
+"up": 5,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 6
+}
+]
+},
+{
+"name": "汽车类",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603949.SH",
+"name": "雪龙集团",
+"board": 4
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 2,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000678.SZ",
+"name": "襄阳轴承",
+"board": 3
+},
+{
+"ts_code": "002242.SZ",
+"name": "九阳股份",
+"board": 2
+}
+]
+},
+{
+"name": "锂电池",
+"up": 10,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600241.SH",
+"name": "时代万恒",
+"board": 2
+}
+]
+},
+{
+"name": "AI应用",
+"up": 6,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002912.SZ",
+"name": "中新赛克",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "出版",
+"up": 3,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 6
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 4,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603949.SH",
+"name": "雪龙集团",
+"board": 4
+},
+{
+"ts_code": "000678.SZ",
+"name": "襄阳轴承",
+"board": 3
+}
+]
+},
+{
+"name": "房地产开发",
+"up": 6,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000011.SZ",
+"name": "深物业A",
+"board": 2
+}
+]
+},
+{
+"name": "电池",
+"up": 6,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600241.SH",
+"name": "时代万恒",
+"board": 2
+}
+]
+},
+{
+"name": "电力",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600032.SH",
+"name": "浙江新能",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20260930",
+"date_fmt": "2026-09-30",
+"date_md": "9/30",
+"up_count": 52,
+"multi_count": 12,
+"max_board": 7,
+"leaders": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"primary_concept": "并购重组",
+"sw_l2": "出版"
+}
+],
+"concept": [
+{
+"name": "并购重组",
+"up": 2,
+"multi": 2,
+"max": 7,
+"stocks": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 7
+},
+{
+"ts_code": "605303.SH",
+"name": "园林股份",
+"board": 2
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 5,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000678.SZ",
+"name": "襄阳轴承",
+"board": 4
+},
+{
+"ts_code": "002242.SZ",
+"name": "九阳股份",
+"board": 3
+}
+]
+},
+{
+"name": "锂电池",
+"up": 6,
+"multi": 4,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600241.SH",
+"name": "时代万恒",
+"board": 3
+},
+{
+"ts_code": "002058.SZ",
+"name": "紫竹高科",
+"board": 2
+},
+{
+"ts_code": "603200.SH",
+"name": "上海洗霸",
+"board": 2
+},
+{
+"ts_code": "002866.SZ",
+"name": "传艺科技",
+"board": 2
+}
+]
+},
+{
+"name": "化工",
+"up": 4,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "301190.SZ",
+"name": "善水科技",
+"board": 3
+},
+{
+"ts_code": "603188.SH",
+"name": "亚邦股份",
+"board": 2
+}
+]
+},
+{
+"name": "地产链",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000011.SZ",
+"name": "深物业A",
+"board": 3
+}
+]
+}
+],
+"sw": [
+{
+"name": "出版",
+"up": 2,
+"multi": 1,
+"max": 7,
+"stocks": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 7
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 4,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000678.SZ",
+"name": "襄阳轴承",
+"board": 4
+}
+]
+},
+{
+"name": "电池",
+"up": 3,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600241.SH",
+"name": "时代万恒",
+"board": 3
+},
+{
+"ts_code": "002058.SZ",
+"name": "紫竹高科",
+"board": 2
+}
+]
+},
+{
+"name": "房地产开发",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000011.SZ",
+"name": "深物业A",
+"board": 3
+}
+]
+},
+{
+"name": "化学原料",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "301190.SZ",
+"name": "善水科技",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261008",
+"date_fmt": "2026-10-08",
+"date_md": "10/8",
+"up_count": 43,
+"multi_count": 10,
+"max_board": 8,
+"leaders": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"primary_concept": "并购重组",
+"sw_l2": "出版"
+}
+],
+"concept": [
+{
+"name": "并购重组",
+"up": 3,
+"multi": 2,
+"max": 8,
+"stocks": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 8
+},
+{
+"ts_code": "605303.SH",
+"name": "园林股份",
+"board": 3
+}
+]
+},
+{
+"name": "锂电池",
+"up": 10,
+"multi": 5,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600241.SH",
+"name": "时代万恒",
+"board": 4
+},
+{
+"ts_code": "002058.SZ",
+"name": "紫竹高科",
+"board": 3
+},
+{
+"ts_code": "002866.SZ",
+"name": "传艺科技",
+"board": 3
+},
+{
+"ts_code": "603200.SH",
+"name": "上海洗霸",
+"board": 3
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002242.SZ",
+"name": "九阳股份",
+"board": 4
+}
+]
+},
+{
+"name": "地产链",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600663.SH",
+"name": "陆家嘴",
+"board": 2
+}
+]
+},
+{
+"name": "芯片",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603928.SH",
+"name": "兴业股份",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "出版",
+"up": 1,
+"multi": 1,
+"max": 8,
+"stocks": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 8
+}
+]
+},
+{
+"name": "电池",
+"up": 8,
+"multi": 3,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600241.SH",
+"name": "时代万恒",
+"board": 4
+},
+{
+"ts_code": "002058.SZ",
+"name": "紫竹高科",
+"board": 3
+},
+{
+"ts_code": "603906.SH",
+"name": "龙蟠科技",
+"board": 2
+}
+]
+},
+{
+"name": "小家电",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002242.SZ",
+"name": "九阳股份",
+"board": 4
+}
+]
+},
+{
+"name": "基础建设",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "605303.SH",
+"name": "园林股份",
+"board": 3
+}
+]
+},
+{
+"name": "消费电子",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002866.SZ",
+"name": "传艺科技",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261009",
+"date_fmt": "2026-10-09",
+"date_md": "10/9",
+"up_count": 69,
+"multi_count": 12,
+"max_board": 9,
+"leaders": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"primary_concept": "并购重组",
+"sw_l2": "出版"
+}
+],
+"concept": [
+{
+"name": "并购重组",
+"up": 2,
+"multi": 1,
+"max": 9,
+"stocks": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 9
+}
+]
+},
+{
+"name": "锂电池",
+"up": 7,
+"multi": 5,
+"max": 5,
+"stocks": [
+{
+"ts_code": "600241.SH",
+"name": "时代万恒",
+"board": 5
+},
+{
+"ts_code": "002058.SZ",
+"name": "紫竹高科",
+"board": 4
+},
+{
+"ts_code": "002733.SZ",
+"name": "雄韬股份",
+"board": 2
+},
+{
+"ts_code": "002805.SZ",
+"name": "丰元股份",
+"board": 2
+}
+]
+},
+{
+"name": "平台经济",
+"up": 3,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002242.SZ",
+"name": "九阳股份",
+"board": 5
+},
+{
+"ts_code": "001300.SZ",
+"name": "三柏硕",
+"board": 2
+}
+]
+},
+{
+"name": "医药",
+"up": 5,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600812.SH",
+"name": "华北制药",
+"board": 2
+}
+]
+},
+{
+"name": "服装家纺",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600400.SH",
+"name": "红豆股份",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "出版",
+"up": 6,
+"multi": 1,
+"max": 9,
+"stocks": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 9
+}
+]
+},
+{
+"name": "电池",
+"up": 6,
+"multi": 5,
+"max": 5,
+"stocks": [
+{
+"ts_code": "600241.SH",
+"name": "时代万恒",
+"board": 5
+},
+{
+"ts_code": "002058.SZ",
+"name": "紫竹高科",
+"board": 4
+},
+{
+"ts_code": "002733.SZ",
+"name": "雄韬股份",
+"board": 2
+},
+{
+"ts_code": "002805.SZ",
+"name": "丰元股份",
+"board": 2
+}
+]
+},
+{
+"name": "小家电",
+"up": 1,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002242.SZ",
+"name": "九阳股份",
+"board": 5
+}
+]
+},
+{
+"name": "化学制药",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600812.SH",
+"name": "华北制药",
+"board": 2
+}
+]
+},
+{
+"name": "服装家纺",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600400.SH",
+"name": "红豆股份",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261012",
+"date_fmt": "2026-10-12",
+"date_md": "10/12",
+"up_count": 46,
+"multi_count": 18,
+"max_board": 10,
+"leaders": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"primary_concept": "并购重组",
+"sw_l2": "出版"
+}
+],
+"concept": [
+{
+"name": "并购重组",
+"up": 3,
+"multi": 1,
+"max": 10,
+"stocks": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 10
+}
+]
+},
+{
+"name": "平台经济",
+"up": 2,
+"multi": 2,
+"max": 6,
+"stocks": [
+{
+"ts_code": "002242.SZ",
+"name": "九阳股份",
+"board": 6
+},
+{
+"ts_code": "605136.SH",
+"name": "丽人丽妆",
+"board": 2
+}
+]
+},
+{
+"name": "锂电池",
+"up": 2,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "600241.SH",
+"name": "时代万恒",
+"board": 6
+}
+]
+},
+{
+"name": "医药",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600812.SH",
+"name": "华北制药",
+"board": 3
+}
+]
+},
+{
+"name": "AI应用",
+"up": 15,
+"multi": 10,
+"max": 2,
+"stocks": [
+{
+"ts_code": "605287.SH",
+"name": "德才股份",
+"board": 2
+},
+{
+"ts_code": "002343.SZ",
+"name": "慈文传媒",
+"board": 2
+},
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"board": 2
+},
+{
+"ts_code": "601929.SH",
+"name": "吉视传媒",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "出版",
+"up": 6,
+"multi": 4,
+"max": 10,
+"stocks": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 10
+},
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"board": 2
+},
+{
+"ts_code": "603096.SH",
+"name": "新经典",
+"board": 2
+},
+{
+"ts_code": "601811.SH",
+"name": "新华文轩",
+"board": 2
+}
+]
+},
+{
+"name": "电池",
+"up": 2,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "600241.SH",
+"name": "时代万恒",
+"board": 6
+}
+]
+},
+{
+"name": "小家电",
+"up": 1,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "002242.SZ",
+"name": "九阳股份",
+"board": 6
+}
+]
+},
+{
+"name": "化学制药",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600812.SH",
+"name": "华北制药",
+"board": 3
+}
+]
+},
+{
+"name": "影视院线",
+"up": 4,
+"multi": 4,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002343.SZ",
+"name": "慈文传媒",
+"board": 2
+},
+{
+"ts_code": "001330.SZ",
+"name": "博纳影业",
+"board": 2
+},
+{
+"ts_code": "000892.SZ",
+"name": "欢瑞世纪",
+"board": 2
+},
+{
+"ts_code": "601595.SH",
+"name": "上海电影",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261013",
+"date_fmt": "2026-10-13",
+"date_md": "10/13",
+"up_count": 67,
+"multi_count": 10,
+"max_board": 3,
+"leaders": [
+{
+"ts_code": "002343.SZ",
+"name": "慈文传媒",
+"primary_concept": "AI应用",
+"sw_l2": "影视院线"
+},
+{
+"ts_code": "603096.SH",
+"name": "新经典",
+"primary_concept": "文化传媒",
+"sw_l2": "出版"
+},
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"primary_concept": "AI应用",
+"sw_l2": "出版"
+}
+],
+"concept": [
+{
+"name": "AI应用",
+"up": 7,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002343.SZ",
+"name": "慈文传媒",
+"board": 3
+},
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"board": 3
+}
+]
+},
+{
+"name": "农业",
+"up": 2,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002696.SZ",
+"name": "百洋股份",
+"board": 3
+},
+{
+"ts_code": "001231.SZ",
+"name": "农心科技",
+"board": 2
+}
+]
+},
+{
+"name": "平台经济",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "605136.SH",
+"name": "丽人丽妆",
+"board": 3
+}
+]
+},
+{
+"name": "文化传媒",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603096.SH",
+"name": "新经典",
+"board": 3
+}
+]
+},
+{
+"name": "并购重组",
+"up": 3,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600693.SH",
+"name": "东百集团",
+"board": 2
+},
+{
+"ts_code": "600831.SH",
+"name": "广电网络",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "出版",
+"up": 2,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603096.SH",
+"name": "新经典",
+"board": 3
+},
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"board": 3
+}
+]
+},
+{
+"name": "互联网电商",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "605136.SH",
+"name": "丽人丽妆",
+"board": 3
+}
+]
+},
+{
+"name": "影视院线",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002343.SZ",
+"name": "慈文传媒",
+"board": 3
+}
+]
+},
+{
+"name": "饲料",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002696.SZ",
+"name": "百洋股份",
+"board": 3
+}
+]
+},
+{
+"name": "化学制品",
+"up": 7,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603968.SH",
+"name": "醋化股份",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261014",
+"date_fmt": "2026-10-14",
+"date_md": "10/14",
+"up_count": 36,
+"multi_count": 15,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "002696.SZ",
+"name": "百洋股份",
+"primary_concept": "水产品",
+"sw_l2": "饲料"
+},
+{
+"ts_code": "002343.SZ",
+"name": "慈文传媒",
+"primary_concept": "AI视频",
+"sw_l2": "影视院线"
+},
+{
+"ts_code": "603096.SH",
+"name": "新经典",
+"primary_concept": "版权",
+"sw_l2": "出版"
+}
+],
+"concept": [
+{
+"name": "AI视频",
+"up": 3,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002343.SZ",
+"name": "慈文传媒",
+"board": 4
+}
+]
+},
+{
+"name": "版权",
+"up": 3,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603096.SH",
+"name": "新经典",
+"board": 4
+}
+]
+},
+{
+"name": "水产品",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002696.SZ",
+"name": "百洋股份",
+"board": 4
+}
+]
+},
+{
+"name": "化工",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603968.SH",
+"name": "醋化股份",
+"board": 3
+}
+]
+},
+{
+"name": "冰雪产业",
+"up": 2,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000530.SZ",
+"name": "冰山冷热",
+"board": 2
+},
+{
+"ts_code": "601188.SH",
+"name": "龙江交通",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "出版",
+"up": 3,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603096.SH",
+"name": "新经典",
+"board": 4
+}
+]
+},
+{
+"name": "影视院线",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002343.SZ",
+"name": "慈文传媒",
+"board": 4
+}
+]
+},
+{
+"name": "饲料",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002696.SZ",
+"name": "百洋股份",
+"board": 4
+}
+]
+},
+{
+"name": "化学制品",
+"up": 2,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603968.SH",
+"name": "醋化股份",
+"board": 3
+},
+{
+"ts_code": "002917.SZ",
+"name": "金奥博",
+"board": 2
+}
+]
+},
+{
+"name": "通用设备",
+"up": 2,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000530.SZ",
+"name": "冰山冷热",
+"board": 2
+},
+{
+"ts_code": "600202.SH",
+"name": "哈空调",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261015",
+"date_fmt": "2026-10-15",
+"date_md": "10/15",
+"up_count": 36,
+"multi_count": 6,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "002696.SZ",
+"name": "百洋股份",
+"primary_concept": "水产品",
+"sw_l2": "饲料"
+},
+{
+"ts_code": "002343.SZ",
+"name": "慈文传媒",
+"primary_concept": "AI应用",
+"sw_l2": "影视院线"
+}
+],
+"concept": [
+{
+"name": "AI应用",
+"up": 2,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002343.SZ",
+"name": "慈文传媒",
+"board": 5
+}
+]
+},
+{
+"name": "水产品",
+"up": 1,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002696.SZ",
+"name": "百洋股份",
+"board": 5
+}
+]
+},
+{
+"name": "食品饮料",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "001318.SZ",
+"name": "阳光乳业",
+"board": 3
+}
+]
+},
+{
+"name": "冰雪产业",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000530.SZ",
+"name": "冰山冷热",
+"board": 3
+}
+]
+},
+{
+"name": "三季报增长",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "605189.SH",
+"name": "富春染织",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "影视院线",
+"up": 1,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002343.SZ",
+"name": "慈文传媒",
+"board": 5
+}
+]
+},
+{
+"name": "饲料",
+"up": 1,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002696.SZ",
+"name": "百洋股份",
+"board": 5
+}
+]
+},
+{
+"name": "通用设备",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000530.SZ",
+"name": "冰山冷热",
+"board": 3
+}
+]
+},
+{
+"name": "饮料乳品",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "001318.SZ",
+"name": "阳光乳业",
+"board": 3
+}
+]
+},
+{
+"name": "出版",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "601811.SH",
+"name": "新华文轩",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261016",
+"date_fmt": "2026-10-16",
+"date_md": "10/16",
+"up_count": 61,
+"multi_count": 7,
+"max_board": 11,
+"leaders": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"primary_concept": "并购重组",
+"sw_l2": "出版"
+}
+],
+"concept": [
+{
+"name": "并购重组",
+"up": 2,
+"multi": 1,
+"max": 11,
+"stocks": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 11
+}
+]
+},
+{
+"name": "体育产业",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000530.SZ",
+"name": "冰山冷热",
+"board": 4
+}
+]
+},
+{
+"name": "文化传媒",
+"up": 3,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "601811.SH",
+"name": "新华文轩",
+"board": 3
+},
+{
+"ts_code": "603999.SH",
+"name": "读者传媒",
+"board": 2
+}
+]
+},
+{
+"name": "AI应用",
+"up": 4,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"board": 2
+}
+]
+},
+{
+"name": "医药",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600668.SH",
+"name": "尖峰集团",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "出版",
+"up": 4,
+"multi": 3,
+"max": 11,
+"stocks": [
+{
+"ts_code": "600825.SH",
+"name": "新华传媒",
+"board": 11
+},
+{
+"ts_code": "601811.SH",
+"name": "新华文轩",
+"board": 3
+},
+{
+"ts_code": "603999.SH",
+"name": "读者传媒",
+"board": 2
+}
+]
+},
+{
+"name": "通用设备",
+"up": 5,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000530.SZ",
+"name": "冰山冷热",
+"board": 4
+}
+]
+},
+{
+"name": "水泥",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600668.SH",
+"name": "尖峰集团",
+"board": 2
+}
+]
+},
+{
+"name": "物流",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002889.SZ",
+"name": "东方嘉盛",
+"board": 2
+}
+]
+},
+{
+"name": "软件开发",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261019",
+"date_fmt": "2026-10-19",
+"date_md": "10/19",
+"up_count": 46,
+"multi_count": 11,
+"max_board": 3,
+"leaders": [
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"primary_concept": "AI应用",
+"sw_l2": "软件开发"
+},
+{
+"ts_code": "002889.SZ",
+"name": "东方嘉盛",
+"primary_concept": "芯片",
+"sw_l2": "物流"
+}
+],
+"concept": [
+{
+"name": "AI应用",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"board": 3
+}
+]
+},
+{
+"name": "芯片",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002889.SZ",
+"name": "东方嘉盛",
+"board": 3
+}
+]
+},
+{
+"name": "低空经济",
+"up": 5,
+"multi": 5,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603197.SH",
+"name": "保隆科技",
+"board": 2
+},
+{
+"ts_code": "002085.SZ",
+"name": "万丰奥威",
+"board": 2
+},
+{
+"ts_code": "600178.SH",
+"name": "东安动力",
+"board": 2
+},
+{
+"ts_code": "600860.SH",
+"name": "京城股份",
+"board": 2
+}
+]
+},
+{
+"name": "军工",
+"up": 3,
+"multi": 3,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002724.SZ",
+"name": "海洋王",
+"board": 2
+},
+{
+"ts_code": "600148.SH",
+"name": "长春一东",
+"board": 2
+},
+{
+"ts_code": "000576.SZ",
+"name": "甘化科工",
+"board": 2
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 9,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603278.SH",
+"name": "大业股份",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "软件开发",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"board": 3
+}
+]
+},
+{
+"name": "物流",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002889.SZ",
+"name": "东方嘉盛",
+"board": 3
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 10,
+"multi": 5,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603197.SH",
+"name": "保隆科技",
+"board": 2
+},
+{
+"ts_code": "002085.SZ",
+"name": "万丰奥威",
+"board": 2
+},
+{
+"ts_code": "600178.SH",
+"name": "东安动力",
+"board": 2
+},
+{
+"ts_code": "600148.SH",
+"name": "长春一东",
+"board": 2
+}
+]
+},
+{
+"name": "通用设备",
+"up": 3,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603278.SH",
+"name": "大业股份",
+"board": 2
+},
+{
+"ts_code": "600860.SH",
+"name": "京城股份",
+"board": 2
+}
+]
+},
+{
+"name": "地面兵装",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000576.SZ",
+"name": "甘化科工",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261020",
+"date_fmt": "2026-10-20",
+"date_md": "10/20",
+"up_count": 54,
+"multi_count": 14,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"primary_concept": "AI应用",
+"sw_l2": "软件开发"
+}
+],
+"concept": [
+{
+"name": "AI应用",
+"up": 5,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"board": 4
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 19,
+"multi": 5,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603278.SH",
+"name": "大业股份",
+"board": 3
+},
+{
+"ts_code": "603119.SH",
+"name": "浙江荣泰",
+"board": 2
+},
+{
+"ts_code": "603626.SH",
+"name": "科森科技",
+"board": 2
+},
+{
+"ts_code": "605488.SH",
+"name": "福莱新材",
+"board": 2
+}
+]
+},
+{
+"name": "低空经济",
+"up": 2,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600178.SH",
+"name": "东安动力",
+"board": 3
+},
+{
+"ts_code": "600860.SH",
+"name": "京城股份",
+"board": 3
+}
+]
+},
+{
+"name": "军工",
+"up": 2,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002724.SZ",
+"name": "海洋王",
+"board": 3
+},
+{
+"ts_code": "600148.SH",
+"name": "长春一东",
+"board": 3
+}
+]
+},
+{
+"name": "端侧AI",
+"up": 6,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "001323.SZ",
+"name": "慕思股份",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "软件开发",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"board": 4
+}
+]
+},
+{
+"name": "通用设备",
+"up": 6,
+"multi": 3,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603278.SH",
+"name": "大业股份",
+"board": 3
+},
+{
+"ts_code": "600860.SH",
+"name": "京城股份",
+"board": 3
+},
+{
+"ts_code": "002164.SZ",
+"name": "宁波东力",
+"board": 2
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 3,
+"multi": 3,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600178.SH",
+"name": "东安动力",
+"board": 3
+},
+{
+"ts_code": "600148.SH",
+"name": "长春一东",
+"board": 3
+},
+{
+"ts_code": "603119.SH",
+"name": "浙江荣泰",
+"board": 2
+}
+]
+},
+{
+"name": "照明设备",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002724.SZ",
+"name": "海洋王",
+"board": 3
+}
+]
+},
+{
+"name": "化学制药",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600267.SH",
+"name": "海正药业",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261021",
+"date_fmt": "2026-10-21",
+"date_md": "10/21",
+"up_count": 50,
+"multi_count": 16,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "603278.SH",
+"name": "大业股份",
+"primary_concept": "机器人概念",
+"sw_l2": "通用设备"
+},
+{
+"ts_code": "002724.SZ",
+"name": "海洋王",
+"primary_concept": "军工",
+"sw_l2": "照明设备"
+},
+{
+"ts_code": "600178.SH",
+"name": "东安动力",
+"primary_concept": "飞行汽车",
+"sw_l2": "汽车零部件"
+}
+],
+"concept": [
+{
+"name": "机器人概念",
+"up": 4,
+"multi": 3,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603278.SH",
+"name": "大业股份",
+"board": 4
+},
+{
+"ts_code": "002347.SZ",
+"name": "泰尔股份",
+"board": 2
+},
+{
+"ts_code": "001239.SZ",
+"name": "永达股份",
+"board": 2
+}
+]
+},
+{
+"name": "军工",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002724.SZ",
+"name": "海洋王",
+"board": 4
+}
+]
+},
+{
+"name": "飞行汽车",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600178.SH",
+"name": "东安动力",
+"board": 4
+}
+]
+},
+{
+"name": "算力",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002929.SZ",
+"name": "润建股份",
+"board": 3
+}
+]
+},
+{
+"name": "数据要素",
+"up": 7,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002076.SZ",
+"name": "星光股份",
+"board": 2
+},
+{
+"ts_code": "603636.SH",
+"name": "南威软件",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "通用设备",
+"up": 4,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603278.SH",
+"name": "大业股份",
+"board": 4
+},
+{
+"ts_code": "002347.SZ",
+"name": "泰尔股份",
+"board": 2
+}
+]
+},
+{
+"name": "照明设备",
+"up": 2,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002724.SZ",
+"name": "海洋王",
+"board": 4
+},
+{
+"ts_code": "002076.SZ",
+"name": "星光股份",
+"board": 2
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600178.SH",
+"name": "东安动力",
+"board": 4
+}
+]
+},
+{
+"name": "通信服务",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002929.SZ",
+"name": "润建股份",
+"board": 3
+}
+]
+},
+{
+"name": "通信设备",
+"up": 3,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002313.SZ",
+"name": "日海智能",
+"board": 2
+},
+{
+"ts_code": "603236.SH",
+"name": "移远通信",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261022",
+"date_fmt": "2026-10-22",
+"date_md": "10/22",
+"up_count": 33,
+"multi_count": 9,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "002724.SZ",
+"name": "海洋王",
+"primary_concept": "军工",
+"sw_l2": "照明设备"
+},
+{
+"ts_code": "603278.SH",
+"name": "大业股份",
+"primary_concept": "机器人概念",
+"sw_l2": "通用设备"
+}
+],
+"concept": [
+{
+"name": "机器人概念",
+"up": 13,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "603278.SH",
+"name": "大业股份",
+"board": 5
+}
+]
+},
+{
+"name": "军工",
+"up": 2,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002724.SZ",
+"name": "海洋王",
+"board": 5
+}
+]
+},
+{
+"name": "数据要素",
+"up": 2,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002076.SZ",
+"name": "星光股份",
+"board": 3
+},
+{
+"ts_code": "603138.SH",
+"name": "海量数据",
+"board": 2
+}
+]
+},
+{
+"name": "并购重组",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600293.SH",
+"name": "三峡新材",
+"board": 3
+}
+]
+},
+{
+"name": "化工",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603330.SH",
+"name": "天洋新材",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "通用设备",
+"up": 4,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "603278.SH",
+"name": "大业股份",
+"board": 5
+},
+{
+"ts_code": "600202.SH",
+"name": "哈空调",
+"board": 2
+}
+]
+},
+{
+"name": "照明设备",
+"up": 3,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002724.SZ",
+"name": "海洋王",
+"board": 5
+},
+{
+"ts_code": "002076.SZ",
+"name": "星光股份",
+"board": 3
+}
+]
+},
+{
+"name": "玻璃玻纤",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600293.SH",
+"name": "三峡新材",
+"board": 3
+}
+]
+},
+{
+"name": "IT服务",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603138.SH",
+"name": "海量数据",
+"board": 2
+}
+]
+},
+{
+"name": "一般零售",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600838.SH",
+"name": "上海九百",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261023",
+"date_fmt": "2026-10-23",
+"date_md": "10/23",
+"up_count": 82,
+"multi_count": 12,
+"max_board": 6,
+"leaders": [
+{
+"ts_code": "002724.SZ",
+"name": "海洋王",
+"primary_concept": "军工",
+"sw_l2": "照明设备"
+},
+{
+"ts_code": "603278.SH",
+"name": "大业股份",
+"primary_concept": "机器人概念",
+"sw_l2": "通用设备"
+}
+],
+"concept": [
+{
+"name": "机器人概念",
+"up": 40,
+"multi": 7,
+"max": 6,
+"stocks": [
+{
+"ts_code": "603278.SH",
+"name": "大业股份",
+"board": 6
+},
+{
+"ts_code": "003021.SZ",
+"name": "兆威机电",
+"board": 2
+},
+{
+"ts_code": "603028.SH",
+"name": "赛福天",
+"board": 2
+},
+{
+"ts_code": "603528.SH",
+"name": "多伦科技",
+"board": 2
+}
+]
+},
+{
+"name": "军工",
+"up": 3,
+"multi": 2,
+"max": 6,
+"stocks": [
+{
+"ts_code": "002724.SZ",
+"name": "海洋王",
+"board": 6
+},
+{
+"ts_code": "002535.SZ",
+"name": "林州重机",
+"board": 2
+}
+]
+},
+{
+"name": "零售",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600838.SH",
+"name": "上海九百",
+"board": 3
+}
+]
+},
+{
+"name": "芯片",
+"up": 6,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603933.SH",
+"name": "睿能科技",
+"board": 2
+}
+]
+},
+{
+"name": "乌克兰概念",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603280.SH",
+"name": "南方路机",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "通用设备",
+"up": 4,
+"multi": 2,
+"max": 6,
+"stocks": [
+{
+"ts_code": "603278.SH",
+"name": "大业股份",
+"board": 6
+},
+{
+"ts_code": "603028.SH",
+"name": "赛福天",
+"board": 2
+}
+]
+},
+{
+"name": "照明设备",
+"up": 1,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "002724.SZ",
+"name": "海洋王",
+"board": 6
+}
+]
+},
+{
+"name": "一般零售",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600838.SH",
+"name": "上海九百",
+"board": 3
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 6,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603089.SH",
+"name": "正裕工业",
+"board": 2
+},
+{
+"ts_code": "000678.SZ",
+"name": "襄阳轴承",
+"board": 2
+}
+]
+},
+{
+"name": "电机",
+"up": 2,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "003021.SZ",
+"name": "兆威机电",
+"board": 2
+},
+{
+"ts_code": "301502.SZ",
+"name": "华阳智能",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261026",
+"date_fmt": "2026-10-26",
+"date_md": "10/26",
+"up_count": 55,
+"multi_count": 15,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "600838.SH",
+"name": "上海九百",
+"primary_concept": "零售",
+"sw_l2": "一般零售"
+}
+],
+"concept": [
+{
+"name": "零售",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600838.SH",
+"name": "上海九百",
+"board": 4
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 26,
+"multi": 12,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603528.SH",
+"name": "多伦科技",
+"board": 3
+},
+{
+"ts_code": "603028.SH",
+"name": "赛福天",
+"board": 3
+},
+{
+"ts_code": "000678.SZ",
+"name": "襄阳轴承",
+"board": 3
+},
+{
+"ts_code": "603089.SH",
+"name": "正裕工业",
+"board": 3
+}
+]
+},
+{
+"name": "专用设备",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002535.SZ",
+"name": "林州重机",
+"board": 3
+}
+]
+},
+{
+"name": "房地产",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600094.SH",
+"name": "大名城",
+"board": 2
+}
+]
+},
+{
+"name": "AI应用",
+"up": 3,
+"multi": 0,
+"max": 1,
+"stocks": []
+}
+],
+"sw": [
+{
+"name": "一般零售",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600838.SH",
+"name": "上海九百",
+"board": 4
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 6,
+"multi": 4,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000678.SZ",
+"name": "襄阳轴承",
+"board": 3
+},
+{
+"ts_code": "603089.SH",
+"name": "正裕工业",
+"board": 3
+},
+{
+"ts_code": "000559.SZ",
+"name": "万向钱潮",
+"board": 2
+},
+{
+"ts_code": "000700.SZ",
+"name": "模塑科技",
+"board": 2
+}
+]
+},
+{
+"name": "专用设备",
+"up": 6,
+"multi": 3,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002535.SZ",
+"name": "林州重机",
+"board": 3
+},
+{
+"ts_code": "603337.SH",
+"name": "杰克科技",
+"board": 2
+},
+{
+"ts_code": "603901.SH",
+"name": "永创智能",
+"board": 2
+}
+]
+},
+{
+"name": "通用设备",
+"up": 5,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603028.SH",
+"name": "赛福天",
+"board": 3
+},
+{
+"ts_code": "002931.SZ",
+"name": "锋龙股份",
+"board": 2
+}
+]
+},
+{
+"name": "软件开发",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603528.SH",
+"name": "多伦科技",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261027",
+"date_fmt": "2026-10-27",
+"date_md": "10/27",
+"up_count": 41,
+"multi_count": 12,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "600838.SH",
+"name": "上海九百",
+"primary_concept": "零售",
+"sw_l2": "一般零售"
+}
+],
+"concept": [
+{
+"name": "零售",
+"up": 5,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "600838.SH",
+"name": "上海九百",
+"board": 5
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 12,
+"multi": 7,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000678.SZ",
+"name": "襄阳轴承",
+"board": 4
+},
+{
+"ts_code": "603528.SH",
+"name": "多伦科技",
+"board": 4
+},
+{
+"ts_code": "603028.SH",
+"name": "赛福天",
+"board": 4
+},
+{
+"ts_code": "002708.SZ",
+"name": "光洋股份",
+"board": 2
+}
+]
+},
+{
+"name": "食品饮料",
+"up": 3,
+"multi": 3,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002820.SZ",
+"name": "桂发祥",
+"board": 2
+},
+{
+"ts_code": "001219.SZ",
+"name": "青岛食品",
+"board": 2
+},
+{
+"ts_code": "001318.SZ",
+"name": "阳光乳业",
+"board": 2
+}
+]
+},
+{
+"name": "并购重组",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "301314.SZ",
+"name": "科瑞思",
+"board": 2
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 9,
+"multi": 0,
+"max": 1,
+"stocks": []
+}
+],
+"sw": [
+{
+"name": "一般零售",
+"up": 6,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "600838.SH",
+"name": "上海九百",
+"board": 5
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 8,
+"multi": 3,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000678.SZ",
+"name": "襄阳轴承",
+"board": 4
+},
+{
+"ts_code": "002708.SZ",
+"name": "光洋股份",
+"board": 2
+},
+{
+"ts_code": "605333.SH",
+"name": "沪光股份",
+"board": 2
+}
+]
+},
+{
+"name": "软件开发",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603528.SH",
+"name": "多伦科技",
+"board": 4
+}
+]
+},
+{
+"name": "通用设备",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603028.SH",
+"name": "赛福天",
+"board": 4
+}
+]
+},
+{
+"name": "休闲食品",
+"up": 2,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002820.SZ",
+"name": "桂发祥",
+"board": 2
+},
+{
+"ts_code": "001219.SZ",
+"name": "青岛食品",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261028",
+"date_fmt": "2026-10-28",
+"date_md": "10/28",
+"up_count": 72,
+"multi_count": 8,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "000678.SZ",
+"name": "襄阳轴承",
+"primary_concept": "机器人概念",
+"sw_l2": "汽车零部件"
+}
+],
+"concept": [
+{
+"name": "机器人概念",
+"up": 33,
+"multi": 3,
+"max": 5,
+"stocks": [
+{
+"ts_code": "000678.SZ",
+"name": "襄阳轴承",
+"board": 5
+},
+{
+"ts_code": "002708.SZ",
+"name": "光洋股份",
+"board": 3
+},
+{
+"ts_code": "603037.SH",
+"name": "凯众股份",
+"board": 2
+}
+]
+},
+{
+"name": "三季报增长",
+"up": 11,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "001219.SZ",
+"name": "青岛食品",
+"board": 3
+},
+{
+"ts_code": "001400.SZ",
+"name": "江顺科技",
+"board": 2
+}
+]
+},
+{
+"name": "AI视频",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600715.SH",
+"name": "文投控股",
+"board": 2
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "601956.SH",
+"name": "东贝集团",
+"board": 2
+}
+]
+},
+{
+"name": "零售",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600828.SH",
+"name": "茂业商业",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "汽车零部件",
+"up": 12,
+"multi": 3,
+"max": 5,
+"stocks": [
+{
+"ts_code": "000678.SZ",
+"name": "襄阳轴承",
+"board": 5
+},
+{
+"ts_code": "002708.SZ",
+"name": "光洋股份",
+"board": 3
+},
+{
+"ts_code": "603037.SH",
+"name": "凯众股份",
+"board": 2
+}
+]
+},
+{
+"name": "休闲食品",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "001219.SZ",
+"name": "青岛食品",
+"board": 3
+}
+]
+},
+{
+"name": "专用设备",
+"up": 5,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "001400.SZ",
+"name": "江顺科技",
+"board": 2
+}
+]
+},
+{
+"name": "家电零部件",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "601956.SH",
+"name": "东贝集团",
+"board": 2
+}
+]
+},
+{
+"name": "一般零售",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600828.SH",
+"name": "茂业商业",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261029",
+"date_fmt": "2026-10-29",
+"date_md": "10/29",
+"up_count": 39,
+"multi_count": 10,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "001219.SZ",
+"name": "青岛食品",
+"primary_concept": "实控人变更",
+"sw_l2": "休闲食品"
+},
+{
+"ts_code": "002708.SZ",
+"name": "光洋股份",
+"primary_concept": "机器人概念",
+"sw_l2": "汽车零部件"
+}
+],
+"concept": [
+{
+"name": "机器人概念",
+"up": 6,
+"multi": 4,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002708.SZ",
+"name": "光洋股份",
+"board": 4
+},
+{
+"ts_code": "601956.SH",
+"name": "东贝集团",
+"board": 3
+},
+{
+"ts_code": "002526.SZ",
+"name": "山东矿机",
+"board": 2
+},
+{
+"ts_code": "002943.SZ",
+"name": "宇晶股份",
+"board": 2
+}
+]
+},
+{
+"name": "实控人变更",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "001219.SZ",
+"name": "青岛食品",
+"board": 4
+}
+]
+},
+{
+"name": "AI应用",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600715.SH",
+"name": "文投控股",
+"board": 3
+}
+]
+},
+{
+"name": "商业航天",
+"up": 10,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603131.SH",
+"name": "上海沪工",
+"board": 2
+}
+]
+},
+{
+"name": "三季报增长",
+"up": 6,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603006.SH",
+"name": "联明股份",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "汽车零部件",
+"up": 2,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002708.SZ",
+"name": "光洋股份",
+"board": 4
+},
+{
+"ts_code": "603006.SH",
+"name": "联明股份",
+"board": 2
+}
+]
+},
+{
+"name": "休闲食品",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "001219.SZ",
+"name": "青岛食品",
+"board": 4
+}
+]
+},
+{
+"name": "家电零部件",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "601956.SH",
+"name": "东贝集团",
+"board": 3
+}
+]
+},
+{
+"name": "游戏",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600715.SH",
+"name": "文投控股",
+"board": 3
+}
+]
+},
+{
+"name": "通用设备",
+"up": 4,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603131.SH",
+"name": "上海沪工",
+"board": 2
+},
+{
+"ts_code": "002943.SZ",
+"name": "宇晶股份",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261030",
+"date_fmt": "2026-10-30",
+"date_md": "10/30",
+"up_count": 47,
+"multi_count": 9,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "001219.SZ",
+"name": "青岛食品",
+"primary_concept": "食品饮料",
+"sw_l2": "休闲食品"
+}
+],
+"concept": [
+{
+"name": "食品饮料",
+"up": 6,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "001219.SZ",
+"name": "青岛食品",
+"board": 5
+},
+{
+"ts_code": "605338.SH",
+"name": "巴比食品",
+"board": 2
+}
+]
+},
+{
+"name": "商业航天",
+"up": 3,
+"multi": 3,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603131.SH",
+"name": "上海沪工",
+"board": 3
+},
+{
+"ts_code": "600261.SH",
+"name": "阳光照明",
+"board": 2
+},
+{
+"ts_code": "603703.SH",
+"name": "盛洋科技",
+"board": 2
+}
+]
+},
+{
+"name": "脑机接口",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002172.SZ",
+"name": "澳洋健康",
+"board": 3
+}
+]
+},
+{
+"name": "医药",
+"up": 6,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002275.SZ",
+"name": "桂林三金",
+"board": 2
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 5,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "003032.SZ",
+"name": "传智教育",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "休闲食品",
+"up": 3,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "001219.SZ",
+"name": "青岛食品",
+"board": 5
+}
+]
+},
+{
+"name": "医疗服务",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002172.SZ",
+"name": "澳洋健康",
+"board": 3
+}
+]
+},
+{
+"name": "通用设备",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603131.SH",
+"name": "上海沪工",
+"board": 3
+}
+]
+},
+{
+"name": "中药",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002275.SZ",
+"name": "桂林三金",
+"board": 2
+}
+]
+},
+{
+"name": "光学光电子",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603703.SH",
+"name": "盛洋科技",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261102",
+"date_fmt": "2026-11-02",
+"date_md": "11/2",
+"up_count": 125,
+"multi_count": 11,
+"max_board": 6,
+"leaders": [
+{
+"ts_code": "001219.SZ",
+"name": "青岛食品",
+"primary_concept": "食品饮料",
+"sw_l2": "休闲食品"
+}
+],
+"concept": [
+{
+"name": "食品饮料",
+"up": 3,
+"multi": 2,
+"max": 6,
+"stocks": [
+{
+"ts_code": "001219.SZ",
+"name": "青岛食品",
+"board": 6
+},
+{
+"ts_code": "600189.SH",
+"name": "泉阳泉",
+"board": 2
+}
+]
+},
+{
+"name": "脑机接口",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002172.SZ",
+"name": "澳洋健康",
+"board": 4
+}
+]
+},
+{
+"name": "农业",
+"up": 3,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002086.SZ",
+"name": "东方海洋",
+"board": 3
+},
+{
+"ts_code": "000525.SZ",
+"name": "红太阳",
+"board": 2
+}
+]
+},
+{
+"name": "医药",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002275.SZ",
+"name": "桂林三金",
+"board": 3
+}
+]
+},
+{
+"name": "商业航天",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600261.SH",
+"name": "阳光照明",
+"board": 3
+}
+]
+}
+],
+"sw": [
+{
+"name": "休闲食品",
+"up": 1,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "001219.SZ",
+"name": "青岛食品",
+"board": 6
+}
+]
+},
+{
+"name": "医疗服务",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002172.SZ",
+"name": "澳洋健康",
+"board": 4
+}
+]
+},
+{
+"name": "中药",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002275.SZ",
+"name": "桂林三金",
+"board": 3
+}
+]
+},
+{
+"name": "农产品加工",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002086.SZ",
+"name": "东方海洋",
+"board": 3
+}
+]
+},
+{
+"name": "照明设备",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600261.SH",
+"name": "阳光照明",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261103",
+"date_fmt": "2026-11-03",
+"date_md": "11/3",
+"up_count": 48,
+"multi_count": 15,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "002086.SZ",
+"name": "东方海洋",
+"primary_concept": "水产品",
+"sw_l2": "农产品加工"
+},
+{
+"ts_code": "600261.SH",
+"name": "阳光照明",
+"primary_concept": "商业航天",
+"sw_l2": "照明设备"
+}
+],
+"concept": [
+{
+"name": "水产品",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002086.SZ",
+"name": "东方海洋",
+"board": 4
+}
+]
+},
+{
+"name": "商业航天",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600261.SH",
+"name": "阳光照明",
+"board": 4
+}
+]
+},
+{
+"name": "白酒",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000995.SZ",
+"name": "皇台酒业",
+"board": 3
+}
+]
+},
+{
+"name": "互动影游",
+"up": 3,
+"multi": 3,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600892.SH",
+"name": "大晟文化",
+"board": 2
+},
+{
+"ts_code": "603258.SH",
+"name": "电魂网络",
+"board": 2
+},
+{
+"ts_code": "600715.SH",
+"name": "文投控股",
+"board": 2
+}
+]
+},
+{
+"name": "锂电池",
+"up": 10,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002058.SZ",
+"name": "紫竹高科",
+"board": 2
+},
+{
+"ts_code": "600293.SH",
+"name": "三峡新材",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "农产品加工",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002086.SZ",
+"name": "东方海洋",
+"board": 4
+}
+]
+},
+{
+"name": "照明设备",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600261.SH",
+"name": "阳光照明",
+"board": 4
+}
+]
+},
+{
+"name": "白酒",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000995.SZ",
+"name": "皇台酒业",
+"board": 3
+}
+]
+},
+{
+"name": "游戏",
+"up": 3,
+"multi": 3,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600892.SH",
+"name": "大晟文化",
+"board": 2
+},
+{
+"ts_code": "603258.SH",
+"name": "电魂网络",
+"board": 2
+},
+{
+"ts_code": "600715.SH",
+"name": "文投控股",
+"board": 2
+}
+]
+},
+{
+"name": "电池",
+"up": 7,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002058.SZ",
+"name": "紫竹高科",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261104",
+"date_fmt": "2026-11-04",
+"date_md": "11/4",
+"up_count": 118,
+"multi_count": 12,
+"max_board": 3,
+"leaders": [
+{
+"ts_code": "002827.SZ",
+"name": "高争民爆",
+"primary_concept": "并购重组",
+"sw_l2": "化学制品"
+},
+{
+"ts_code": "600892.SH",
+"name": "大晟文化",
+"primary_concept": "互动影游",
+"sw_l2": "游戏"
+},
+{
+"ts_code": "601599.SH",
+"name": "浙文影业",
+"primary_concept": "AI视频",
+"sw_l2": "纺织制造"
+}
+],
+"concept": [
+{
+"name": "锂电池",
+"up": 3,
+"multi": 3,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002058.SZ",
+"name": "紫竹高科",
+"board": 3
+},
+{
+"ts_code": "002992.SZ",
+"name": "宝明科技",
+"board": 2
+},
+{
+"ts_code": "002088.SZ",
+"name": "鲁阳节能",
+"board": 2
+}
+]
+},
+{
+"name": "光伏",
+"up": 5,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002578.SZ",
+"name": "闽发铝业",
+"board": 3
+},
+{
+"ts_code": "603381.SH",
+"name": "永臻股份",
+"board": 2
+}
+]
+},
+{
+"name": "AI视频",
+"up": 4,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "601599.SH",
+"name": "浙文影业",
+"board": 3
+},
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"board": 3
+}
+]
+},
+{
+"name": "互动影游",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600892.SH",
+"name": "大晟文化",
+"board": 3
+}
+]
+},
+{
+"name": "并购重组",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002827.SZ",
+"name": "高争民爆",
+"board": 3
+}
+]
+}
+],
+"sw": [
+{
+"name": "工业金属",
+"up": 4,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002578.SZ",
+"name": "闽发铝业",
+"board": 3
+}
+]
+},
+{
+"name": "出版",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "605577.SH",
+"name": "龙版传媒",
+"board": 3
+}
+]
+},
+{
+"name": "化学制品",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002827.SZ",
+"name": "高争民爆",
+"board": 3
+}
+]
+},
+{
+"name": "纺织制造",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "601599.SH",
+"name": "浙文影业",
+"board": 3
+}
+]
+},
+{
+"name": "游戏",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600892.SH",
+"name": "大晟文化",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261105",
+"date_fmt": "2026-11-05",
+"date_md": "11/5",
+"up_count": 84,
+"multi_count": 21,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "002578.SZ",
+"name": "闽发铝业",
+"primary_concept": "光伏",
+"sw_l2": "工业金属"
+},
+{
+"ts_code": "601599.SH",
+"name": "浙文影业",
+"primary_concept": "AI应用",
+"sw_l2": "纺织制造"
+}
+],
+"concept": [
+{
+"name": "光伏",
+"up": 19,
+"multi": 5,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002578.SZ",
+"name": "闽发铝业",
+"board": 4
+},
+{
+"ts_code": "603381.SH",
+"name": "永臻股份",
+"board": 3
+},
+{
+"ts_code": "301697.SZ",
+"name": "贝特利",
+"board": 2
+},
+{
+"ts_code": "002309.SZ",
+"name": "中利集团",
+"board": 2
+}
+]
+},
+{
+"name": "AI应用",
+"up": 14,
+"multi": 3,
+"max": 4,
+"stocks": [
+{
+"ts_code": "601599.SH",
+"name": "浙文影业",
+"board": 4
+},
+{
+"ts_code": "603598.SH",
+"name": "引力传媒",
+"board": 2
+},
+{
+"ts_code": "605287.SH",
+"name": "德才股份",
+"board": 2
+}
+]
+},
+{
+"name": "锂电池",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002088.SZ",
+"name": "鲁阳节能",
+"board": 3
+}
+]
+},
+{
+"name": "芯片",
+"up": 8,
+"multi": 5,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600641.SH",
+"name": "先导基电",
+"board": 2
+},
+{
+"ts_code": "002081.SZ",
+"name": "金 螳 螂",
+"board": 2
+},
+{
+"ts_code": "600206.SH",
+"name": "有研新材",
+"board": 2
+},
+{
+"ts_code": "603893.SH",
+"name": "瑞芯微",
+"board": 2
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 8,
+"multi": 3,
+"max": 2,
+"stocks": [
+{
+"ts_code": "605488.SH",
+"name": "福莱新材",
+"board": 2
+},
+{
+"ts_code": "603657.SH",
+"name": "春光科技",
+"board": 2
+},
+{
+"ts_code": "003033.SZ",
+"name": "征和工业",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "工业金属",
+"up": 3,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002578.SZ",
+"name": "闽发铝业",
+"board": 4
+},
+{
+"ts_code": "000603.SZ",
+"name": "盛达资源",
+"board": 2
+}
+]
+},
+{
+"name": "纺织制造",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "601599.SH",
+"name": "浙文影业",
+"board": 4
+}
+]
+},
+{
+"name": "光伏设备",
+"up": 11,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603381.SH",
+"name": "永臻股份",
+"board": 3
+},
+{
+"ts_code": "301697.SZ",
+"name": "贝特利",
+"board": 2
+}
+]
+},
+{
+"name": "装修建材",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002088.SZ",
+"name": "鲁阳节能",
+"board": 3
+}
+]
+},
+{
+"name": "半导体",
+"up": 4,
+"multi": 3,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600641.SH",
+"name": "先导基电",
+"board": 2
+},
+{
+"ts_code": "600206.SH",
+"name": "有研新材",
+"board": 2
+},
+{
+"ts_code": "603893.SH",
+"name": "瑞芯微",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261106",
+"date_fmt": "2026-11-06",
+"date_md": "11/6",
+"up_count": 32,
+"multi_count": 11,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "002578.SZ",
+"name": "闽发铝业",
+"primary_concept": "光伏",
+"sw_l2": "工业金属"
+},
+{
+"ts_code": "601599.SH",
+"name": "浙文影业",
+"primary_concept": "AI应用",
+"sw_l2": "纺织制造"
+}
+],
+"concept": [
+{
+"name": "光伏",
+"up": 5,
+"multi": 3,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002578.SZ",
+"name": "闽发铝业",
+"board": 5
+},
+{
+"ts_code": "603381.SH",
+"name": "永臻股份",
+"board": 4
+},
+{
+"ts_code": "301697.SZ",
+"name": "贝特利",
+"board": 3
+}
+]
+},
+{
+"name": "AI应用",
+"up": 4,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "601599.SH",
+"name": "浙文影业",
+"board": 5
+}
+]
+},
+{
+"name": "锂电池",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002088.SZ",
+"name": "鲁阳节能",
+"board": 4
+}
+]
+},
+{
+"name": "芯片",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002388.SZ",
+"name": "新亚制程",
+"board": 3
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603657.SH",
+"name": "春光科技",
+"board": 3
+}
+]
+}
+],
+"sw": [
+{
+"name": "纺织制造",
+"up": 2,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "601599.SH",
+"name": "浙文影业",
+"board": 5
+}
+]
+},
+{
+"name": "工业金属",
+"up": 1,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002578.SZ",
+"name": "闽发铝业",
+"board": 5
+}
+]
+},
+{
+"name": "光伏设备",
+"up": 3,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603381.SH",
+"name": "永臻股份",
+"board": 4
+},
+{
+"ts_code": "301697.SZ",
+"name": "贝特利",
+"board": 3
+}
+]
+},
+{
+"name": "装修建材",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002088.SZ",
+"name": "鲁阳节能",
+"board": 4
+}
+]
+},
+{
+"name": "其他电子",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002388.SZ",
+"name": "新亚制程",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261109",
+"date_fmt": "2026-11-09",
+"date_md": "11/9",
+"up_count": 54,
+"multi_count": 9,
+"max_board": 6,
+"leaders": [
+{
+"ts_code": "002578.SZ",
+"name": "闽发铝业",
+"primary_concept": "光伏",
+"sw_l2": "工业金属"
+}
+],
+"concept": [
+{
+"name": "光伏",
+"up": 2,
+"multi": 2,
+"max": 6,
+"stocks": [
+{
+"ts_code": "002578.SZ",
+"name": "闽发铝业",
+"board": 6
+},
+{
+"ts_code": "603366.SH",
+"name": "日出东方",
+"board": 2
+}
+]
+},
+{
+"name": "冰雪产业",
+"up": 6,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "601188.SH",
+"name": "龙江交通",
+"board": 2
+}
+]
+},
+{
+"name": "农业",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000525.SZ",
+"name": "红太阳",
+"board": 2
+}
+]
+},
+{
+"name": "芯片",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002889.SZ",
+"name": "东方嘉盛",
+"board": 2
+}
+]
+},
+{
+"name": "零售",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600327.SH",
+"name": "大东方",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "工业金属",
+"up": 1,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "002578.SZ",
+"name": "闽发铝业",
+"board": 6
+}
+]
+},
+{
+"name": "一般零售",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600327.SH",
+"name": "大东方",
+"board": 2
+}
+]
+},
+{
+"name": "农化制品",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000525.SZ",
+"name": "红太阳",
+"board": 2
+}
+]
+},
+{
+"name": "厨卫电器",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603366.SH",
+"name": "日出东方",
+"board": 2
+}
+]
+},
+{
+"name": "炼化及贸易",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "001316.SZ",
+"name": "润贝航科",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261110",
+"date_fmt": "2026-11-10",
+"date_md": "11/10",
+"up_count": 93,
+"multi_count": 20,
+"max_board": 7,
+"leaders": [
+{
+"ts_code": "002578.SZ",
+"name": "闽发铝业",
+"primary_concept": "光伏",
+"sw_l2": "工业金属"
+}
+],
+"concept": [
+{
+"name": "光伏",
+"up": 4,
+"multi": 2,
+"max": 7,
+"stocks": [
+{
+"ts_code": "002578.SZ",
+"name": "闽发铝业",
+"board": 7
+},
+{
+"ts_code": "603366.SH",
+"name": "日出东方",
+"board": 3
+}
+]
+},
+{
+"name": "冰雪产业",
+"up": 2,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "601188.SH",
+"name": "龙江交通",
+"board": 3
+},
+{
+"ts_code": "000530.SZ",
+"name": "冰山冷热",
+"board": 2
+}
+]
+},
+{
+"name": "零售",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600327.SH",
+"name": "大东方",
+"board": 3
+}
+]
+},
+{
+"name": "算力",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002310.SZ",
+"name": "东方新能",
+"board": 3
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 26,
+"multi": 5,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002708.SZ",
+"name": "光洋股份",
+"board": 2
+},
+{
+"ts_code": "002931.SZ",
+"name": "锋龙股份",
+"board": 2
+},
+{
+"ts_code": "603121.SH",
+"name": "华培动力",
+"board": 2
+},
+{
+"ts_code": "600609.SH",
+"name": "金杯汽车",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "工业金属",
+"up": 2,
+"multi": 1,
+"max": 7,
+"stocks": [
+{
+"ts_code": "002578.SZ",
+"name": "闽发铝业",
+"board": 7
+}
+]
+},
+{
+"name": "一般零售",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600327.SH",
+"name": "大东方",
+"board": 3
+}
+]
+},
+{
+"name": "厨卫电器",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603366.SH",
+"name": "日出东方",
+"board": 3
+}
+]
+},
+{
+"name": "电力",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002310.SZ",
+"name": "东方新能",
+"board": 3
+}
+]
+},
+{
+"name": "铁路公路",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "601188.SH",
+"name": "龙江交通",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261111",
+"date_fmt": "2026-11-11",
+"date_md": "11/11",
+"up_count": 85,
+"multi_count": 19,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "603366.SH",
+"name": "日出东方",
+"primary_concept": "光伏",
+"sw_l2": "厨卫电器"
+},
+{
+"ts_code": "600327.SH",
+"name": "大东方",
+"primary_concept": "零售",
+"sw_l2": "一般零售"
+}
+],
+"concept": [
+{
+"name": "光伏",
+"up": 7,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603366.SH",
+"name": "日出东方",
+"board": 4
+}
+]
+},
+{
+"name": "零售",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600327.SH",
+"name": "大东方",
+"board": 4
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 22,
+"multi": 7,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002931.SZ",
+"name": "锋龙股份",
+"board": 3
+},
+{
+"ts_code": "002708.SZ",
+"name": "光洋股份",
+"board": 3
+},
+{
+"ts_code": "002209.SZ",
+"name": "达 意 隆",
+"board": 2
+},
+{
+"ts_code": "001339.SZ",
+"name": "智微智能",
+"board": 2
+}
+]
+},
+{
+"name": "AI应用",
+"up": 3,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600715.SH",
+"name": "文投控股",
+"board": 3
+},
+{
+"ts_code": "601595.SH",
+"name": "上海电影",
+"board": 2
+}
+]
+},
+{
+"name": "天然气",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603706.SH",
+"name": "东方环宇",
+"board": 3
+}
+]
+}
+],
+"sw": [
+{
+"name": "一般零售",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600327.SH",
+"name": "大东方",
+"board": 4
+}
+]
+},
+{
+"name": "厨卫电器",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603366.SH",
+"name": "日出东方",
+"board": 4
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 10,
+"multi": 3,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002708.SZ",
+"name": "光洋股份",
+"board": 3
+},
+{
+"ts_code": "000678.SZ",
+"name": "襄阳轴承",
+"board": 2
+},
+{
+"ts_code": "605255.SH",
+"name": "天普股份",
+"board": 2
+}
+]
+},
+{
+"name": "游戏",
+"up": 4,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600715.SH",
+"name": "文投控股",
+"board": 3
+},
+{
+"ts_code": "002425.SZ",
+"name": "凯撒文化",
+"board": 2
+}
+]
+},
+{
+"name": "通用设备",
+"up": 8,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002931.SZ",
+"name": "锋龙股份",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261112",
+"date_fmt": "2026-11-12",
+"date_md": "11/12",
+"up_count": 37,
+"multi_count": 11,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "603366.SH",
+"name": "日出东方",
+"primary_concept": "光伏",
+"sw_l2": "厨卫电器"
+},
+{
+"ts_code": "600327.SH",
+"name": "大东方",
+"primary_concept": "零售",
+"sw_l2": "一般零售"
+}
+],
+"concept": [
+{
+"name": "光伏",
+"up": 2,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "603366.SH",
+"name": "日出东方",
+"board": 5
+},
+{
+"ts_code": "603396.SH",
+"name": "金辰股份",
+"board": 2
+}
+]
+},
+{
+"name": "零售",
+"up": 3,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "600327.SH",
+"name": "大东方",
+"board": 5
+}
+]
+},
+{
+"name": "天然气",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603706.SH",
+"name": "东方环宇",
+"board": 4
+}
+]
+},
+{
+"name": "实控人变更",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002623.SZ",
+"name": "亚玛顿",
+"board": 4
+}
+]
+},
+{
+"name": "芯片",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "605255.SH",
+"name": "天普股份",
+"board": 3
+}
+]
+}
+],
+"sw": [
+{
+"name": "一般零售",
+"up": 3,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "600327.SH",
+"name": "大东方",
+"board": 5
+}
+]
+},
+{
+"name": "厨卫电器",
+"up": 1,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "603366.SH",
+"name": "日出东方",
+"board": 5
+}
+]
+},
+{
+"name": "光伏设备",
+"up": 2,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002623.SZ",
+"name": "亚玛顿",
+"board": 4
+},
+{
+"ts_code": "603396.SH",
+"name": "金辰股份",
+"board": 2
+}
+]
+},
+{
+"name": "燃气",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603706.SH",
+"name": "东方环宇",
+"board": 4
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "605255.SH",
+"name": "天普股份",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261113",
+"date_fmt": "2026-11-13",
+"date_md": "11/13",
+"up_count": 37,
+"multi_count": 7,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "605255.SH",
+"name": "天普股份",
+"primary_concept": "实控人变更",
+"sw_l2": "汽车零部件"
+}
+],
+"concept": [
+{
+"name": "实控人变更",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "605255.SH",
+"name": "天普股份",
+"board": 4
+}
+]
+},
+{
+"name": "游戏",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002148.SZ",
+"name": "北纬科技",
+"board": 3
+}
+]
+},
+{
+"name": "光伏",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603396.SH",
+"name": "金辰股份",
+"board": 3
+}
+]
+},
+{
+"name": "芯片",
+"up": 4,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "001358.SZ",
+"name": "兴欣新材",
+"board": 2
+}
+]
+},
+{
+"name": "农业",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600467.SH",
+"name": "好当家",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "汽车零部件",
+"up": 6,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "605255.SH",
+"name": "天普股份",
+"board": 4
+}
+]
+},
+{
+"name": "光伏设备",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603396.SH",
+"name": "金辰股份",
+"board": 3
+}
+]
+},
+{
+"name": "通信服务",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002148.SZ",
+"name": "北纬科技",
+"board": 3
+}
+]
+},
+{
+"name": "一般零售",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002187.SZ",
+"name": "广百股份",
+"board": 2
+}
+]
+},
+{
+"name": "化学制品",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "001358.SZ",
+"name": "兴欣新材",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261116",
+"date_fmt": "2026-11-16",
+"date_md": "11/16",
+"up_count": 32,
+"multi_count": 11,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "002148.SZ",
+"name": "北纬科技",
+"primary_concept": "游戏",
+"sw_l2": "通信服务"
+}
+],
+"concept": [
+{
+"name": "游戏",
+"up": 2,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002148.SZ",
+"name": "北纬科技",
+"board": 4
+},
+{
+"ts_code": "002425.SZ",
+"name": "凯撒文化",
+"board": 2
+}
+]
+},
+{
+"name": "零售",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002187.SZ",
+"name": "广百股份",
+"board": 3
+}
+]
+},
+{
+"name": "基础建设",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002205.SZ",
+"name": "国统股份",
+"board": 3
+}
+]
+},
+{
+"name": "文化传媒",
+"up": 5,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002905.SZ",
+"name": "金逸影视",
+"board": 2
+},
+{
+"ts_code": "600715.SH",
+"name": "文投控股",
+"board": 2
+}
+]
+},
+{
+"name": "锂电池",
+"up": 4,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002748.SZ",
+"name": "世龙实业",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "通信服务",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002148.SZ",
+"name": "北纬科技",
+"board": 4
+}
+]
+},
+{
+"name": "一般零售",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002187.SZ",
+"name": "广百股份",
+"board": 3
+}
+]
+},
+{
+"name": "水泥",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002205.SZ",
+"name": "国统股份",
+"board": 3
+}
+]
+},
+{
+"name": "游戏",
+"up": 2,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002425.SZ",
+"name": "凯撒文化",
+"board": 2
+},
+{
+"ts_code": "600715.SH",
+"name": "文投控股",
+"board": 2
+}
+]
+},
+{
+"name": "化学原料",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002748.SZ",
+"name": "世龙实业",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261117",
+"date_fmt": "2026-11-17",
+"date_md": "11/17",
+"up_count": 37,
+"multi_count": 6,
+"max_board": 3,
+"leaders": [
+{
+"ts_code": "002685.SZ",
+"name": "华东重机",
+"primary_concept": "算力",
+"sw_l2": "工程机械"
+}
+],
+"concept": [
+{
+"name": "算力",
+"up": 5,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002685.SZ",
+"name": "华东重机",
+"board": 3
+}
+]
+},
+{
+"name": "家电",
+"up": 3,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000521.SZ",
+"name": "长虹美菱",
+"board": 2
+},
+{
+"ts_code": "002959.SZ",
+"name": "小熊电器",
+"board": 2
+}
+]
+},
+{
+"name": "智能电网",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000533.SZ",
+"name": "顺钠股份",
+"board": 2
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600936.SH",
+"name": "北投科技",
+"board": 2
+}
+]
+},
+{
+"name": "端侧AI",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002861.SZ",
+"name": "瀛通通讯",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "工程机械",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002685.SZ",
+"name": "华东重机",
+"board": 3
+}
+]
+},
+{
+"name": "小家电",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002959.SZ",
+"name": "小熊电器",
+"board": 2
+}
+]
+},
+{
+"name": "消费电子",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002861.SZ",
+"name": "瀛通通讯",
+"board": 2
+}
+]
+},
+{
+"name": "电网设备",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000533.SZ",
+"name": "顺钠股份",
+"board": 2
+}
+]
+},
+{
+"name": "电视广播",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600936.SH",
+"name": "北投科技",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261118",
+"date_fmt": "2026-11-18",
+"date_md": "11/18",
+"up_count": 41,
+"multi_count": 8,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "002685.SZ",
+"name": "华东重机",
+"primary_concept": "算力",
+"sw_l2": "工程机械"
+}
+],
+"concept": [
+{
+"name": "算力",
+"up": 23,
+"multi": 4,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002685.SZ",
+"name": "华东重机",
+"board": 4
+},
+{
+"ts_code": "600410.SH",
+"name": "华胜天成",
+"board": 2
+},
+{
+"ts_code": "002771.SZ",
+"name": "真视通",
+"board": 2
+},
+{
+"ts_code": "301391.SZ",
+"name": "卡莱特",
+"board": 2
+}
+]
+},
+{
+"name": "芯片",
+"up": 3,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603030.SH",
+"name": "全筑股份",
+"board": 2
+},
+{
+"ts_code": "603324.SH",
+"name": "盛剑科技",
+"board": 2
+}
+]
+},
+{
+"name": "电源",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002843.SZ",
+"name": "泰嘉股份",
+"board": 2
+}
+]
+},
+{
+"name": "化工",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000707.SZ",
+"name": "双环科技",
+"board": 2
+}
+]
+},
+{
+"name": "家电",
+"up": 4,
+"multi": 0,
+"max": 1,
+"stocks": []
+}
+],
+"sw": [
+{
+"name": "工程机械",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002685.SZ",
+"name": "华东重机",
+"board": 4
+}
+]
+},
+{
+"name": "IT服务",
+"up": 7,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600410.SH",
+"name": "华胜天成",
+"board": 2
+},
+{
+"ts_code": "002771.SZ",
+"name": "真视通",
+"board": 2
+}
+]
+},
+{
+"name": "计算机设备",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "301391.SZ",
+"name": "卡莱特",
+"board": 2
+}
+]
+},
+{
+"name": "通用设备",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002843.SZ",
+"name": "泰嘉股份",
+"board": 2
+}
+]
+},
+{
+"name": "化学原料",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000707.SZ",
+"name": "双环科技",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261119",
+"date_fmt": "2026-11-19",
+"date_md": "11/19",
+"up_count": 23,
+"multi_count": 5,
+"max_board": 3,
+"leaders": [
+{
+"ts_code": "002771.SZ",
+"name": "真视通",
+"primary_concept": "算力",
+"sw_l2": "IT服务"
+},
+{
+"ts_code": "603030.SH",
+"name": "全筑股份",
+"primary_concept": "芯片",
+"sw_l2": "装修装饰"
+},
+{
+"ts_code": "603324.SH",
+"name": "盛剑科技",
+"primary_concept": "芯片",
+"sw_l2": "环保设备"
+}
+],
+"concept": [
+{
+"name": "芯片",
+"up": 11,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603030.SH",
+"name": "全筑股份",
+"board": 3
+},
+{
+"ts_code": "603324.SH",
+"name": "盛剑科技",
+"board": 3
+}
+]
+},
+{
+"name": "算力",
+"up": 4,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002771.SZ",
+"name": "真视通",
+"board": 3
+},
+{
+"ts_code": "600156.SH",
+"name": "华升股份",
+"board": 2
+}
+]
+},
+{
+"name": "金属铟",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000711.SZ",
+"name": "京蓝科技",
+"board": 2
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 2,
+"multi": 0,
+"max": 1,
+"stocks": []
+},
+{
+"name": "PCB",
+"up": 1,
+"multi": 0,
+"max": 1,
+"stocks": []
+}
+],
+"sw": [
+{
+"name": "IT服务",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002771.SZ",
+"name": "真视通",
+"board": 3
+}
+]
+},
+{
+"name": "环保设备",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603324.SH",
+"name": "盛剑科技",
+"board": 3
+}
+]
+},
+{
+"name": "装修装饰",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603030.SH",
+"name": "全筑股份",
+"board": 3
+}
+]
+},
+{
+"name": "环境治理",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000711.SZ",
+"name": "京蓝科技",
+"board": 2
+}
+]
+},
+{
+"name": "纺织制造",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600156.SH",
+"name": "华升股份",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261120",
+"date_fmt": "2026-11-20",
+"date_md": "11/20",
+"up_count": 28,
+"multi_count": 3,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "603324.SH",
+"name": "盛剑科技",
+"primary_concept": "芯片",
+"sw_l2": "环保设备"
+},
+{
+"ts_code": "002771.SZ",
+"name": "真视通",
+"primary_concept": "算力",
+"sw_l2": "IT服务"
+}
+],
+"concept": [
+{
+"name": "芯片",
+"up": 6,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603324.SH",
+"name": "盛剑科技",
+"board": 4
+}
+]
+},
+{
+"name": "算力",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002771.SZ",
+"name": "真视通",
+"board": 4
+}
+]
+},
+{
+"name": "PCB概念",
+"up": 5,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002579.SZ",
+"name": "中京电子",
+"board": 2
+}
+]
+},
+{
+"name": "农业",
+"up": 5,
+"multi": 0,
+"max": 1,
+"stocks": []
+},
+{
+"name": "机器人概念",
+"up": 4,
+"multi": 0,
+"max": 1,
+"stocks": []
+}
+],
+"sw": [
+{
+"name": "IT服务",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002771.SZ",
+"name": "真视通",
+"board": 4
+}
+]
+},
+{
+"name": "环保设备",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603324.SH",
+"name": "盛剑科技",
+"board": 4
+}
+]
+},
+{
+"name": "元件",
+"up": 6,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002579.SZ",
+"name": "中京电子",
+"board": 2
+}
+]
+},
+{
+"name": "化学制品",
+"up": 2,
+"multi": 0,
+"max": 1,
+"stocks": []
+},
+{
+"name": "数字媒体",
+"up": 2,
+"multi": 0,
+"max": 1,
+"stocks": []
+}
+]
+},
+{
+"v": 1,
+"date": "20261123",
+"date_fmt": "2026-11-23",
+"date_md": "11/23",
+"up_count": 146,
+"multi_count": 16,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "002771.SZ",
+"name": "真视通",
+"primary_concept": "算力",
+"sw_l2": "IT服务"
+},
+{
+"ts_code": "603324.SH",
+"name": "盛剑科技",
+"primary_concept": "芯片",
+"sw_l2": "环保设备"
+}
+],
+"concept": [
+{
+"name": "芯片",
+"up": 9,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "603324.SH",
+"name": "盛剑科技",
+"board": 5
+},
+{
+"ts_code": "603004.SH",
+"name": "鼎龙科技",
+"board": 2
+}
+]
+},
+{
+"name": "算力",
+"up": 6,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002771.SZ",
+"name": "真视通",
+"board": 5
+},
+{
+"ts_code": "002642.SZ",
+"name": "荣联科技",
+"board": 2
+}
+]
+},
+{
+"name": "PCB",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002579.SZ",
+"name": "中京电子",
+"board": 3
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 67,
+"multi": 3,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603960.SH",
+"name": "克来机电",
+"board": 2
+},
+{
+"ts_code": "301313.SZ",
+"name": "凡拓数创",
+"board": 2
+},
+{
+"ts_code": "605018.SH",
+"name": "长华集团",
+"board": 2
+}
+]
+},
+{
+"name": "农业",
+"up": 5,
+"multi": 3,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002086.SZ",
+"name": "东方海洋",
+"board": 2
+},
+{
+"ts_code": "600467.SH",
+"name": "好当家",
+"board": 2
+},
+{
+"ts_code": "002548.SZ",
+"name": "金新农",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "IT服务",
+"up": 5,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002771.SZ",
+"name": "真视通",
+"board": 5
+},
+{
+"ts_code": "002642.SZ",
+"name": "荣联科技",
+"board": 2
+}
+]
+},
+{
+"name": "环保设备",
+"up": 1,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "603324.SH",
+"name": "盛剑科技",
+"board": 5
+}
+]
+},
+{
+"name": "元件",
+"up": 7,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002579.SZ",
+"name": "中京电子",
+"board": 3
+},
+{
+"ts_code": "002199.SZ",
+"name": "东晶电子",
+"board": 2
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 23,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603960.SH",
+"name": "克来机电",
+"board": 2
+},
+{
+"ts_code": "605018.SH",
+"name": "长华集团",
+"board": 2
+}
+]
+},
+{
+"name": "通用设备",
+"up": 15,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000530.SZ",
+"name": "冰山冷热",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261124",
+"date_fmt": "2026-11-24",
+"date_md": "11/24",
+"up_count": 55,
+"multi_count": 30,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "002579.SZ",
+"name": "中京电子",
+"primary_concept": "PCB概念",
+"sw_l2": "元件"
+}
+],
+"concept": [
+{
+"name": "PCB概念",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002579.SZ",
+"name": "中京电子",
+"board": 4
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 19,
+"multi": 12,
+"max": 3,
+"stocks": [
+{
+"ts_code": "605018.SH",
+"name": "长华集团",
+"board": 3
+},
+{
+"ts_code": "002164.SZ",
+"name": "宁波东力",
+"board": 2
+},
+{
+"ts_code": "002708.SZ",
+"name": "光洋股份",
+"board": 2
+},
+{
+"ts_code": "301575.SZ",
+"name": "艾芬达",
+"board": 2
+}
+]
+},
+{
+"name": "农业",
+"up": 2,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002086.SZ",
+"name": "东方海洋",
+"board": 3
+},
+{
+"ts_code": "002548.SZ",
+"name": "金新农",
+"board": 3
+}
+]
+},
+{
+"name": "光通信",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603960.SH",
+"name": "克来机电",
+"board": 3
+}
+]
+},
+{
+"name": "算力",
+"up": 7,
+"multi": 3,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002685.SZ",
+"name": "华东重机",
+"board": 2
+},
+{
+"ts_code": "001229.SZ",
+"name": "魅视科技",
+"board": 2
+},
+{
+"ts_code": "301252.SZ",
+"name": "同星科技",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "元件",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002579.SZ",
+"name": "中京电子",
+"board": 4
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 8,
+"multi": 6,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603960.SH",
+"name": "克来机电",
+"board": 3
+},
+{
+"ts_code": "605018.SH",
+"name": "长华集团",
+"board": 3
+},
+{
+"ts_code": "001278.SZ",
+"name": "一彬科技",
+"board": 2
+},
+{
+"ts_code": "002708.SZ",
+"name": "光洋股份",
+"board": 2
+}
+]
+},
+{
+"name": "农产品加工",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002086.SZ",
+"name": "东方海洋",
+"board": 3
+}
+]
+},
+{
+"name": "饲料",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002548.SZ",
+"name": "金新农",
+"board": 3
+}
+]
+},
+{
+"name": "通用设备",
+"up": 5,
+"multi": 5,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002164.SZ",
+"name": "宁波东力",
+"board": 2
+},
+{
+"ts_code": "002122.SZ",
+"name": "汇洲智能",
+"board": 2
+},
+{
+"ts_code": "002931.SZ",
+"name": "锋龙股份",
+"board": 2
+},
+{
+"ts_code": "603662.SH",
+"name": "柯力传感",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261125",
+"date_fmt": "2026-11-25",
+"date_md": "11/25",
+"up_count": 51,
+"multi_count": 14,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "002579.SZ",
+"name": "中京电子",
+"primary_concept": "PCB",
+"sw_l2": "元件"
+}
+],
+"concept": [
+{
+"name": "PCB",
+"up": 1,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002579.SZ",
+"name": "中京电子",
+"board": 5
+}
+]
+},
+{
+"name": "农业",
+"up": 5,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002548.SZ",
+"name": "金新农",
+"board": 4
+}
+]
+},
+{
+"name": "光通信",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603960.SH",
+"name": "克来机电",
+"board": 4
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 3,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002164.SZ",
+"name": "宁波东力",
+"board": 3
+},
+{
+"ts_code": "603926.SH",
+"name": "铁流股份",
+"board": 3
+}
+]
+},
+{
+"name": "ST摘帽",
+"up": 2,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002122.SZ",
+"name": "汇洲智能",
+"board": 3
+},
+{
+"ts_code": "002872.SZ",
+"name": "天圣制药",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "元件",
+"up": 1,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002579.SZ",
+"name": "中京电子",
+"board": 5
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 2,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603960.SH",
+"name": "克来机电",
+"board": 4
+},
+{
+"ts_code": "603926.SH",
+"name": "铁流股份",
+"board": 3
+}
+]
+},
+{
+"name": "饲料",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002548.SZ",
+"name": "金新农",
+"board": 4
+}
+]
+},
+{
+"name": "通用设备",
+"up": 2,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002164.SZ",
+"name": "宁波东力",
+"board": 3
+},
+{
+"ts_code": "002122.SZ",
+"name": "汇洲智能",
+"board": 3
+}
+]
+},
+{
+"name": "一般零售",
+"up": 4,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600814.SH",
+"name": "杭州解百",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261126",
+"date_fmt": "2026-11-26",
+"date_md": "11/26",
+"up_count": 65,
+"multi_count": 14,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "603960.SH",
+"name": "克来机电",
+"primary_concept": "机器人概念",
+"sw_l2": "汽车零部件"
+}
+],
+"concept": [
+{
+"name": "机器人概念",
+"up": 8,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "603960.SH",
+"name": "克来机电",
+"board": 5
+},
+{
+"ts_code": "002144.SZ",
+"name": "宏达高科",
+"board": 2
+}
+]
+},
+{
+"name": "零售",
+"up": 3,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600814.SH",
+"name": "杭州解百",
+"board": 4
+},
+{
+"ts_code": "600280.SH",
+"name": "中央商场",
+"board": 2
+}
+]
+},
+{
+"name": "化工",
+"up": 8,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600722.SH",
+"name": "金牛化工",
+"board": 3
+},
+{
+"ts_code": "600227.SH",
+"name": "赤天化",
+"board": 2
+}
+]
+},
+{
+"name": "芯片",
+"up": 8,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603030.SH",
+"name": "全筑股份",
+"board": 3
+},
+{
+"ts_code": "603324.SH",
+"name": "盛剑科技",
+"board": 2
+}
+]
+},
+{
+"name": "商业航天",
+"up": 4,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002651.SZ",
+"name": "利君股份",
+"board": 3
+}
+]
+}
+],
+"sw": [
+{
+"name": "汽车零部件",
+"up": 5,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "603960.SH",
+"name": "克来机电",
+"board": 5
+}
+]
+},
+{
+"name": "一般零售",
+"up": 3,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "600814.SH",
+"name": "杭州解百",
+"board": 4
+},
+{
+"ts_code": "600280.SH",
+"name": "中央商场",
+"board": 2
+}
+]
+},
+{
+"name": "装修装饰",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603030.SH",
+"name": "全筑股份",
+"board": 3
+}
+]
+},
+{
+"name": "化学原料",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600722.SH",
+"name": "金牛化工",
+"board": 3
+}
+]
+},
+{
+"name": "化学制药",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002872.SZ",
+"name": "天圣制药",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261127",
+"date_fmt": "2026-11-27",
+"date_md": "11/27",
+"up_count": 417,
+"multi_count": 29,
+"max_board": 6,
+"leaders": [
+{
+"ts_code": "603960.SH",
+"name": "克来机电",
+"primary_concept": "机器人概念",
+"sw_l2": "汽车零部件"
+}
+],
+"concept": [
+{
+"name": "机器人概念",
+"up": 56,
+"multi": 4,
+"max": 6,
+"stocks": [
+{
+"ts_code": "603960.SH",
+"name": "克来机电",
+"board": 6
+},
+{
+"ts_code": "002144.SZ",
+"name": "宏达高科",
+"board": 3
+},
+{
+"ts_code": "603051.SH",
+"name": "鹿山新材",
+"board": 2
+},
+{
+"ts_code": "603373.SH",
+"name": "安邦护卫",
+"board": 2
+}
+]
+},
+{
+"name": "芯片",
+"up": 116,
+"multi": 6,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603030.SH",
+"name": "全筑股份",
+"board": 4
+},
+{
+"ts_code": "600520.SH",
+"name": "三佳科技",
+"board": 2
+},
+{
+"ts_code": "002077.SZ",
+"name": "大港股份",
+"board": 2
+},
+{
+"ts_code": "002081.SZ",
+"name": "金 螳 螂",
+"board": 2
+}
+]
+},
+{
+"name": "军工",
+"up": 3,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002651.SZ",
+"name": "利君股份",
+"board": 4
+}
+]
+},
+{
+"name": "ST摘帽",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002872.SZ",
+"name": "天圣制药",
+"board": 4
+}
+]
+},
+{
+"name": "算力",
+"up": 71,
+"multi": 6,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002197.SZ",
+"name": "证通电子",
+"board": 3
+},
+{
+"ts_code": "000889.SZ",
+"name": "中嘉博创",
+"board": 2
+},
+{
+"ts_code": "300324.SZ",
+"name": "旋极信息",
+"board": 2
+},
+{
+"ts_code": "002298.SZ",
+"name": "中电鑫龙",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "汽车零部件",
+"up": 24,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "603960.SH",
+"name": "克来机电",
+"board": 6
+}
+]
+},
+{
+"name": "装修装饰",
+"up": 4,
+"multi": 3,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603030.SH",
+"name": "全筑股份",
+"board": 4
+},
+{
+"ts_code": "002081.SZ",
+"name": "金 螳 螂",
+"board": 2
+},
+{
+"ts_code": "002713.SZ",
+"name": "东易日盛",
+"board": 2
+}
+]
+},
+{
+"name": "化学制药",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002872.SZ",
+"name": "天圣制药",
+"board": 4
+}
+]
+},
+{
+"name": "航空装备",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002651.SZ",
+"name": "利君股份",
+"board": 4
+}
+]
+},
+{
+"name": "计算机设备",
+"up": 12,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002197.SZ",
+"name": "证通电子",
+"board": 3
+},
+{
+"ts_code": "300324.SZ",
+"name": "旋极信息",
+"board": 2
+}
+]
+}
+]
+}
+]
+}

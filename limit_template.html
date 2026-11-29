@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>涨停地图</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f4f4f2; --ink: #1f2b4d; --muted: #646b81;
+    --hair: color-mix(in oklab, var(--ink) 12%, transparent);
+    --up: #c8402f; --down: #1f8a5b; --cold: #2f5d8a; --warm: #b8651a;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Geist", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 15px; line-height: 1.55;
+  }
+  a { color: inherit; }
+  button, select, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:disabled, select:disabled { opacity: .45; cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .up { color: var(--up); } .down { color: var(--down); }
+  .num, .table, .kpi .v { font-variant-numeric: tabular-nums; }
+
+  header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in oklab, var(--bg) 94%, transparent);
+               backdrop-filter: blur(6px); border-bottom: 1px solid var(--hair); }
+  .bar { max-width: 1240px; margin: 0 auto; padding: 12px 20px 0; }
+  .brand { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 18px; flex-wrap: wrap; }
+  .brand h1 { font-size: 18px; margin: 0; font-weight: 650; }
+  .meta, .note, small { color: var(--muted); }
+  .meta { font-size: 13px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .tools label { color: var(--muted); font-size: 13px; }
+  .tools select, .tools input, #refresh, #prev, #next {
+    font-size: 13px; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--hair); border-radius: 6px; padding: 3px 8px; min-height: 30px;
+  }
+  #prev, #next { padding: 3px 10px; }
+  nav { display: flex; gap: 2px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
+  nav button {
+    flex: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none;
+    padding: 8px 14px 10px; color: var(--muted); font-weight: 550; font-size: 15px; min-height: 0; white-space: nowrap;
+  }
+  nav button:hover { color: var(--ink); }
+  nav button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 14px 20px 48px; }
+  #status { margin: 0 0 4px; color: var(--muted); font-size: 13px; min-height: 1.4em; }
+  #status.error { color: var(--up); }
+
+  .kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 6px; }
+  .kpi { padding: 6px 16px; border-right: 1px solid var(--hair); min-width: 0; }
+  .kpi:first-child { padding-left: 0; }
+  .kpi:last-child { border-right: 0; }
+  .kpi .n { color: var(--muted); font-size: 13px; }
+  .kpi .v { font-size: 22px; font-weight: 650; line-height: 1.25; margin-top: 2px; }
+  .kpi .v small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 3px; }
+  .kpi .d { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+
+  .sec-title { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; margin: 28px 0 10px; }
+  .sec-title h2 { margin: 0; font-size: 16px; font-weight: 650; }
+  .sec-title small { font-size: 13px; font-weight: 400; }
+  .sec-title .tools { margin-left: auto; }
+  .subhead { margin: 14px 0 8px; font-size: 15px; font-weight: 650; }
+  .note { margin: 0 0 8px; font-size: 13px; }
+  .note .inline { font-weight: 600; }
+
+  .rates { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 2px 0 12px; }
+  .rates button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 4px 0; color: var(--muted); min-height: 0; }
+  .rates button.on { color: var(--ink); border-bottom-color: var(--ink); font-weight: 650; }
+
+  .scroll { overflow-x: auto; }
+  .table { width: 100%; border-collapse: collapse; font-size: 14px; white-space: nowrap; }
+  .table th, .table td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--hair); }
+  .table th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  .table th:first-child, .table td:first-child, .table .left { text-align: left; }
+  .table tbody tr:hover { background: var(--surface); }
+  .table .inline, .inline { border: 0; background: none; padding: 0; min-height: 0; color: var(--ink); font-weight: 600; text-align: left; }
+  .table .inline:hover, .inline:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .tl { margin: 22px 0 8px; }
+  .tl h2 { margin: 0; font-size: 20px; font-weight: 650; }
+  .tl .lead { margin: 2px 0 10px; color: var(--muted); font-size: 13px; }
+  .tl-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; scroll-behavior: smooth; }
+  .tl-day { flex: none; width: 176px; display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 10px 10px 8px;
+            border: 1px solid var(--hair); border-radius: 8px; background: var(--bg); min-height: 0; }
+  .tl-day:hover:not(:disabled) { border-color: var(--muted); }
+  .tl-day:disabled { opacity: 1; cursor: default; }
+  .tl-day.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--surface); }
+  .tl-date { font-size: 13px; color: var(--muted); }
+  .tl-hi { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tl-hi b { font-size: 22px; color: var(--up); margin-right: 1px; }
+  .tl-meta { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  .tl-g { display: grid; grid-template-columns: 1fr auto; gap: 0 6px; padding: 3px 0 3px 8px; border-left: 3px solid var(--c); }
+  .tl-nm { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tl-g small { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
+  .tl-g em { grid-row: 1; grid-column: 2; font-style: normal; font-size: 11px; color: var(--up); }
+  .tl-g em.new { color: var(--muted); }
+  .tr { margin: 22px 0 8px; }
+  .tr h2 { margin: 0; font-size: 20px; font-weight: 650; }
+  .tr .lead { margin: 2px 0 10px; color: var(--muted); font-size: 13px; }
+  .tr-box { border: 1px solid var(--hair); border-radius: 8px; padding: 12px 14px 8px; }
+  .tr-legend { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 0 0 8px; }
+  .tr-legend button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--hair); border-radius: 999px;
+                      background: var(--bg); padding: 2px 10px; min-height: 0; font-size: 13px; color: var(--ink); }
+  .tr-legend button[aria-pressed="false"] { color: var(--muted); }
+  .tr-legend button[aria-pressed="false"] i { background: transparent !important; box-shadow: inset 0 0 0 1.5px var(--muted); }
+  .tr-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .tr-legend small { color: var(--muted); }
+  .tr-plot { position: relative; }
+  .tr-plot svg { display: block; width: 100%; height: auto; cursor: pointer; }
+  .tr-plot text { fill: var(--muted); font: 13px "Geist", "PingFang SC", sans-serif; }
+  .tr-tip { position: absolute; top: 4px; pointer-events: none; min-width: 150px; padding: 8px 10px; font-size: 12px;
+            background: var(--bg); border: 1px solid var(--hair); border-radius: 6px; box-shadow: 0 4px 16px rgb(31 43 77 / .12); }
+  .tr-tip b { display: block; margin-bottom: 4px; font-size: 13px; }
+  .tr-tip div { display: grid; grid-template-columns: 10px 1fr auto; gap: 6px; align-items: center; line-height: 1.6; }
+  .tr-tip i { width: 8px; height: 8px; border-radius: 50%; }
+  .tr-plot { touch-action: pan-y; }
+  .tr-plot.dragging, .tr-plot.dragging svg { cursor: grabbing; }
+  .nav { position: relative; height: 44px; margin: 8px 0 0; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 4px; }
+  .nav svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .nav-mask { position: absolute; top: 4px; bottom: 4px; background: var(--bg); opacity: .7; pointer-events: none; }
+  .nav-win { position: absolute; top: 4px; bottom: 4px; border: 1px solid color-mix(in oklab, var(--ink) 55%, transparent); background: color-mix(in oklab, var(--ink) 6%, transparent); border-radius: 3px; pointer-events: none; }
+  .nav-h { position: absolute; top: 50%; width: 10px; height: 24px; margin-top: -12px; border: 1px solid var(--muted); border-radius: 3px; background: var(--bg)
+           linear-gradient(90deg, transparent 2.5px, var(--muted) 2.5px 3.5px, transparent 3.5px 5.5px, var(--muted) 5.5px 6.5px, transparent 6.5px); }
+  .nav-h.l { left: -6px; } .nav-h.r { right: -6px; }
+  .nav:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .nav.dragging { cursor: grabbing !important; }
+  .nav-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin: 4px 0 2px; padding-left: 34px; font-size: 12px; color: var(--muted); }
+  .nav-bar .num { color: var(--ink); font-size: 13px; }
+  .nav-bar .seg button { min-height: 26px; padding: 2px 10px; font-size: 12px; }
+  @media (max-width: 640px) { .nav-hint { display: none; } .nav-bar { padding-left: 0; } }
+  .hm { margin: 22px 0 4px; }
+  .hm-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+  .hm h2 { margin: 0; font-size: 20px; font-weight: 650; }
+  .hm .lead { margin: 2px 0 10px; color: var(--muted); font-size: 13px; }
+  .seg { display: inline-flex; margin-left: auto; border: 1px solid var(--hair); border-radius: 6px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; background: var(--bg); padding: 3px 12px; min-height: 30px; font-size: 13px; color: var(--muted); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .hm-table { width: 100%; min-width: 760px; border-collapse: collapse; border-top: 1px solid var(--hair); }
+  .hm-table th { padding: 7px 10px; text-align: left; color: var(--muted); font-weight: 500; font-size: 13px; border-bottom: 1px solid var(--hair); white-space: nowrap; }
+  .hm-table td { padding: 8px 10px; vertical-align: top; border-bottom: 1px solid var(--hair); }
+  .hm-table td.g { width: 1%; white-space: nowrap; }
+  .hm-table td.g .inline, .hm-table td.g b { font-size: 16px; font-weight: 650; }
+  .hm-table td.g small { display: block; margin-top: 1px; font-size: 12px; color: var(--muted); }
+  .hm-table td.f { width: 1%; white-space: nowrap; color: var(--muted); font-size: 13px; }
+  .hm-table tr.lead3 td.g { box-shadow: inset 3px 0 0 var(--up); }
+  .hm-table tr.on td { background: var(--surface); }
+  .stk { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; min-height: 0; border: 0; border-radius: 5px; font-size: 13px; line-height: 1.5;
+         white-space: nowrap; color: var(--ink); background: color-mix(in oklab, var(--up) 18%, var(--bg)); }
+  .stk[data-h="3"] { background: color-mix(in oklab, var(--up) 38%, var(--bg)); }
+  .stk[data-h="4"] { background: color-mix(in oklab, var(--up) 66%, var(--bg)); color: #fff; }
+  .stk[data-h="5"] { background: var(--up); color: #fff; font-weight: 650; }
+  .stk:hover { box-shadow: 0 0 0 1.5px var(--ink); }
+  .fbar { display: inline-block; height: 8px; margin-right: 6px; border-radius: 2px; vertical-align: middle; background: color-mix(in oklab, var(--up) 28%, var(--bg)); }
+  .hm-rest { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+  .hm-rest .inline { font-weight: 550; }
+  .hm-rest .more { margin-left: 6px; border: 1px solid var(--hair); border-radius: 6px; background: none; padding: 2px 10px; font-size: 13px; min-height: 0; }
+  .table td { font-size: 13px; color: var(--muted); }
+  .table td.name { font-size: 15px; color: var(--ink); }
+  .table td .num.up, .table td .num.down { font-size: 15px; font-weight: 650; }
+  .group td { background: var(--surface); color: var(--ink); font-size: 16px; font-weight: 650; padding: 10px 10px; }
+  .group:hover td { background: var(--surface); }
+  .group .fold { color: var(--ink); font-weight: 650; font-size: 16px; min-height: 0; padding: 0; }
+  .group .fold::before { content: "▸  "; }
+  .group .fold[aria-expanded="true"]::before { content: "▾  "; }
+  .name { font-weight: 650; }
+  .empty { color: var(--muted); padding: 16px 0; }
+  .heat { text-align: center; }
+  .heat button {
+    display: block; width: 100%; min-width: 34px; min-height: 26px; margin: 0; padding: 3px 2px;
+    border: 0; border-radius: 3px; color: var(--ink); font-weight: 550;
+    background: color-mix(in oklab, var(--up) calc(var(--heat, 0) * 100%), #fff);
+  }
+  .heat button:hover { box-shadow: inset 0 0 0 1px var(--hair); }
+  .sticky-col th:first-child, .sticky-col td:first-child { position: sticky; left: 0; background: var(--bg); }
+  .sticky-col tbody tr:hover td:first-child { background: var(--surface); }
+  .sticky-col .group td:first-child { background: var(--surface); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; align-items: start; }
+  .chart { display: block; width: 100%; min-width: 280px; height: auto; }
+  .chart text { fill: var(--muted); font: 11px "Geist", "PingFang SC", sans-serif; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+  .legend span:before { content: ""; display: inline-block; width: 10px; height: 2px; background: var(--tone); margin-right: 6px; vertical-align: middle; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+  .chip { font-size: 13px; padding: 2px 10px; border-radius: 999px; background: var(--surface); color: var(--muted); }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); }
+  .metrics div { padding: 8px 12px 8px 0; }
+  .metrics small { color: var(--muted); }
+  .metrics b { display: block; font-size: 18px; font-weight: 650; }
+
+  details.more { margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--hair); color: var(--muted); font-size: 13px; }
+  details.more summary { cursor: pointer; color: var(--ink); font-weight: 650; font-size: 15px; }
+  details.more p { margin: 8px 0; }
+
+  .dialog { width: min(860px, calc(100vw - 24px)); max-height: 90vh; padding: 0; color: var(--ink);
+            background: var(--bg); border: 1px solid var(--hair); border-radius: 8px; }
+  .embed header.top { display: none; }
+  .embed body { overflow: hidden; }
+  .dialog::backdrop { background: rgba(31, 43, 77, .28); }
+  .dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--hair); }
+  .dialog h2 { margin: 0; font-size: 16px; }
+  .dialog-head button { border: 1px solid var(--hair); border-radius: 6px; background: var(--bg); padding: 3px 10px; min-height: 30px; }
+  .dialog-body { padding: 14px 16px 18px; }
+  .dialog-body h3 { margin: 16px 0 8px; font-size: 15px; }
+
+  @media (max-width: 980px) {
+    .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .kpi:nth-child(3) { border-right: 0; }
+    .kpi:nth-child(-n+3) { padding-bottom: 12px; }
+    .kpi:nth-child(3n+1) { padding-left: 0; }
+    .split { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi:nth-child(3) { border-right: 1px solid var(--hair); }
+    .kpi:nth-child(2n) { border-right: 0; }
+    .kpi:nth-child(3n+1) { padding-left: 16px; }
+    .kpi:nth-child(2n+1) { padding-left: 0; }
+    .kpi:nth-child(-n+4) { padding-bottom: 12px; }
+    .kpi .v { font-size: 20px; }
+    nav button { padding: 8px 10px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand">
+      <h1>涨停地图</h1>
+    </div>
+    <span id="stamp" class="meta">读取中</span>
+  </div>
+</header>
+<main class="wrap">
+<p id="status" role="status" aria-live="polite">正在读取盘后数据…</p>
+<div id="main" hidden>
+  <div id="kpis" class="kpis"></div>
+  <div id="view"></div>
+  <details class="more"><summary>数据范围与口径</summary><p id="scope"></p><p>申万行业用最新成分映射，不代表历史时点分类。题材来自开盘啦，一只股票可以同时属于多个题材，各题材的家数和金额不能相加。</p><p>涨停成交额是这些股票当天的成交额，不是净流入。封单额是挂单金额。轮动时间轴的记录保存在本地 data/limit_cache/rotation_log.json，每次打开看板会补录回看窗口内已定稿的交易日。</p><p>数据来自 Tushare 涨跌停列表、开盘啦和申万行业。只供复盘，不构成投资建议。</p></details>
+</div>
+</main>
+<dialog id="detail" class="dialog" aria-labelledby="detail-title"><div class="dialog-head"><h2 id="detail-title"></h2><form method="dialog"><button aria-label="关闭详情">关闭</button></form></div><div class="dialog-body" id="detail-body"></div></dialog>
+<script id="initial" type="application/json">/*__LIMIT_DATA__*/null</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), state={data:null,days:15,trendMetric:'multi',trendHidden:{},trendHover:null,tab:'ladder',pool:'up',tier:'all',level:'L2',metric:'count',rotation:'sw_l2_rotation',positionMetric:'count',query:'',sector:'',concept:'',order:'up_count',promo:0,rankAll:false,group:'concept',fold:{'首板':true,'2 连板':true}};
+try{if(window.frameElement)document.documentElement.classList.add('embed');}catch(e){}
+const staticMode=!/^https?:$/.test(location.protocol)||/*__LIMIT_SNAPSHOT__*/false;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=0)=>Number.isFinite(v)?v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const signed=v=>Number.isFinite(v)?`<span class="num ${v>0?'up':v<0?'down':''}">${v>0?'+':''}${fmt(v,2)}%</span>`:'—';
+const rate=(v,d=1)=>Number.isFinite(v)?`${fmt(v,d)}%`:'—';
+const dateFmt=v=>String(v??'').replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3');
+const option=(v,n,cur)=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(n)}</option>`;
+const btn=(n,kind,value)=>`<button class="inline" data-${kind}="${esc(value)}">${esc(n)}</button>`;
+const empty=(msg='没有符合条件的数据')=>`<div class="empty">${esc(msg)}</div>`;
+const section=(title,desc,controls='')=>`<header class="sec-title"><h2>${title}</h2>${desc?`<small>${desc}</small>`:''}${controls?`<div class="tools">${controls}</div>`:''}</header>`;
+const select=(label,id,opts,current)=>`<label>${label}<select id="${id}">${opts.map(([v,n])=>option(v,n,current)).join('')}</select></label>`;
+const td=(html,klass='')=>`<td class="${klass}">${html}</td>`;
+const table=(headers,rows,cls='',label='数据明细')=>rows.length?`<div class="scroll" tabindex="0" aria-label="${label}"><table class="table ${cls}"><thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`:empty();
+const stockName=s=>`${btn(s.name||s.ts_code,'stock',s.ts_code)} <small class="num">${esc(s.ts_code)}</small>`;
+const height=s=>s.limit==='U'?(s.limit_times===1?'首板':Number.isFinite(s.limit_times)?`${s.limit_times} 连板`:'高度未知'):s.limit==='Z'?'炸板':'跌停';
+function foldClosed(label){if(state.query.trim()||state.tier==='3+'||state.sector||state.concept)return false;if((state.tier==='1'&&label==='首板')||(state.tier==='2'&&label==='2 连板'))return false;return label in state.fold?!!state.fold[label]:label==='首板'||label==='2 连板';}
+function stockTable(rows,group=false){let previous=null,fold=null;const body=[];for(const s of rows){const h=height(s);if(group&&previous!==h){const n=rows.filter(x=>height(x)===h).length,closed=foldClosed(h);fold=h;const label=`${esc(h)} · ${fmt(n)} 家`;body.push(`<tr class="group"><td colspan="9"><button type="button" class="fold" data-fold="${esc(h)}" aria-expanded="${closed?'false':'true'}">${label}</button></td></tr>`);previous=h;}const hide=group&&fold&&foldClosed(fold);body.push(`<tr${group&&fold?` data-fold-row="${esc(fold)}"`:''}${hide?' hidden':''}>`+td(stockName(s),'name')+td(esc(h)+(s.is_trend?` <small>${esc(s.stat_label)}</small>`:''))+td(esc(s.sw_l2),'left')+td(esc((s.concepts||[]).join('、')||'—'),'left')+td(signed(s.pct_chg))+td(esc(s.first_time||'—'),'num')+td(fmt(s.fd_yi,2),'num')+td(fmt(s.amount_yi,2),'num')+td(rate(s.turnover,2),'num')+'</tr>');}return table(['股票','身位 / 状态','申万二级','题材','涨跌幅','首次触板','封单额 / 亿','成交额 / 亿','换手率'],body,'','个股明细');}
+function renderKpis(){const o=state.data.overview,p=state.data.promotion;const data=[['涨停',fmt(o.up_count),'家',`首板 ${fmt(o.b1_count)} / 二板 ${fmt(o.b2_count)}`,'up'],['最高连板',fmt(o.max_board),'板',(o.top_leaders||[]).map(x=>x.name).join('、')||'—',''],['连板股',fmt(o.multi_count),'家',`三板 ${fmt(o.b3_count)} / 四板+ ${fmt(o.b4p_count)}`,''],['收盘封板率',rate(o.seal_rate),'',`炸板 ${fmt(o.zha_count)} / 跌停 ${fmt(o.down_count)}`,''],['昨板晋级率',rate(p.overall_promo_rate),'',`${fmt(p.promoted_count)} / ${fmt(p.prev_count)} 家`,''],['涨停股成交',fmt(o.up_amount_yi,1),'亿',`收盘封单 ${fmt(o.fd_yi,1)} 亿`,'']];$('kpis').innerHTML=data.map(([l,v,u,n,cl])=>`<div class="kpi"><div class="n">${l}</div><div class="v ${cl}">${v}${u?`<small>${u}</small>`:''}</div><div class="d">${esc(n)}</div></div>`).join('');}
+const REST_TOP=16,GROUPS={concept:{key:'primary_concept',label:'题材',pick:'concept'},sw:{key:'sw_l2',label:'申万二级',pick:'sector'}};
+function heightGroups(up,key){const m=new Map();for(const s of up){const k=s[key]||'';if(!m.has(k))m.set(k,{name:k,all:0,lb:[],first:0,max:0});const g=m.get(k),h=s.limit_times;g.all++;if(h>=2)g.lb.push(s);else g.first++;if(Number.isFinite(h))g.max=Math.max(g.max,h);}for(const g of m.values())g.lb.sort((a,b)=>b.limit_times-a.limit_times||(b.fd_yi??0)-(a.fd_yi??0));return[...m.values()].sort((a,b)=>!a.name-!b.name||b.max-a.max||b.lb.length-a.lb.length||b.all-a.all);}
+function groupSeg(){return `<span class="seg" role="group" aria-label="分组方式">${Object.entries(GROUPS).map(([k,v])=>`<button type="button" data-group="${k}" aria-pressed="${state.group===k}">${v.label}</button>`).join('')}</span>`;}
+const TL_TOP=3,TL_COLORS=['#c8402f','#2f5d8a','#b8651a','#6b4fa0','#1f8a7a','#a0446b','#8a6d1f','#3f7a3a'];
+function tlCards(){const log=state.data.rotation_log||[];if(!log.length)return '';const key=state.group==='concept'?'concept':'sw',cur=state.data.meta.trade_date;
+const freq={};for(const r of log)for(const g of (r[key]||[]).slice(0,TL_TOP))freq[g.name]=(freq[g.name]||0)+1;
+const color=new Map(Object.entries(freq).filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh')).slice(0,TL_COLORS.length).map(([k],i)=>[k,TL_COLORS[i]]));
+const streak=[];log.forEach((r,i)=>{const m={};for(const g of (r[key]||[]).slice(0,TL_TOP))m[g.name]=(i&&streak[i-1][g.name]||0)+1;streak.push(m);});
+const G=trendGeom(),lo=G?G.t.dates[G.a]:log[0].date,hi=G?G.t.dates[G.b]:log.at(-1).date;
+return log.map((r,i)=>{if(r.date<lo||r.date>hi)return '';const gs=(r[key]||[]).slice(0,TL_TOP),lead=(r.leaders||[]).map(x=>x.name.replace(/\s/g,'')).join('、');
+const items=gs.map(g=>{const k=streak[i][g.name];return `<span class="tl-g" style="--c:${color.get(g.name)||'var(--hair)'}"><span class="tl-nm">${esc(g.name)}</span><small class="num">${fmt(g.max)}板 · 连${fmt(g.multi)} · ${fmt(g.up)}家</small>${k>=2?`<em class="num">第${k}天</em>`:'<em class="new">新</em>'}</span>`;}).join('')||'<small class="note">无涨停</small>';
+return `<button type="button" class="tl-day${r.date===cur?' on':''}" data-day="${esc(r.date)}" aria-label="回放 ${esc(r.date_fmt)}"><span class="tl-date num">${esc(r.date_md)}${r.provisional?' <small>未定稿</small>':''}</span><span class="tl-hi"><b class="num">${r.max_board??'—'}</b>板 <span>${esc(lead)}</span></span><span class="tl-meta num">涨停 ${fmt(r.up_count)} · 连板 ${fmt(r.multi_count)}</span>${items}</button>`;}).join('');}
+function timeline(){const log=state.data.rotation_log||[];if(!log.length)return '';const G=trendGeom();
+return `<section class="tl" aria-label="涨停轮动时间轴"><div class="hm-head"><h2>涨停轮动时间轴</h2>${groupSeg()}</div><p class="lead">记录自 ${esc(log[0].date_fmt)}，共 ${fmt(log.length)} 个交易日${G?`，当前显示 <span id="tl-range" class="num">${esc(rangeText(G))}</span>（拖动走势图下方的时间条切换区间）`:''}。每天列出${GROUPS[state.group].label}前 ${TL_TOP} 名（按最高板、连板家数、涨停家数），同色表示同一板块，「第 N 天」是连续上榜天数。点某一天回放当天。</p><div class="tl-scroll" id="tl-scroll" tabindex="0">${tlCards()}</div></section>`;}
+const TR_COLORS=['#2a78d6','#eb6834','#1baf7a','#eda100','#e87ba4','#008300','#6250d6','#e34948'],TR_W=900,TR_H=320,TR_L=34,TR_R=12,TR_T=10,TR_B=26,TR_PW=TR_W-TR_L-TR_R;
+const NAV_H=44,NAV_MIN=5,NAV_DEF=30,NAV_T=4,NAV_BOT=NAV_H-4;
+function trendData(){const t=state.data.trend;if(!t?.dates?.length)return null;const key=state.group==='concept'?'concept':'sw',series=(t[key]||[]).map((r,i)=>({...r,color:TR_COLORS[i],hidden:!!state.trendHidden[key+':'+r.name]}));return{t,key,series};}
+function rng(n){const r=state.range;if(!r)return{a:Math.max(0,n-NAV_DEF),b:n-1};const w=Math.min(n-1,r.b-r.a),b=r.pin?n-1:Math.min(n-1,r.b);return{a:Math.max(0,b-w),b};}
+function trendGeom(){const td=trendData();if(!td)return null;const{t,series}=td,n=t.dates.length,{a,b}=rng(n),m=state.trendMetric,shown=series.filter(r=>!r.hidden),span=b-a;
+const max=Math.max(4,...shown.flatMap(r=>r[m].slice(a,b+1)).filter(Number.isFinite)),step=Math.max(1,Math.ceil(max/4)),top=step*4;
+const x=i=>TR_L+(span?(i-a)*TR_PW/span:TR_PW/2),y=v=>TR_T+(TR_H-TR_T-TR_B)*(1-v/top);return{...td,n,a,b,span,m,shown,step,top,x,y};}
+const navX=(i,n)=>TR_L+(n>1?i*TR_PW/(n-1):TR_PW/2);
+const rangeText=G=>`${dateFmt(G.t.dates[G.a])} 至 ${dateFmt(G.t.dates[G.b])} · ${G.b-G.a+1} 个交易日`;
+function trendSvg(G){const{t,a,b,span,m,shown,step,top,x,y}=G;let g='';
+for(let v=0;v<=top;v+=step)g+=`<path d="M${TR_L} ${y(v)}H${TR_W-TR_R}" stroke="${v?'#e6e8ee':'#c9cdd8'}"/><text x="${TR_L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+const every=Math.max(1,Math.ceil((span+1)/9));for(let i=a;i<=b;i++)if((i-a)%every===0||i===b)g+=`<text x="${x(i)}" y="${TR_H-8}" text-anchor="${span&&i===a?'start':span&&i===b?'end':'middle'}">${esc(t.dates_md[i])}</text>`;
+const ci=t.dates.indexOf(state.data.meta.trade_date);if(ci>=a&&ci<=b)g+=`<path d="M${x(ci)} ${TR_T}V${TR_H-TR_B}" stroke="var(--ink)" stroke-dasharray="3 3" opacity=".45"/>`;
+const lines=shown.map(r=>{let d='',pen=false;for(let i=a;i<=b;i++){const v=r[m][i];if(!Number.isFinite(v)){pen=false;continue;}d+=`${pen?'L':'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`;pen=true;}return `<path d="${d}" fill="none" stroke="${r.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;}).join('');
+return `<svg id="trend-svg" viewBox="0 0 ${TR_W} ${TR_H}" role="img" aria-label="板块${m==='multi'?'连板':'涨停'}家数走势，${esc(rangeText(G))}">${g}${lines}<path id="trend-cross" d="" stroke="var(--muted)"/><g id="trend-dots"></g><rect x="${TR_L}" y="0" width="${TR_PW}" height="${TR_H}" fill="transparent"/></svg>`;}
+function trendLegend(G){const{series,m,a,b}=G;return series.map(r=>{const s=r[m].slice(a,b+1).reduce((p,v)=>p+(Number.isFinite(v)?v:0),0);return `<button type="button" data-trend-toggle="${esc(r.name)}" aria-pressed="${!r.hidden}"><i style="background:${r.color}"></i>${esc(r.name)} <small class="num">${fmt(s)}</small></button>`;}).join('');}
+function navSvg(G){const{t,n,a,b,m}=G,log=new Map((state.data.rotation_log||[]).map(r=>[r.date,r])),k=m==='multi'?'multi_count':'up_count',vals=t.dates.map(d=>log.get(d)?.[k]??0),max=Math.max(1,...vals);
+const ny=v=>NAV_BOT-(NAV_BOT-NAV_T-6)*v/max;let line='';vals.forEach((v,i)=>{line+=`${i?'L':'M'}${navX(i,n).toFixed(1)} ${ny(v).toFixed(1)}`;});
+const pc=x=>(x/TR_W*100).toFixed(3)+'%',xa=navX(a,n),xb=navX(b,n);
+return `<svg viewBox="0 0 ${TR_W} ${NAV_H}" preserveAspectRatio="none" aria-hidden="true"><rect x="${TR_L}" y="${NAV_T}" width="${TR_PW}" height="${NAV_BOT-NAV_T}" fill="var(--surface)"/><path d="${line}L${navX(n-1,n)} ${NAV_BOT}L${navX(0,n)} ${NAV_BOT}Z" fill="#c9cdd8" opacity=".6"/><path d="${line}" fill="none" stroke="#8b92a5" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><span class="nav-mask" style="left:${pc(TR_L)};width:${pc(Math.max(0,xa-TR_L))}"></span><span class="nav-mask" style="left:${pc(xb)};width:${pc(Math.max(0,TR_W-TR_R-xb))}"></span><span class="nav-win" style="left:${pc(xa)};width:${pc(Math.max(0,xb-xa))}"><i class="nav-h l"></i><i class="nav-h r"></i></span>`;}
+function navCap(G){const{n,a,b}=G,w=b-a+1,p=k=>k==='all'?a===0&&b===n-1:b===n-1&&w===Math.min(k,n);
+return `<span class="num">${esc(rangeText(G))}</span><span class="nav-hint">拖动窗口平移，拖两端缩放，滚轮缩放；走势图上左右拖动也能平移</span><span class="seg" role="group" aria-label="区间">${[[20,'近20日'],[40,'近40日'],['all','全部']].map(([k,l])=>`<button type="button" data-range="${k}" aria-pressed="${p(k)}">${l}</button>`).join('')}</span>`;}
+function trendChart(){const G=trendGeom();if(!G)return '';const m=G.m;
+const seg=`<span class="seg" role="group" aria-label="纵轴指标"><button type="button" data-trend-metric="multi" aria-pressed="${m==='multi'}">连板股</button><button type="button" data-trend-metric="up" aria-pressed="${m==='up'}">涨停股</button></span>`;
+return `<section class="tr" aria-label="板块走势"><div class="hm-head"><h2>板块${m==='multi'?'连板':'涨停'}走势</h2>${seg}${groupSeg()}</div><p class="lead">横轴是交易日，纵轴是每个${GROUPS[state.group].label}当天的${m==='multi'?'连板股（2 板及以上）':'涨停股'}家数。选的是记录期内连板股总数最多的 ${G.series.length} 个板块，图例数字是所选区间的合计，点图例隐藏或显示；鼠标移到图上看当天数值，点击回放那一天；虚线是当前查看的交易日。</p>
+<div class="tr-box"><div class="tr-legend" id="trend-legend">${trendLegend(G)}</div><div class="tr-plot" id="trend-plot">${trendSvg(G)}<div id="trend-tip" class="tr-tip" hidden></div></div>
+<div id="trend-nav" class="nav" tabindex="0" role="slider" aria-label="时间区间，左右键平移，上下键缩放" aria-valuemin="0" aria-valuemax="${G.n-1}" aria-valuenow="${G.b}" aria-valuetext="${esc(rangeText(G))}">${navSvg(G)}</div><div class="nav-bar" id="nav-cap">${navCap(G)}</div></div></section>`;}
+let rangeRaf=0;function updateRange(){if(rangeRaf)return;rangeRaf=requestAnimationFrame(()=>{rangeRaf=0;const G=trendGeom();if(!G||!$('trend-svg'))return;trendLeave();$('trend-svg').outerHTML=trendSvg(G);$('trend-legend').innerHTML=trendLegend(G);const nav=$('trend-nav');nav.innerHTML=navSvg(G);nav.setAttribute('aria-valuenow',G.b);nav.setAttribute('aria-valuetext',rangeText(G));$('nav-cap').innerHTML=navCap(G);
+const box=$('tl-scroll');if(box){box.innerHTML=tlCards();if($('tl-range'))$('tl-range').textContent=rangeText(G);box.style.scrollBehavior='auto';box.scrollLeft=box.scrollWidth;box.style.scrollBehavior='';}});}
+function setRange(a,b){const td=trendData();if(!td)return;const n=td.t.dates.length,minW=Math.max(0,Math.min(NAV_MIN,n)-1);a=Math.round(a);b=Math.round(b);const w=Math.max(minW,Math.min(n-1,b-a));a=Math.max(0,Math.min(n-1-w,a));b=a+w;const r=rng(n);if(state.range&&r.a===a&&r.b===b)return;state.range={a,b,pin:b===n-1};updateRange();}
+function zoomRange(f,c){const G=trendGeom();if(!G)return;const{a,b,n}=G,w=b-a,minW=Math.max(0,Math.min(NAV_MIN,n)-1);let nw=Math.round(w*f);if(nw===w)nw+=f>1?1:-1;nw=Math.max(minW,Math.min(n-1,nw));if(nw===w)return;c=c??(a+b)/2;const na=c-(c-a)*nw/Math.max(1,w);setRange(na,na+nw);}
+function navIndex(e){const el=$('trend-nav'),bx=el.getBoundingClientRect(),n=trendData().t.dates.length,px=(e.clientX-bx.left)*TR_W/bx.width;return n>1?(px-TR_L)*(n-1)/TR_PW:0;}
+function navZone(e){const G=trendGeom(),bx=$('trend-nav').getBoundingClientRect(),px=(e.clientX-bx.left)*TR_W/bx.width,xa=navX(G.a,G.n),xb=navX(G.b,G.n),tol=10*TR_W/bx.width;
+if(Math.abs(px-xa)<=tol&&Math.abs(px-xa)<=Math.abs(px-xb))return 'a';if(Math.abs(px-xb)<=tol)return 'b';return px>xa&&px<xb?'move':'jump';}
+let navDrag=null,plotDrag=null,plotPanned=false;
+function trendHover(e){const G=trendGeom(),svg=$('trend-svg');if(!G||!svg)return;const{t,shown,m,a,b,span,x,y}=G,bx=svg.getBoundingClientRect(),px=(e.clientX-bx.left)*TR_W/bx.width;
+const i=Math.max(a,Math.min(b,Math.round(a+(span?(px-TR_L)*span/TR_PW:0))));state.trendHover=i;const X=x(i);
+$('trend-cross').setAttribute('d',`M${X} ${TR_T}V${TR_H-TR_B}`);$('trend-dots').innerHTML=shown.filter(r=>Number.isFinite(r[m][i])).map(r=>`<circle cx="${X}" cy="${y(r[m][i])}" r="4" fill="${r.color}" stroke="#fff" stroke-width="2"/>`).join('');
+const rows=shown.map(r=>[r,r[m][i]]).sort((p,q)=>(q[1]??-1)-(p[1]??-1)).map(([r,v])=>`<div><i style="background:${r.color}"></i><span>${esc(r.name)}</span><span class="num">${Number.isFinite(v)?v:'—'}</span></div>`).join('');
+const tip=$('trend-tip');tip.innerHTML=`<b>${esc(dateFmt(t.dates[i]))}</b>${rows}`;tip.hidden=false;const left=X*bx.width/TR_W;tip.style.left=(left>bx.width/2?left-tip.offsetWidth-12:left+12)+'px';}
+function trendLeave(){state.trendHover=null;if($('trend-tip'))$('trend-tip').hidden=true;$('trend-cross')?.setAttribute('d','');if($('trend-dots'))$('trend-dots').innerHTML='';}
+function heightMatrix(){const up=state.data.stocks.up||[];if(!up.length)return '';const G=GROUPS[state.group],gs=heightGroups(up,G.key),picked=state[G.pick];const hot=gs.filter(g=>g.lb.length),rest=gs.filter(g=>!g.lb.length&&g.name);const cols=Array.from(new Set(hot.flatMap(g=>g.lb.map(s=>s.limit_times)))).sort((a,b)=>b-a);const maxFirst=Math.max(1,...gs.map(g=>g.first));
+const pick=(g,el='b')=>g.name?`<button type="button" class="inline" data-group-pick="${esc(g.name)}">${esc(g.name)}</button>`:`<${el}>未归类</${el}>`;
+const chip=s=>`<button type="button" class="stk" data-h="${Math.min(5,s.limit_times)}" data-stock="${esc(s.ts_code)}" title="${esc(s.stat_label||s.limit_times+' 连板')} · ${esc(s.sw_l2||'')}">${esc(String(s.name||s.ts_code).replace(/\s/g,''))}</button>`;
+const rows=hot.map((g,i)=>`<tr class="${i<3&&g.name?'lead3':''}${g.name&&g.name===picked?' on':''}"><td class="g">${pick(g)}<small>涨停 ${fmt(g.all)} · 连板 ${fmt(g.lb.length)}</small></td>${cols.map(h=>`<td>${g.lb.filter(s=>s.limit_times===h).map(chip).join('')}</td>`).join('')}<td class="f"><span class="fbar" style="width:${Math.max(2,Math.round(g.first/maxFirst*80))}px"></span><span class="num">${fmt(g.first)}</span></td></tr>`).join('');
+const shown=state.rankAll?rest:rest.slice(0,REST_TOP);const restLine=rest.length?`<p class="hm-rest">只有首板：${shown.map(g=>`${pick(g)} <span class="num">${fmt(g.all)}</span>`).join(' · ')}${rest.length>REST_TOP?`<button type="button" class="more" data-rankall="${state.rankAll?0:1}">${state.rankAll?'收起':`其余 ${fmt(rest.length-REST_TOP)} 个`}</button>`:''}</p>`:'';
+const seg=groupSeg();
+const lead=state.group==='concept'?'按每只股票的主题材归类；点题材名查看其全部涨停股。':'按申万二级行业归类；点行业名查看其全部涨停股。';
+return `<section class="hm" aria-label="板块连板高度"><div class="hm-head"><h2>板块 × 连板高度</h2>${seg}</div><p class="lead">${lead}按最高板、连板家数、涨停家数排序，颜色越深板数越高。</p>${hot.length?`<div class="scroll" tabindex="0" aria-label="板块连板矩阵"><table class="hm-table"><thead><tr><th scope="col">${G.label}</th>${cols.map(h=>`<th scope="col">${h} 板</th>`).join('')}<th scope="col">首板</th></tr></thead><tbody>${rows}</tbody></table></div>`:empty('当日没有连板股')}${restLine}</section>`;}
+function renderView(){$('view').innerHTML=timeline()+trendChart()+heightMatrix();tlFocus();}
+function tlFocus(){const on=document.querySelector('.tl-day.on'),box=on?.closest('.tl-scroll');if(!on&&$('tl-scroll'))$('tl-scroll').scrollLeft=$('tl-scroll').scrollWidth;if(box){const a=on.getBoundingClientRect(),c=box.getBoundingClientRect();box.style.scrollBehavior='auto';box.scrollLeft+=a.left-c.left-(c.width-a.width)/2;box.style.scrollBehavior='';}}
+function controls(){}
+function status(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
+function setDays(value){const n=Number(value);if(Number.isInteger(n)&&n>=5&&n<=40)state.days=n;}
+function unpack(data){for(const[k,v]of Object.entries(data.stocks||{}))if(v&&Array.isArray(v.cols))data.stocks[k]=v.rows.map(r=>Object.fromEntries(v.cols.map((c,i)=>[c,r[i]])));return data;}
+function toTop(){try{const f=window.frameElement;if(f){f.scrollIntoView({block:'start'});return;}}catch(e){}window.scrollTo(0,0);}
+function accept(data){state.data=unpack(data);const m=data.meta;$('stamp').textContent=`交易日 ${m.trade_date_fmt} · ${staticMode?'盘后快照':m.offline?'本地缓存':'盘后数据'}`;$('scope').textContent=m.source_scope||'基准涨停、炸板与跌停以 Tushare limit_list_d 覆盖范围为准；题材仅用于补充。';let note=staticMode?`数据日期 ${m.trade_date_fmt} · 盘后快照，点时间轴或走势图可回放存档的交易日；个股近 30 日记录需要本地服务`:`数据日期 ${m.trade_date_fmt} · 回看 ${m.lookback_days} 个交易日`;
+if(!staticMode&&m.latest_available_date&&m.trade_date!==m.latest_available_date)note+=` · 最新可查 ${dateFmt(m.latest_available_date)}`;
+const gaps=(data.history?.daily||[]).filter(x=>x.available===false).length;if(gaps)note+=` · 区间缺 ${gaps} 日`;
+if(data.overview.available===false)note+=' · 所选交易日暂缺涨跌停数据';
+if(data.overview.available!==false&&m.coverage?.kpl_up===false)note+=' · 题材数据暂缺';
+else if(Number.isFinite(m.coverage?.limit_up_with_concepts)&&m.coverage.limit_up_with_concepts<data.overview.up_count)note+=` · 题材覆盖 ${m.coverage.limit_up_with_concepts}/${data.overview.up_count} 家涨停股`;
+status(note);renderKpis();renderView();controls();$('main').hidden=false;tlFocus();}
+let request=0;async function loadArchived(date){const serial=++request;status('正在读取存档…');try{const r=await fetch(`limit/days/${dateFmt(date)}.json`,{cache:'no-store'});if(serial!==request)return;if(!r.ok)throw Error(r.status===404?'该日没有存档':'读取失败');const d=await r.json();if(serial!==request)return;const keep=state.data;if(keep?.meta.trade_date!==d.meta.trade_date){state.sector='';state.concept='';state.promo=0;}accept({...d,rotation_log:keep?.rotation_log||[],trend:keep?.trend||{}});}catch(e){if(serial!==request)return;status(`${dateFmt(date)} 读取失败：${e.message}。`,true);}}
+async function load(date,refresh=false){if(staticMode){if(date)loadArchived(date);return;}const serial=++request;controls(true);status('正在读取盘后数据…');try{const q=new URLSearchParams({days:String(state.days)});if(date)q.set('date',date);if(refresh)q.set('refresh','1');const r=await fetch('api/dashboard?'+q,{cache:'no-store'}),d=await r.json();if(serial!==request)return;if(!r.ok)throw Error(d.error||'读取失败');if(state.data?.meta.trade_date!==d.meta.trade_date){state.sector='';state.concept='';state.promo=0;}accept(d);if(date&&date!==d.meta.trade_date)status(`所选 ${dateFmt(date)} 暂无数据，当前显示 ${d.meta.trade_date_fmt}。`);}catch(e){if(serial!==request)return;status(`读取失败：${e.message}。刷新页面重试。`,true);}finally{if(serial===request)controls();}}
+function open(title,body){$('detail-title').textContent=title;$('detail-body').innerHTML=body;const dlg=$('detail');let f=null;try{f=window.frameElement;}catch(e){}if(f){const r=f.getBoundingClientRect(),vh=window.parent.innerHeight,bar=window.parent.document.querySelector('header.top')?.getBoundingClientRect().bottom||0,top=Math.max(0,bar-r.top)+12;dlg.style.margin=`${top}px auto auto`;dlg.style.maxHeight=`${Math.max(240,vh-Math.max(bar,r.top)-24)}px`;}if(!dlg.open)dlg.showModal();}
+let detailSeq=0;
+async function stockDetail(code){const d=state.data,s=Object.values(d.stocks).flat().find(x=>x.ts_code===code);if(!s)return;const id=++detailSeq;open(`${s.name} · ${s.ts_code}`,`<p>${esc([s.sw_l1,s.sw_l2,s.sw_l3].filter(Boolean).join(' / '))} <span class="chip">${esc(height(s))}</span></p><div class="chips">${(s.concepts||[]).map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div><div class="metrics">${[['涨跌幅',signed(s.pct_chg)],['成交额 / 亿',fmt(s.amount_yi,2)],['封单额 / 亿',fmt(s.fd_yi,2)],['换手率',rate(s.turnover,2)],['首次触板',esc(s.first_time)],['最后封板',esc(s.last_time)],['开板次数',fmt(s.open_times)]].map(([k,v])=>`<div><small>${k}</small><b class="num">${v}</b></div>`).join('')}</div><div id="stock-history"><p class="note">${staticMode?'本地服务下可查看近 30 个交易日的涨、炸、跌停记录。':'读取近 30 个交易日记录…'}</p></div>`);if(staticMode)return;try{const q=new URLSearchParams({code,date:d.meta.trade_date,days:'30'});const r=await fetch('api/stock?'+q),h=await r.json();if(!r.ok)throw Error(h.error);if(id!==detailSeq||!$('stock-history'))return;const rows=h.events.map(e=>`<tr>${td(btn(e.date_fmt,'day',e.trade_date),'num')}${td(esc(height(e)))}${td(signed(e.pct_chg))}${td(fmt(e.amount_yi,2))}${td(fmt(e.fd_yi,2))}</tr>`);$('stock-history').innerHTML=`<h3>近 ${fmt(h.window_days)} 个交易日触板记录</h3>`+table(['交易日','状态','涨跌幅','成交 / 亿','封单 / 亿'],rows);}catch(e){if(id===detailSeq&&$('stock-history'))$('stock-history').textContent='个股历史读取失败，请稍后重试。';}}
+$('detail').addEventListener('close',()=>{if(!$('detail').open)detailSeq++;});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.fold){const open=b.getAttribute('aria-expanded')!=='true';state.fold[d.fold]=!open;b.setAttribute('aria-expanded',String(open));document.querySelectorAll('[data-fold-row]').forEach(tr=>{if(tr.dataset.foldRow===d.fold)tr.hidden=!open;});return;}if(d.day){if($('detail').open)$('detail').close();state.tab='ladder';load(d.day);toTop();return;}if(d.stock){stockDetail(d.stock);return;}if(d.rankall){state.rankAll=d.rankall==='1';renderView();return;}if(d.trendMetric){state.trendMetric=d.trendMetric;renderView();return;}if('trendToggle'in d){const k=(state.group==='concept'?'concept':'sw')+':'+d.trendToggle;state.trendHidden[k]=!state.trendHidden[k];renderView();return;}if(d.group){state.group=d.group;state.rankAll=false;renderView();return;}if('groupPick'in d){const G=GROUPS[state.group],rows=(state.data.stocks.up||[]).filter(s=>s[G.key]===d.groupPick).sort((a,b)=>(b.limit_times??0)-(a.limit_times??0)||(b.fd_yi??0)-(a.fd_yi??0));open(`${d.groupPick} · ${G.label} · 涨停 ${rows.length} 家`,stockTable(rows));return;}});
+try{const params=new URLSearchParams(location.search);setDays(params.get('days')??document.body.dataset.days);const initial=JSON.parse($('initial').textContent.replace(/^\/\*__LIMIT_DATA__\*\//,''));if(initial){accept(initial);const want=(params.get('date')||'').replaceAll('-','');if(staticMode&&/^\d{8}$/.test(want)&&want!==initial.meta.trade_date)load(want);}else if(!staticMode){const day=params.get('date')??document.body.dataset.date;load(day?.replaceAll('-',''));}else{controls();status('快照没有内嵌数据。',true);}}catch(e){status(`页面数据读取失败：${e.message}`,true);}
+$('view').addEventListener('pointerdown',e=>{if(e.button)return;const nav=e.target.closest('#trend-nav');if(nav){const G=trendGeom();if(!G)return;e.preventDefault();let zone=navZone(e),i=navIndex(e);if(zone==='jump'){const w=G.b-G.a;setRange(i-w/2,i-w/2+w);const r=rng(G.n);navDrag={zone:'move',i0:i,a:r.a,b:r.b,n:G.n};}else navDrag={zone,i0:i,a:G.a,b:G.b,n:G.n};nav.setPointerCapture(e.pointerId);nav.classList.add('dragging');return;}
+if(e.target.closest('#trend-svg')){const G=trendGeom();if(G)plotDrag={x0:e.clientX,a:G.a,b:G.b,span:G.span,id:e.pointerId,moved:false};}});
+$('view').addEventListener('pointermove',e=>{if(navDrag){const d=navIndex(e)-navDrag.i0,{a,b,n}=navDrag,minW=Math.max(0,Math.min(NAV_MIN,n)-1);if(navDrag.zone==='a')setRange(Math.max(0,Math.min(b-minW,a+d)),b);else if(navDrag.zone==='b')setRange(a,Math.min(n-1,Math.max(a+minW,b+d)));else setRange(a+d,b+d);return;}
+if(plotDrag){const plot=$('trend-plot'),bx=plot.getBoundingClientRect(),dx=(e.clientX-plotDrag.x0)*TR_W/bx.width;if(!plotDrag.moved&&Math.abs(dx)>5){plotDrag.moved=true;plot.setPointerCapture(plotDrag.id);plot.classList.add('dragging');trendLeave();}if(plotDrag.moved){const s=-dx*Math.max(1,plotDrag.span)/TR_PW;setRange(plotDrag.a+s,plotDrag.b+s);return;}}
+const nav=e.target.closest('#trend-nav');if(nav&&trendData())nav.style.cursor={a:'ew-resize',b:'ew-resize',move:'grab',jump:'pointer'}[navZone(e)];
+if(e.target.closest('#trend-svg'))trendHover(e);else if(state.trendHover!==null)trendLeave();});
+const endDrag=()=>{if(navDrag){navDrag=null;$('trend-nav')?.classList.remove('dragging');}if(plotDrag){plotPanned=plotDrag.moved;plotDrag=null;$('trend-plot')?.classList.remove('dragging');setTimeout(()=>{plotPanned=false;},0);}};
+$('view').addEventListener('pointerup',endDrag);$('view').addEventListener('pointercancel',endDrag);
+$('view').addEventListener('pointerleave',()=>{if(!navDrag&&!plotDrag)trendLeave();});
+$('view').addEventListener('wheel',e=>{if(!e.target.closest('#trend-nav')||!trendData())return;e.preventDefault();const G=trendGeom();if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){const s=Math.sign(e.deltaX)*Math.max(1,Math.round(G.span/20));setRange(G.a+s,G.b+s);}else if(e.deltaY)zoomRange(e.deltaY>0?1.2:1/1.2,navIndex(e));},{passive:false});
+$('view').addEventListener('keydown',e=>{if(e.target.id!=='trend-nav')return;const G=trendGeom();if(!G)return;const s=e.shiftKey?5:1,k=e.key;
+if(k==='ArrowLeft')setRange(G.a-s,G.b-s);else if(k==='ArrowRight')setRange(G.a+s,G.b+s);else if(k==='ArrowUp'||k==='+'||k==='=')zoomRange(1/1.2);else if(k==='ArrowDown'||k==='-')zoomRange(1.2);else if(k==='Home')setRange(0,G.span);else if(k==='End')setRange(G.n-1-G.span,G.n-1);else return;e.preventDefault();});
+$('view').addEventListener('click',e=>{const r=e.target.closest('[data-range]');if(r){const n=trendData()?.t.dates.length;if(!n)return;if(r.dataset.range==='all')setRange(0,n-1);else{const w=Math.min(n,Number(r.dataset.range))-1;setRange(n-1-w,n-1);}return;}
+if(plotPanned||!e.target.closest('#trend-svg'))return;trendHover(e);if(state.trendHover===null)return;const day=state.data.trend.dates[state.trendHover];if(day&&day!==state.data.meta.trade_date){trendLeave();load(day);toTop();}});
+</script>
+</body>
+</html>

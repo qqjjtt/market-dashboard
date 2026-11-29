@@ -571,6 +571,7 @@
   <section class="page" id="p-team"></section>
   <section class="page" id="p-seesaw" aria-labelledby="sw-title"></section>
   <section class="page" id="p-retail"></section>
+  <section class="page" id="p-limit"></section>
   <section class="page" id="p-value"></section>
   <section class="page" id="p-calendar"></section>
 </div>
@@ -3304,6 +3305,26 @@ function renderFooter(root) {
   root.appendChild(el("p", null, "数据来源：tushare、FRED 公开数据；仅供复盘参考，不构成投资建议。"));
 }
 
+/* ================= 涨停地图（独立页 limit.html，iframe 嵌入，高度随内容） ================= */
+function renderLimit(p) {
+  secTitle(p, "涨停地图", "涨停轮动时间轴 · 板块连板走势 · 板块 × 连板高度");
+  if (DATA.limit_page === false) { p.appendChild(el("div", "note", "本次构建没有生成涨停地图（取数失败或演示数据），稍后自动重试")); return; }
+  var ctl = el("div", "id-ctl"), link = el("a", "id-action", "独立全屏页 ↗");
+  link.href = "limit.html" + (REPLAY ? "?date=" + REPLAY : "");
+  ctl.appendChild(link); p.appendChild(ctl);
+  var frame = el("iframe", "limit-frame");
+  frame.title = "涨停地图"; frame.src = link.href; frame.loading = "lazy";
+  frame.style.cssText = "display:block;width:100%;border:0;min-height:600px;background:transparent";
+  function fit() {
+    try { var d = frame.contentDocument; if (d && d.body) frame.style.height = Math.ceil(d.documentElement.getBoundingClientRect().height) + "px"; } catch (e) { /* 跨域时保持最小高度 */ }
+  }
+  frame.addEventListener("load", function () {
+    fit();
+    try { if (window.ResizeObserver) new ResizeObserver(fit).observe(frame.contentDocument.body); } catch (e) { /* ignore */ }
+  });
+  p.appendChild(frame);
+}
+
 /* ================= routing ================= */
 var PAGES = [
   { key: "home", name: "总览", render: renderHome },
@@ -3313,6 +3334,7 @@ var PAGES = [
   { key: "team", name: "国家队", render: renderTeam },
   { key: "seesaw", name: "资金跷跷板", render: renderSeesaw },
   { key: "retail", name: "散户情绪", render: renderRetail },
+  { key: "limit", name: "涨停地图", render: renderLimit },
   { key: "value", name: "估值·筹码", render: renderValue },
   { key: "calendar", name: "日历", render: renderCalendar }
 ];

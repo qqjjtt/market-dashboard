@@ -1526,6 +1526,20 @@ def _write_db(args, payload: dict, extras: dict, *, update_metrics=True) -> None
         log.warning("历史库 CSV 发布失败（%s: %s）", type(e).__name__, _short(e))
 
 
+def _build_limit_page(trade_date: str, out_dir: str, args) -> bool:
+    """生成总图「涨停地图」标签用的 limit.html，轮动记录与逐日数据存进 --archive/limit/；失败只降级为该标签显示无数据。"""
+    if args.demo:
+        return False
+    try:
+        import limit_publish
+        page = limit_publish.build(trade_date, out_dir, args.archive)
+        log.info("已生成涨停地图 %s", page)
+        return True
+    except Exception as e:  # noqa: BLE001
+        log.warning("涨停地图生成失败（%s: %s）", type(e).__name__, _short(e))
+        return False
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="生成 A 股盘后看板单文件 HTML")
     ap.add_argument("--date", help="目标日期 YYYYMMDD，默认北京时间当日")
@@ -1560,6 +1574,7 @@ def main(argv: list[str] | None = None) -> int:
     payload["meta"]["code_version"] = (os.environ.get("GITHUB_SHA") or "")[:7] or None
     out_dir = os.path.dirname(os.path.abspath(args.out))
     os.makedirs(out_dir, exist_ok=True)
+    payload["limit_page"] = _build_limit_page(payload["meta"]["trade_date"], out_dir, args)
     render(str(TEMPLATE), payload, args.out)
     intraday_tpl = Path(__file__).resolve().parent / "intraday_template.html"
     if intraday_tpl.is_file() and payload.get("intraday"):
