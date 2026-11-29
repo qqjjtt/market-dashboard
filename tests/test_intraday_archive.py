@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from intraday_archive import archive_intraday, publish_intraday
+from intraday_archive import archive_intraday, fallback_intraday, publish_intraday
 from intraday_tracker import MINUTE_GRID
 
 
@@ -110,3 +110,31 @@ def test_publish_daily_copies_archives_and_lists_newest_first(tmp_path):
     publish_daily(history, out)
     assert json.loads((out / "history" / "manifest.json").read_text()) == {"dates": ["2026-11-27", "2026-11-26"]}
     assert (out / "history" / "2026-11-26.json").exists() and not (out / "history" / "notes.json").exists()
+
+
+def _empty(day):
+    return {"meta": {"trade_date": day, "points_count": 0, "source": "无分时数据"}, "grid": MINUTE_GRID,
+            "sectors": []}
+
+
+SUNDAY = datetime(2026, 11, 29, 3, tzinfo=timezone.utc)        # 周日 11:00 北京
+MONDAY_NOON = datetime(2026, 11, 30, 2, tzinfo=timezone.utc)   # 周一 10:00 北京，盘中
+
+
+def test_fallback_uses_latest_complete_archive_when_ci_gets_no_points(tmp_path):
+    archive_intraday(_payload(), tmp_path, now=CLOSE)
+    (tmp_path / "intraday" / "2026-11-28.json").write_text('{"meta":{}}')  # 不完整的不用
+    chart = fallback_intraday(_empty("20261129"), tmp_path, now=SUNDAY)
+    assert chart["meta"]["trade_date"] == DAY and chart["meta"]["archived"] is True
+    assert chart["meta"]["points_count"] == len(MINUTE_GRID)
+    assert fallback_intraday(None, tmp_path, now=SUNDAY)["meta"]["trade_date"] == DAY
+
+
+def test_fallback_keeps_live_chart_and_in_session_empty_chart(tmp_path):
+    archive_intraday(_payload(), tmp_path, now=CLOSE)
+    live = _chart()
+    assert fallback_intraday(live, tmp_path, now=SUNDAY) is live
+    in_session = _empty("20261130")
+    assert fallback_intraday(in_session, tmp_path, now=MONDAY_NOON) is in_session
+    nothing = _empty("20261129")
+    assert fallback_intraday(nothing, tmp_path / "none", now=SUNDAY) is nothing

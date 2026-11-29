@@ -1,4 +1,5 @@
 """Archive complete A-share intraday charts and stage them for static hosting."""
+import json
 from datetime import date, datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -78,6 +79,38 @@ def archive_intraday(payload: dict, directory: str | Path, *, now: datetime) -> 
     if not path.exists():
         write_bytes(path, compact_json(intraday).encode("utf-8"), overwrite=False)
     return path
+
+
+def _in_session(now: datetime) -> bool:
+    return now.weekday() < 5 and time(9, 15) <= now.time() <= time(15, 5)
+
+
+def fallback_intraday(intraday, directory: str | Path, *, now: datetime):
+    """CI 跑在境外，东财/同花顺/腾讯的分时常取不到（0 个分钟点）。此时换成最近一张已存档的完整分时图，
+    免得页面挂一张空图。交易时段内且图是当天的仍保留空图，交给浏览器端实时补行情。"""
+    now = now.astimezone(SH) if now.tzinfo else now.replace(tzinfo=SH)
+    meta = (intraday.get("meta") or {}) if isinstance(intraday, dict) else {}
+    if isinstance(intraday, dict) and meta.get("points_count"):
+        return intraday
+    if (isinstance(intraday, dict) and _in_session(now)
+            and _iso_date(meta.get("trade_date")) == now.date().isoformat()):
+        return intraday
+    today = now.date().isoformat()
+    source = Path(directory) / "intraday"
+    for path in sorted(source.glob("*.json"), reverse=True):
+        day = _iso_date(path.stem)
+        if day != path.stem or day > today:
+            continue
+        try:
+            old = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(old, dict) and _complete(old, day):
+            old_meta = old.setdefault("meta", {})
+            old_meta["archived"] = True
+            old_meta["source"] = f"{old_meta.get('source') or '存档'} · 存档"
+            return old
+    return intraday
 
 
 def publish_intraday(directory: str | Path, out_dir: str | Path) -> None:

@@ -32,7 +32,7 @@ import metrics_sentiment as ms
 import metrics_value as mvl
 import store
 from atomic_files import write_text
-from intraday_archive import archive_intraday, publish_daily, publish_intraday
+from intraday_archive import archive_intraday, fallback_intraday, publish_daily, publish_intraday
 from render import archive_json, render
 from summary import build_conclusions, signed
 
@@ -1574,6 +1574,8 @@ def main(argv: list[str] | None = None) -> int:
     payload["meta"]["code_version"] = (os.environ.get("GITHUB_SHA") or "")[:7] or None
     out_dir = os.path.dirname(os.path.abspath(args.out))
     os.makedirs(out_dir, exist_ok=True)
+    if args.archive and not args.demo:
+        payload["intraday"] = fallback_intraday(payload.get("intraday"), args.archive, now=now)
     payload["limit_page"] = _build_limit_page(payload["meta"]["trade_date"], out_dir, args)
     render(str(TEMPLATE), payload, args.out)
     intraday_tpl = Path(__file__).resolve().parent / "intraday_template.html"
