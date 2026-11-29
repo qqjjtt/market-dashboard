@@ -124,3 +124,45 @@ def test_build_demo_intraday_payload_and_export(tmp_path):
     text = out_html.read_text(encoding="utf-8")
     assert "/*__INTRADAY_DATA__*/null" not in text
     assert "板块资金流向与 ETF 强弱 · 分时曲线" in text
+
+
+def _yahoo_json(day_ts, rows, prev=1.0):
+    """rows: [(HH:MM 起点标记, close, volume)]，day_ts 为北京当日 00:00 的 Unix 秒。"""
+    stamps = [day_ts + int(h[:2]) * 3600 + int(h[3:]) * 60 for h, _, _ in rows]
+    return json.dumps({"chart": {"result": [{
+        "meta": {"chartPreviousClose": prev},
+        "timestamp": stamps,
+        "indicators": {"quote": [{"open": [1.01] + [None] * (len(rows) - 1),
+                                  "close": [c for _, c, _ in rows], "volume": [v for _, _, v in rows]}]},
+    }]}})
+
+
+DAY_TS = 1795708800  # 2026-11-27 00:00 北京
+
+
+def test_yahoo_labels_shift_to_minute_end_and_keep_close_auction():
+    txt = _yahoo_json(DAY_TS, [("09:30", 1.02, 100), ("11:29", 1.03, 0), ("13:00", 1.04, 50),
+                               ("14:56", 1.05, 10), ("15:00", 1.06, 0)])
+    res = it._parse_yahoo_intraday(txt)
+    assert res["date"] == "20261127" and res["pre_close"] == 1.0 and res["source"] == "Yahoo"
+    assert [hm for hm, _, _ in res["bars"]] == ["09:30", "09:31", "11:30", "13:01", "14:57", "15:00"]
+    assert res["bars"][0][1] == 1.01 and res["bars"][1] == ("09:31", 1.02, 102.0)
+
+
+def test_yahoo_fetch_builds_symbol_url_and_skips_beijing():
+    seen = []
+
+    def fake(url, referer=None, encoding="utf-8", timeout=8):
+        seen.append(url)
+        return _yahoo_json(DAY_TS, [("14:56", 1.0, 1), ("15:00", 1.0, 0)])
+
+    assert it.fetch_yahoo_intraday("159998.SZ", http_get=fake)["bars"][-1][0] == "15:00"
+    assert "159998.SZ" in seen[0] and "interval=1m" in seen[0]
+    assert it.fetch_yahoo_intraday("430047.BJ", http_get=fake) is None
+
+
+def test_scale_bar_amounts_matches_daily_turnover():
+    intra = {"bars": [("09:31", 1.0, 3e7), ("09:32", 1.0, 1e7)], "source": "Yahoo"}
+    out = it.scale_bar_amounts(intra, 0.8)
+    assert [round(a) for _, _, a in out["bars"]] == [6e7, 2e7]
+    assert it.scale_bar_amounts(intra, None) is intra

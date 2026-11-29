@@ -52,7 +52,8 @@ _GRID_IDX = {hm: i for i, hm in enumerate(MINUTE_GRID)}
 
 
 def _http_get(url: str, referer: str | None = None, encoding: str = "utf-8", timeout: float = TIMEOUT) -> str:
-    headers = {"User-Agent": UA}
+    # Yahoo 对完整浏览器 UA（无 cookie）一律回 429，用简短 UA 反而放行
+    headers = {"User-Agent": "Mozilla/5.0" if "finance.yahoo.com" in url else UA}
     if referer:
         headers["Referer"] = referer
     req = urllib.request.Request(url, headers=headers)
@@ -294,6 +295,73 @@ def _parse_tx_intraday(txt: str, sym: str) -> dict | None:
     if not bars:
         return None
     return {"date": date, "pre_close": pre, "bars": bars, "source": "腾讯"}
+
+
+def to_yahoo_sym(code: str) -> str | None:
+    num, _, ex = str(code).upper().partition(".")
+    return {"SH": f"{num}.SS", "SZ": f"{num}.SZ"}.get(ex)
+
+
+def _yahoo_label(hm: str) -> str:
+    """Yahoo 的分钟线按分钟起点标时间（13:00 那根是 13:00–13:01），东财按终点标；统一成东财口径。15:00 收盘竞价不动。"""
+    if hm >= "15:00":
+        return hm
+    h, m = int(hm[:2]), int(hm[3:]) + 1
+    if m == 60:
+        h, m = h + 1, 0
+    return f"{h:02d}:{m:02d}"
+
+
+def _parse_yahoo_intraday(txt: str) -> dict | None:
+    """Yahoo chart 接口的 1 分钟线。成交额按 价格×成交量 估算，深市成交量不可靠，组装时再按日成交额校准。"""
+    result = ((json.loads(txt).get("chart") or {}).get("result") or [None])[0] or {}
+    stamps = result.get("timestamp") or []
+    quote = ((result.get("indicators") or {}).get("quote") or [{}])[0]
+    closes, opens, volumes = quote.get("close") or [], quote.get("open") or [], quote.get("volume") or []
+    pick = lambda arr, i: arr[i] if i < len(arr) else None
+    bars, date = [], None
+    for i, ts in enumerate(stamps):
+        px = pick(closes, i)
+        if px is None:
+            continue
+        t = datetime.fromtimestamp(ts, SH)
+        date = date or t.strftime("%Y%m%d")
+        hm = t.strftime("%H:%M")
+        if t.strftime("%Y%m%d") != date or hm > "15:00":
+            continue
+        if hm == "09:30" and not bars and pick(opens, i):
+            bars.append(("09:30", round(float(opens[i]), 4), 0.0))  # 开盘集合竞价价
+        vol = pick(volumes, i) or 0
+        bars.append((_yahoo_label(hm), round(float(px), 4), float(px) * float(vol)))
+    if not bars:
+        return None
+    pre = _safe_float((result.get("meta") or {}).get("chartPreviousClose"))
+    return {"date": date, "pre_close": pre, "bars": bars, "source": "Yahoo"}
+
+
+def scale_bar_amounts(intra: dict, total_yi: float | None) -> dict:
+    """把估算的分钟成交额整体缩放到当日真实成交额（亿元）。"""
+    raw = sum(a for _, _, a in intra.get("bars") or [])
+    if not total_yi or total_yi <= 0 or raw <= 0:
+        return intra
+    k = total_yi * 1e8 / raw
+    return {**intra, "bars": [(hm, px, a * k) for hm, px, a in intra["bars"]]}
+
+
+def fetch_yahoo_intraday(code: str, http_get=_http_get) -> dict | None:
+    """境外可达的备用分钟线源（GitHub 构建机取不到东财/同花顺/腾讯时用）。"""
+    sym = to_yahoo_sym(code)
+    if not sym:
+        return None
+    for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
+        try:
+            res = _parse_yahoo_intraday(http_get(
+                f"https://{host}/v8/finance/chart/{sym}?interval=1m&range=1d", timeout=8))
+            if res:
+                return res
+        except Exception:  # noqa: BLE001
+            continue
+    return None
 
 
 def fetch_symbol_intraday(code: str, http_get=_http_get, prefer: str = "em") -> dict | None:
@@ -659,6 +727,19 @@ def collect_intraday_payload(http_get=_http_get, now: datetime | None = None, to
                     intraday_map[code] = res
             except Exception:  # noqa: BLE001
                 pass
+        # 国内三源都没取到的（典型是境外 CI），再用 Yahoo 补一遍
+        missing = [code for code in intraday_targets if code not in intraday_map]
+        if missing:
+            fut_yh = {ex.submit(fetch_yahoo_intraday, code, http_get): code for code in missing}
+            for fut, code in fut_yh.items():
+                try:
+                    res = fut.result(timeout=20)
+                    if res:
+                        intraday_map[code] = res
+                except Exception:  # noqa: BLE001
+                    pass
+            log.info("分时：国内源缺 %d 只，Yahoo 补到 %d 只", len(missing),
+                     sum(1 for c in missing if c in intraday_map))
         try:
             vol_curve = fut_vol.result(timeout=12)
         except Exception:  # noqa: BLE001
@@ -691,6 +772,8 @@ def collect_intraday_payload(http_get=_http_get, now: datetime | None = None, to
         etf_flow = q_etf.get("net_inflow_yi")
         target_flow = bk_flow if bk_flow is not None else etf_flow
 
+        if intra and intra.get("source") == "Yahoo":
+            intra = scale_bar_amounts(intra, q_etf.get("amount_yi"))
         curves = align_intraday_curves(
             intra["bars"] if intra else [],
             pre_close=pre_close,
@@ -713,6 +796,8 @@ def collect_intraday_payload(http_get=_http_get, now: datetime | None = None, to
         for sc in selected_stocks_by_etf.get(code, []):
             sq = quotes.get(sc) or {}
             s_intra = intraday_map.get(sc)
+            if s_intra and s_intra.get("source") == "Yahoo":
+                s_intra = scale_bar_amounts(s_intra, sq.get("amount_yi"))
             s_curves = align_intraday_curves(
                 s_intra["bars"] if s_intra else [],
                 pre_close=sq.get("pre_close") or (s_intra.get("pre_close") if s_intra else None),
