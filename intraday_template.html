@@ -373,6 +373,62 @@
   .history-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; color: var(--muted); }
   .history-controls input, .history-controls select { margin-left: 4px; padding: 4px 8px; font: inherit; font-size: 13px; color: var(--ink); background: var(--card); border: 1px solid var(--hair); border-radius: 6px; }
   .history-controls input { width: 11em; }
+
+  /* 历史模拟播放条 */
+  .sim-bar[hidden] { display: none; }
+  .sim-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+    padding: 8px 10px; border-radius: var(--radius);
+    background: color-mix(in oklab, var(--cold) 7%, var(--card));
+    border: 1px solid color-mix(in oklab, var(--cold) 22%, var(--card));
+    font-size: 13px;
+  }
+  .sim-play { color: var(--cold); font-weight: 650; min-width: 8.5em; }
+  #sim-range { flex: 1 1 180px; min-width: 140px; accent-color: var(--cold); }
+  .sim-clock { font-weight: 700; font-size: 16px; color: var(--cold); min-width: 3.2em; text-align: center; }
+  .sim-tip { color: var(--muted); font-size: 12px; }
+  .top-ribbon .close-only { opacity: 0.55; }
+  .top-ribbon .close-only small { font-size: 11px; color: var(--muted); margin-left: 2px; }
+
+  /* 强弱细分 + 异动播报 */
+  .strength-card { margin-bottom: 16px; }
+  .strength-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 920px) { .strength-grid { grid-template-columns: minmax(0, 1fr); } }
+  table.st-table col.s-name { width: 22%; }
+  table.st-table th[data-sort] { cursor: pointer; user-select: none; }
+  table.st-table th[data-sort]:hover { color: var(--ink); }
+  table.st-table th.sorted { color: var(--ink); font-weight: 650; }
+  table.st-table th.sorted::after { content: " ↓"; }
+  table.st-table th.sorted.asc::after { content: " ↑"; }
+  table.st-table td.hot { font-weight: 700; }
+  table.st-table td.hot.up { background: color-mix(in oklab, var(--up) 10%, transparent); }
+  table.st-table td.hot.down { background: color-mix(in oklab, var(--down) 10%, transparent); }
+  .rk-d { font-size: 11.5px; margin-left: 3px; }
+  .event-box { background: var(--surface); border-radius: var(--radius); padding: 10px 12px; min-width: 0; }
+  .event-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; margin-bottom: 6px; }
+  .event-head .muted { font-size: 12px; }
+  .event-list { list-style: none; margin: 0; padding: 0; max-height: 560px; overflow-y: auto; }
+  .event-list li {
+    display: grid; grid-template-columns: 3.1em 2.9em minmax(0, 1fr); gap: 0 8px; align-items: baseline;
+    padding: 5px 2px; border-bottom: 1px solid var(--hair); font-size: 12.5px; cursor: pointer;
+  }
+  .event-list li:last-child { border-bottom: 0; }
+  .event-list li:hover { background: var(--card); }
+  .event-list li.fresh { background: color-mix(in oklab, var(--warm) 12%, transparent); }
+  .event-list .t { color: var(--muted); }
+  .event-list .k { font-weight: 700; font-size: 11.5px; text-align: center; border-radius: 4px; padding: 0 2px; }
+  .event-list .k.up { background: color-mix(in oklab, var(--up) 12%, transparent); }
+  .event-list .k.down { background: color-mix(in oklab, var(--down) 12%, transparent); }
+  .event-list .k.top { color: var(--warm); background: color-mix(in oklab, var(--warm) 14%, transparent); }
+  .event-list .d { color: var(--muted); }
+  .event-list .d b { color: var(--ink); font-weight: 650; margin-right: 4px; }
+  .event-empty { color: var(--muted); font-size: 12.5px; padding: 8px 2px; }
+  @media (max-width: 720px) {
+    #strength-table tr { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    #strength-table td:nth-child(3), #strength-table td:nth-child(6) { display: none; }
+    #strength-table td[data-l]::before { content: attr(data-l); display: block; font-size: 10.5px; color: var(--muted); font-weight: 400; }
+    .sim-tip { display: none; }
+  }
   @media (max-width: 720px) {
     table.dk-table, table.dk-table tbody, table.dk-table tr, table.dk-table td { display: block; }
     table.dk-table thead { display: none; }
@@ -431,6 +487,19 @@
         <div class="picker-grid" id="picker-grid"></div>
       </div>
       <div class="history-controls" id="history-controls"><label>历史数据 <input type="search" aria-label="搜寻交易日" placeholder="搜寻日期" autocomplete="off"></label><select aria-label="交易日"><option value="">实时行情</option></select><span role="status"></span></div>
+      <div class="sim-bar" id="sim-bar" hidden>
+        <button type="button" class="btn btn-outline sim-play" id="sim-play" aria-label="播放模拟">▶ 从开盘模拟</button>
+        <div class="ctl-group" id="sim-speed" role="group" aria-label="模拟速度">
+          <span class="lbl">速度</span>
+          <button type="button" class="btn on" data-speed="1">1分/秒</button>
+          <button type="button" class="btn" data-speed="5">5分/秒</button>
+          <button type="button" class="btn" data-speed="15">15分/秒</button>
+        </div>
+        <input type="range" id="sim-range" min="0" max="240" step="1" value="240" aria-label="模拟时刻">
+        <span class="sim-clock" id="sim-clock">15:00</span>
+        <button type="button" class="btn btn-outline" id="sim-end">到收盘</button>
+        <span class="sim-tip">空格 播放/暂停 · ← → 逐分钟</span>
+      </div>
       <div class="chip-bar" id="pin-chips"></div>
     </div>
     <div class="vol-card">
@@ -447,6 +516,38 @@
     <div class="race-foot">
       <span id="race-hint">提示：曲线全量显示 24 只行业 ETF。点击右侧标签或下方表格，查看该 ETF 的权重大市值股；暖橙色为自定义监控板块。</span>
       <span id="refresh-status">自动刷新间隔：60 秒</span>
+    </div>
+  </div>
+
+  <div class="card strength-card">
+    <div class="panel-head">
+      <h2 id="strength-title">强弱细分</h2>
+      <span class="sub" id="strength-sub">—</span>
+    </div>
+    <div class="strength-grid">
+      <div class="strength-table-wrap">
+        <table class="dk-table st-table" id="strength-table">
+          <colgroup>
+            <col class="s-name"><col><col><col><col><col><col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th data-sort="name">板块</th>
+              <th data-sort="pct" title="当前涨跌幅">涨跌</th>
+              <th data-sort="excess" title="相对 24 个板块涨幅中位数">超额</th>
+              <th data-sort="spd5" title="最近 5 分钟涨跌幅变化">5分钟</th>
+              <th data-sort="spd15" title="最近 15 分钟涨跌幅变化">15分钟</th>
+              <th data-sort="off_high" title="当前涨幅距离日内最高涨幅">距高点</th>
+              <th data-sort="rank" title="按涨幅排名，括号内为较 15 分钟前的名次变化">排名</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="event-box">
+        <div class="event-head"><b>异动播报</b><span class="muted" id="event-count"></span></div>
+        <ol class="event-list" id="event-list"></ol>
+      </div>
     </div>
   </div>
 
@@ -505,6 +606,173 @@
 </div>
 
 <script>
+/*__STRENGTH_LIB_START__*/
+/* 盘中强弱纯计算：按分钟截取快照（历史模拟）、强弱细分指标、异动识别。不依赖 DOM，tests/test_intraday_strength.py 用 node 直接跑。 */
+var IntradayStrength = (function () {
+  "use strict";
+  var SPEED_WIN = 5, TREND_WIN = 15, JUMP_PCT = 1.2, COOLDOWN = 10, HOLD = 3, FLIP_MIN = 0.3;
+
+  function num(v) { return v === null || v === undefined || isNaN(v) ? null : Number(v); }
+  function round(v, d) { if (v === null) return null; var p = Math.pow(10, d); return Math.round(v * p) / p; }
+  function lastIdx(snap) {
+    var n = 0;
+    (snap.sectors || []).forEach(function (s) { n = Math.max(n, (s.pct_curve || []).length); });
+    return n - 1;
+  }
+  function median(arr) {
+    var a = arr.filter(function (v) { return v !== null; }).sort(function (x, y) { return x - y; });
+    if (!a.length) return null;
+    var m = a.length >> 1;
+    return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+  }
+  function at(curve, i) { return curve && i >= 0 && i < curve.length ? num(curve[i]) : null; }
+
+  /* 把一份完整交易日快照截到第 k 分钟（0 = 09:30）：曲线只保留到 k，现价/涨跌/净额/成交按当时值重算，收盘才知道的字段置空。 */
+  function sliceAt(snap, k) {
+    var grid = snap.grid || [], end = lastIdx(snap);
+    k = Math.max(0, Math.min(Math.floor(k), end));
+    function cut(c) { return Array.isArray(c) ? c.slice(0, k + 1) : c; }
+    function pricing(src, out) {
+      var pc = cut(src.pct_curve || []), pre = num(src.pre_close);
+      out.pct_curve = pc;
+      if (src.flow_curve) out.flow_curve = cut(src.flow_curve);
+      if (src.amt_curve) out.amt_curve = cut(src.amt_curve);
+      if (!pc.length) return out;
+      var p = num(pc[pc.length - 1]), hi = Math.max.apply(null, pc), lo = Math.min.apply(null, pc);
+      out.pct = p;
+      if (pre) {
+        out.price = round(pre * (1 + p / 100), 3);
+        out.high = round(pre * (1 + Math.max(hi, ((num(src.open) || pre) / pre - 1) * 100) / 100), 3);
+        out.low = round(pre * (1 + Math.min(lo, ((num(src.open) || pre) / pre - 1) * 100) / 100), 3);
+        out.high = Math.max(out.high, out.price);
+        out.low = Math.min(out.low, out.price);
+      }
+      if (out.flow_curve && out.flow_curve.length) out.net_inflow_yi = num(out.flow_curve[out.flow_curve.length - 1]);
+      out.amount_yi = out.amt_curve && out.amt_curve.length ? num(out.amt_curve[out.amt_curve.length - 1]) : null;
+      out.has_close_bar = k >= end;
+      return out;
+    }
+    var sectors = (snap.sectors || []).map(function (s) {
+      var o = Object.assign({}, s);
+      pricing(s, o);
+      o.etf_inflow_yi = k >= end ? s.etf_inflow_yi : null;
+      o.leaders = (s.leaders || []).map(function (ld) { return pricing(ld, Object.assign({}, ld)); });
+      return o;
+    });
+    var v = Object.assign({}, snap.volume || {});
+    if (Array.isArray(v.curve_pct)) {
+      v.curve_pct = cut(v.curve_pct);
+      var cp = num(v.curve_pct[v.curve_pct.length - 1]);
+      if (cp !== null) {
+        v.pred_vs_yday_pct = round(cp, 1);
+        if (v.yday_total_yi) v.pred_total_yi = round(v.yday_total_yi * (1 + cp / 100), 1);
+      }
+    }
+    if (Array.isArray(v.today_cum_yi)) {
+      v.today_cum_yi = cut(v.today_cum_yi);
+      v.today_total_yi = num(v.today_cum_yi[v.today_cum_yi.length - 1]);
+    }
+    var meta = Object.assign({}, snap.meta || {});
+    meta.sampled_at = grid[k] || meta.sampled_at;
+    meta.points_count = k + 1;
+    meta.up_sectors = sectors.filter(function (s) { return (s.pct || 0) > 0; }).length;
+    meta.down_sectors = sectors.filter(function (s) { return (s.pct || 0) < 0; }).length;
+    if (k < end) { meta.up_stocks = null; meta.down_stocks = null; }
+    meta.sim_minute = k;
+    meta.sim_end = end;
+    return {
+      meta: meta, grid: grid, volume: v, sectors: sectors,
+      /* 指数没有分时曲线，模拟时只能给收盘值，打上标记由页面淡化显示 */
+      indices: (snap.indices || []).map(function (ix) { return Object.assign({}, ix, { close_only: k < end }); })
+    };
+  }
+
+  function rankMap(sectors, i) {
+    var arr = sectors.map(function (s) { return { code: s.code, v: at(s.pct_curve, i) }; })
+      .filter(function (x) { return x.v !== null; })
+      .sort(function (a, b) { return b.v - a.v; });
+    var m = {};
+    arr.forEach(function (x, idx) { m[x.code] = idx + 1; });
+    return m;
+  }
+
+  /* 当前分钟的强弱细分：涨跌、相对 24 板块中位的超额、5/15 分钟涨速、距日内高点、15 分钟排名变化。 */
+  function strengthRows(snap) {
+    var secs = snap.sectors || [], k = lastIdx(snap);
+    if (k < 0) return { minute: -1, median: null, rows: [] };
+    var med = median(secs.map(function (s) { return at(s.pct_curve, k); }));
+    var rNow = rankMap(secs, k), rPrev = rankMap(secs, Math.max(0, k - TREND_WIN));
+    var rows = secs.map(function (s) {
+      var c = s.pct_curve || [], p = at(c, k);
+      var p5 = at(c, k - SPEED_WIN), p15 = at(c, k - TREND_WIN);
+      var hi = c.length ? Math.max.apply(null, c.slice(0, k + 1)) : null;
+      return {
+        code: s.code, name: s.name, pct: p,
+        excess: p !== null && med !== null ? round(p - med, 2) : null,
+        spd5: p !== null && p5 !== null ? round(p - p5, 2) : null,
+        spd15: p !== null && p15 !== null ? round(p - p15, 2) : null,
+        off_high: p !== null && hi !== null ? round(p - hi, 2) : null,
+        rank: rNow[s.code] || null,
+        rank_delta: k >= TREND_WIN && rNow[s.code] && rPrev[s.code] ? rPrev[s.code] - rNow[s.code] : null,
+        flow: at(s.flow_curve, k)
+      };
+    });
+    return { minute: k, median: med, rows: rows };
+  }
+
+  /* 逐分钟扫描异动：急拉/跳水（5 分钟涨速 ≥ 阈值）、翻红/翻绿（穿越 0 轴并站稳 3 分钟）、登顶（涨幅第一并保持 3 分钟）。同一板块同类事件 10 分钟内只报一次。 */
+  function detectEvents(snap, opts) {
+    var o = opts || {}, jump = o.jump || JUMP_PCT, secs = snap.sectors || [], grid = snap.grid || [], k = lastIdx(snap);
+    var events = [], lastFire = {};
+    function fire(i, s, kind, text, val) {
+      var key = s.code + "|" + kind;
+      if (lastFire[key] !== undefined && i - lastFire[key] < COOLDOWN) return;
+      lastFire[key] = i;
+      events.push({ i: i, time: grid[i] || "", code: s.code, name: s.name, kind: kind, text: text, val: val });
+    }
+    var topRun = { code: null, since: -1 }, crowned = null, side = {};
+    secs.forEach(function (s) { var p0 = at(s.pct_curve, 0); if (p0 !== null) side[s.code] = p0 > 0 ? 1 : p0 < 0 ? -1 : 0; });
+    for (var i = 1; i <= k; i++) {
+      secs.forEach(function (s) {
+        var c = s.pct_curve || [], p = at(c, i);
+        if (p === null) return;
+        if (i >= SPEED_WIN) {
+          var d = p - at(c, i - SPEED_WIN);
+          if (d >= jump) fire(i, s, "急拉", "5分钟 +" + d.toFixed(2) + "%，现 " + (p >= 0 ? "+" : "") + p.toFixed(2) + "%", round(d, 2));
+          else if (d <= -jump) fire(i, s, "跳水", "5分钟 " + d.toFixed(2) + "%，现 " + (p >= 0 ? "+" : "") + p.toFixed(2) + "%", round(d, 2));
+        }
+        /* 红绿状态从开盘第一分钟的方向算起；只有离开 0 轴至少 0.3% 并连续 3 分钟站在另一侧才算翻转，避免在 0 轴附近来回抖动刷屏 */
+        if (side[s.code] === undefined) side[s.code] = p > 0 ? 1 : p < 0 ? -1 : 0;
+        if (i >= HOLD - 1 && Math.abs(p) >= FLIP_MIN) {
+          var dir = p > 0 ? 1 : -1, held = true;
+          for (var j = i - HOLD + 1; j <= i; j++) {
+            var q = at(c, j);
+            if (q === null || q * dir <= 0) { held = false; break; }
+          }
+          if (held && side[s.code] !== dir) {
+            var from = side[s.code];
+            side[s.code] = dir;
+            if (from !== 0) fire(i, s, dir > 0 ? "翻红" : "翻绿", (dir > 0 ? "由绿翻红" : "由红翻绿") + "，现 " + (p >= 0 ? "+" : "") + p.toFixed(2) + "%", round(p, 2));
+          }
+        }
+      });
+      var best = null, bestV = -Infinity;
+      secs.forEach(function (s) { var p = at(s.pct_curve, i); if (p !== null && p > bestV) { bestV = p; best = s; } });
+      if (!best) continue;
+      if (best.code !== topRun.code) topRun = { code: best.code, since: i };
+      if (i - topRun.since + 1 >= HOLD && crowned !== best.code && i > HOLD) {
+        crowned = best.code;
+        fire(i, best, "登顶", "涨幅升至第 1，现 " + (bestV >= 0 ? "+" : "") + bestV.toFixed(2) + "%", round(bestV, 2));
+      }
+    }
+    return events.reverse();
+  }
+
+  return { sliceAt: sliceAt, strengthRows: strengthRows, detectEvents: detectEvents, lastIdx: lastIdx,
+           SPEED_WIN: SPEED_WIN, TREND_WIN: TREND_WIN, JUMP_PCT: JUMP_PCT };
+})();
+/*__STRENGTH_LIB_END__*/
+
 function wireIntradayHistory(box, show) {
   var input = box.querySelector("input"), select = box.querySelector("select"), status = box.querySelector('[role="status"]'), version = 0, dates = [];
   async function read(path) {
@@ -569,6 +837,7 @@ const INITIAL_DATA = /*__INTRADAY_DATA__*/null;
     hoverCode: null,
     dark: false,           // 默认采用与主看板一致的暖白米灰亮色杂志风
     autoRefresh: true,
+    strengthSort: { key: "spd15", asc: false },
     labelBoxes: []
   };
 
@@ -645,7 +914,7 @@ const INITIAL_DATA = /*__INTRADAY_DATA__*/null;
     var html = [];
     idxs.forEach(function (ix) {
       var cls = (ix.pct || 0) >= 0 ? "up" : "down";
-      html.push('<span class="kv">' + ix.name + ' <b class="' + cls + '">' + fmtNum(ix.price, 2) + ' (' + fmtSigned(ix.pct, 2) + '%)</b></span>');
+      html.push('<span class="kv' + (ix.close_only ? ' close-only" title="指数没有分时存档，模拟时只显示收盘值' : '') + '">' + ix.name + ' <b class="' + cls + '">' + fmtNum(ix.price, 2) + ' (' + fmtSigned(ix.pct, 2) + '%)</b>' + (ix.close_only ? '<small>收盘</small>' : '') + '</span>');
     });
     if (v.today_total_yi) {
       html.push('<span class="kv">两市成交 <b class="gold">' + Math.round(v.today_total_yi) + '亿</b></span>');
@@ -1067,7 +1336,7 @@ const INITIAL_DATA = /*__INTRADAY_DATA__*/null;
           fmtNum(r.high, idx === 0 ? 3 : 2) + ' / ' +
           fmtNum(r.low, idx === 0 ? 3 : 2) + '</td>' +
         '<td class="kbar-cell">' + makeKbarSvg(r.open, r.high, r.low, r.price, r.pre_close) + '</td>' +
-        '<td>' + fmtNum(r.amount_yi, 2) + '亿</td>' +
+        '<td>' + (r.amount_yi == null ? '—' : fmtNum(r.amount_yi, 2) + '亿') + '</td>' +
         '<td>' + (r.weight_pct == null ? '' : ('权重 ' + fmtNum(r.weight_pct, 1) + '%')) +
           (r.mv_yi == null ? (r.weight_pct == null ? '—' : '') : ((r.weight_pct == null ? '' : ' · ') + fmtNum(r.mv_yi, 0) + '亿')) + '</td>';
       tbody.appendChild(tr);
@@ -1112,12 +1381,90 @@ const INITIAL_DATA = /*__INTRADAY_DATA__*/null;
     });
   }
 
+  function signedCell(v, digits, hotAbs, label) {
+    var lab = label ? ' data-l="' + label + '"' : '';
+    if (v === null || v === undefined) return '<td class="muted"' + lab + '>—</td>';
+    var cls = v > 0 ? "up" : v < 0 ? "down" : "muted";
+    if (hotAbs && Math.abs(v) >= hotAbs) cls += " hot";
+    return '<td class="' + cls + '"' + lab + '>' + fmtSigned(v, digits) + '%</td>';
+  }
+
+  function renderStrength() {
+    var D = state.data || {}, S = window.IntradayStrength;
+    var res = S.strengthRows(D), rows = res.rows.slice(), k = res.minute;
+    var at = (D.grid || [])[k] || "—";
+    document.getElementById("strength-title").textContent = "强弱细分 · 截至 " + at;
+    if (!rows.length) return;
+
+    var stronger = rows.filter(function (r) { return (r.spd15 || 0) > 0; }).length;
+    var byS = rows.filter(function (r) { return r.spd15 !== null; }).sort(function (a, b) { return b.spd15 - a.spd15; });
+    var sub = "板块涨幅中位 " + fmtSigned(res.median, 2) + "%";
+    if (byS.length) {
+      sub += " · 近15分钟走强 " + stronger + " / 走弱 " + (rows.length - stronger) +
+        " · 最快 " + byS[0].name + " " + fmtSigned(byS[0].spd15, 2) + "% · 最慢 " + byS[byS.length - 1].name + " " + fmtSigned(byS[byS.length - 1].spd15, 2) + "%";
+    }
+    document.getElementById("strength-sub").textContent = sub;
+
+    var key = state.strengthSort.key, asc = state.strengthSort.asc;
+    rows.sort(function (a, b) {
+      if (key === "name") return asc ? a.name.localeCompare(b.name, "zh") : b.name.localeCompare(a.name, "zh");
+      var va = a[key], vb = b[key];
+      if (va === null && vb === null) return 0;
+      if (va === null) return 1;
+      if (vb === null) return -1;
+      return asc ? va - vb : vb - va;
+    });
+    document.querySelectorAll("#strength-table th[data-sort]").forEach(function (th) {
+      var on = th.getAttribute("data-sort") === key;
+      th.classList.toggle("sorted", on);
+      th.classList.toggle("asc", on && asc);
+    });
+
+    var pinSet = Object.fromEntries(state.pins.map(function (c) { return [c, true]; }));
+    var tbody = document.querySelector("#strength-table tbody");
+    tbody.innerHTML = "";
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      if (r.code === state.selectedCode) tr.className = "active";
+      var rd = r.rank_delta, rdHtml = rd === null || rd === 0 ? '<span class="rk-d muted">(—)</span>'
+        : '<span class="rk-d ' + (rd > 0 ? "up" : "down") + '">(' + (rd > 0 ? "↑" : "↓") + Math.abs(rd) + ')</span>';
+      tr.innerHTML =
+        '<td><b' + (pinSet[r.code] ? ' class="gold"' : '') + '>' + (pinSet[r.code] ? "★ " : "") + r.name + '</b></td>' +
+        signedCell(r.pct, 2, 0, "涨跌") +
+        signedCell(r.excess, 2, 0, "超额") +
+        signedCell(r.spd5, 2, S.JUMP_PCT, "5分钟") +
+        signedCell(r.spd15, 2, S.JUMP_PCT * 1.5, "15分钟") +
+        '<td class="' + (r.off_high !== null && r.off_high > -0.05 ? "up" : "muted") + '">' + (r.off_high === null ? "—" : r.off_high > -0.005 ? "新高" : fmtSigned(r.off_high, 2) + "%") + '</td>' +
+        '<td data-l="排名">' + (r.rank || "—") + rdHtml + '</td>';
+      tr.addEventListener("click", function () { state.selectedCode = r.code; renderAll(); });
+      tbody.appendChild(tr);
+    });
+
+    var events = S.detectEvents(D), list = document.getElementById("event-list");
+    document.getElementById("event-count").textContent = events.length ? "共 " + events.length + " 条 · 5分钟 ±" + S.JUMP_PCT + "% 算急拉/跳水" : "";
+    list.innerHTML = "";
+    if (!events.length) {
+      list.innerHTML = '<li class="event-empty">暂无异动</li>';
+      return;
+    }
+    events.slice(0, 60).forEach(function (e) {
+      var li = document.createElement("li");
+      if (k - e.i <= 2 && k < ((D.meta || {}).sim_end || Infinity)) li.className = "fresh";
+      var kc = e.kind === "登顶" ? "top" : (e.kind === "急拉" || e.kind === "翻红") ? "up" : "down";
+      li.innerHTML = '<span class="t">' + e.time + '</span><span class="k ' + kc + '">' + e.kind + '</span>' +
+        '<span class="d"><b>' + e.name + '</b>' + e.text + '</span>';
+      li.addEventListener("click", function () { state.selectedCode = e.code; renderAll(); });
+      list.appendChild(li);
+    });
+  }
+
   function renderAll() {
     if (!state.data) return;
     renderTopRibbon();
     renderPins();
     drawVolumeChart();
     drawRaceChart();
+    renderStrength();
     renderSelectedSectorDetail();
     renderEtfTable();
   }
@@ -1207,12 +1554,92 @@ const INITIAL_DATA = /*__INTRADAY_DATA__*/null;
   }
 
   var liveData = state.data, replaying = false;
+
+  /* 历史模拟：选中某个交易日后，按分钟截取存档快照，像盘中一样逐分钟推进。 */
+  var sim = { src: null, minute: 0, end: 240, speed: 1, timer: null };
+  var simBar = document.getElementById("sim-bar"), simRange = document.getElementById("sim-range"),
+      simPlay = document.getElementById("sim-play"), simClock = document.getElementById("sim-clock");
+
+  function simPaint() {
+    if (!sim.src) return;
+    state.data = IntradayStrength.sliceAt(sim.src, sim.minute);
+    simRange.value = String(sim.minute);
+    var t = (sim.src.grid || [])[sim.minute] || "";
+    simClock.textContent = t;
+    simPlay.textContent = sim.timer ? "⏸ 暂停" : sim.minute >= sim.end ? "▶ 从开盘模拟" : "▶ 继续";
+    document.getElementById("refresh-status").textContent =
+      "历史模拟 · " + t + "（第 " + (sim.minute + 1) + "/" + (sim.end + 1) + " 分钟）· 已暂停实时刷新";
+    renderAll();
+  }
+  function simStop() {
+    if (sim.timer) clearInterval(sim.timer);
+    sim.timer = null;
+  }
+  function simStart() {
+    if (!sim.src) return;
+    simStop();
+    if (sim.minute >= sim.end) sim.minute = 0;
+    sim.timer = setInterval(function () {
+      if (sim.minute >= sim.end) { simStop(); simPaint(); return; }
+      sim.minute += 1;
+      simPaint();
+    }, Math.round(1000 / sim.speed));
+    simPaint();
+  }
+  function simSeek(m) {
+    sim.minute = Math.max(0, Math.min(sim.end, m));
+    simPaint();
+  }
+
+  simPlay.addEventListener("click", function () { if (sim.timer) { simStop(); simPaint(); } else simStart(); });
+  simRange.addEventListener("input", function () { simStop(); simSeek(Number(simRange.value)); });
+  document.getElementById("sim-end").addEventListener("click", function () { simStop(); simSeek(sim.end); });
+  document.querySelectorAll("#sim-speed .btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("#sim-speed .btn").forEach(function (b) { b.classList.remove("on"); });
+      btn.classList.add("on");
+      sim.speed = Number(btn.getAttribute("data-speed")) || 1;
+      if (sim.timer) simStart();
+    });
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (!sim.src || simBar.hidden) return;
+    var tag = (ev.target && ev.target.tagName) || "";
+    if (/INPUT|SELECT|TEXTAREA|BUTTON/.test(tag) && ev.target !== simRange) return;
+    if (ev.key === " ") { ev.preventDefault(); if (sim.timer) { simStop(); simPaint(); } else simStart(); }
+    else if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+      if (ev.target === simRange) return; /* 滑块自身已处理方向键 */
+      ev.preventDefault();
+      simStop();
+      simSeek(sim.minute + (ev.key === "ArrowRight" ? 1 : -1));
+    }
+  });
+
   wireIntradayHistory(document.getElementById("history-controls"), function (snapshot, day) {
     replaying = Boolean(day);
     document.getElementById("btn-refresh").disabled = replaying;
-    document.getElementById("refresh-status").textContent = replaying ? "历史回放 · 已暂停实时刷新" : "自动刷新间隔：60 秒";
-    state.data = snapshot || liveData;
+    simStop();
+    sim.src = snapshot || null;
+    simBar.hidden = !sim.src;
+    if (sim.src) {
+      sim.end = Math.max(0, IntradayStrength.lastIdx(sim.src));
+      sim.minute = sim.end;
+      simRange.max = String(sim.end);
+      simPaint();
+      return;
+    }
+    document.getElementById("refresh-status").textContent = "自动刷新间隔：60 秒";
+    state.data = liveData;
     renderAll();
+  });
+
+  document.querySelectorAll("#strength-table th[data-sort]").forEach(function (th) {
+    th.addEventListener("click", function () {
+      var key = th.getAttribute("data-sort");
+      if (state.strengthSort.key === key) state.strengthSort.asc = !state.strengthSort.asc;
+      else state.strengthSort = { key: key, asc: key === "name" || key === "rank" };
+      renderStrength();
+    });
   });
 
   async function refreshData() {
