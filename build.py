@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import math
 import os
@@ -30,6 +31,7 @@ import metrics_seesaw as mss
 import metrics_sentiment as ms
 import metrics_value as mvl
 import store
+from atomic_files import write_text
 from intraday_archive import archive_intraday, publish_daily, publish_intraday
 from render import archive_json, render
 from summary import build_conclusions, signed
@@ -738,7 +740,7 @@ def _sector_flow(c: Ctx) -> dict:
     cal = [d for d in _cal_days(c) if d <= D] or [d for d in c.days if d <= D]
     want = cal[-cfg["days"]:]
     db_file = Path(c.db_dir) / store.SECTOR_FILE if c.db_dir else None
-    old = store.load_csv(db_file, store.SECTOR_COLS)
+    old = store.load_csv(db_file, store.SECTOR_COLS, strict=True)
     gaps = []
     if c.db_dir is not None or c.demo:
         gaps = store.missing_days(set(old["trade_date"]), want, cfg["recheck"])
@@ -1434,7 +1436,7 @@ def _collect(src, fred, date, round_start, demo, now, eco_path=None, db_dir=None
 
     return {
         "meta": {"trade_date": D, "generated_at": now.strftime("%Y-%m-%d %H:%M"), "demo": bool(demo),
-                 "team_pool": config.TEAM_NAME,
+                 "daily_stock_count": int(daily[D]["ts_code"].nunique()), "team_pool": config.TEAM_NAME,
                  "sector_mode": sent["mode"], "tail_source": etf["tail_source"], "warnings": []},
         "conclusions": conclusions,
         "indices": indices,
@@ -1486,31 +1488,41 @@ def archive(payload: dict, directory: str) -> Path:
     if isinstance(seesaw, dict):  # 半年时间轴与滚动历史每天都能重算，当天窗口值已写入 db/daily.csv
         payload = dict(payload, seesaw={k: v for k, v in seesaw.items() if k not in ARCHIVE_SEESAW_DROP})
     path = Path(directory) / f"{td[:4]}-{td[4:6]}-{td[6:]}.json"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(archive_json(payload), encoding="utf-8")
-    os.replace(tmp, path)
+    if path.exists() and payload.get("meta", {}).get("warnings"):
+        previous = json.loads(path.read_text(encoding="utf-8"))
+        missing = dict(store.flatten(previous)).keys() - dict(store.flatten(payload)).keys()
+        if missing:
+            log.warning("同日重跑有告警且缺少 %d 个历史指标，保留原快照 %s", len(missing), path)
+            return path
+    write_text(path, archive_json(payload))
     return path
 
 
-def _write_db(args, payload: dict, extras: dict) -> None:
-    """历史数据库的收尾：板块矩阵（演示也写）、每日指标长表与 CSV 副本（仅真实数据）。三步各自兜底，只记 WARNING。"""
+def _write_db(args, payload: dict, extras: dict, *, update_metrics=True) -> None:
+    """历史数据库的收尾：板块矩阵（演示也写）、每日指标长表与 CSV 副本（仅真实数据）。默认分别记录失败，严格模式下向调用方报告失败。"""
     out_dir = os.path.dirname(os.path.abspath(args.out))
     empty = {"dates": [], "names": [], "net": [], "pct": []}
     try:
         store.write_matrix(extras.get("sector_hist") or empty, out_dir)
     except Exception as e:  # noqa: BLE001
+        if args.strict_archive:
+            raise
         log.warning("板块历史矩阵写入失败（%s: %s）", type(e).__name__, _short(e))
     if args.demo:
         return
     try:
-        n = store.update_daily(args.db, payload, history_dir=args.archive)
-        log.info("历史库 daily.csv 已写入 %d 项指标", n)
+        if update_metrics:
+            n = store.update_daily(args.db, payload, history_dir=args.archive)
+            log.info("历史库 daily.csv 已写入 %d 项指标", n)
     except Exception as e:  # noqa: BLE001
+        if args.strict_archive:
+            raise
         log.warning("历史库 daily.csv 更新失败（%s: %s）", type(e).__name__, _short(e))
     try:
         store.publish_csv(args.db, out_dir)
     except Exception as e:  # noqa: BLE001
+        if args.strict_archive:
+            raise
         log.warning("历史库 CSV 发布失败（%s: %s）", type(e).__name__, _short(e))
 
 
@@ -1526,6 +1538,7 @@ def main(argv: list[str] | None = None) -> int:
                     help="财经日历存档路径，默认 data/eco_cal.json（演示数据不读写）")
     ap.add_argument("--db", default="db", metavar="DIR",
                     help="历史数据库目录，默认 db（演示数据不读写）；发布用的副本另写到 --out 所在目录的 db/")
+    ap.add_argument("--strict-archive", action="store_true", help="历史库写入失败时终止发布")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
@@ -1556,13 +1569,18 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:  # noqa: BLE001
             log.warning("独立盘中分时看板写出失败（%s: %s）", type(e).__name__, _short(e))
     if args.archive and not args.demo:
-        log.info("已存档 %s", archive(payload, args.archive))
+        day = payload["meta"]["trade_date"]
+        target = Path(args.archive) / f"{day[:4]}-{day[4:6]}-{day[6:]}.json"
+        if day == date and (day < now.strftime("%Y%m%d") or now.hour >= 17):
+            log.info("已存档 %s", archive(payload, args.archive))
+        elif day < date and not target.exists():
+            log.info("已补存 %s", archive(payload, args.archive))
         intraday_path = archive_intraday(payload, args.archive, now=now)
         if intraday_path:
             log.info("已存档分时图 %s", intraday_path)
         publish_intraday(args.archive, out_dir)
         publish_daily(args.archive, out_dir)
-    _write_db(args, payload, extras)
+    _write_db(args, payload, extras, update_metrics=payload["meta"]["trade_date"] == date)
     ws = payload["meta"]["warnings"]
     log.info("已生成 %s（交易日 %s，demo=%s，%d 条警告）", args.out, payload["meta"]["trade_date"], args.demo, len(ws))
     for w in ws:

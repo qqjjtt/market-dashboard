@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import json
 import math
-import os
+from pathlib import Path
+
+from atomic_files import write_text
 
 import numpy as np
 import pandas as pd
@@ -60,7 +62,4 @@ def render(template_path: str, payload: dict, out_path: str, placeholder: str = 
     if n != 1:
         raise ValueError(f"模板中应恰有 1 处 {placeholder}，实际 {n} 处")
     html = tpl.replace(placeholder, to_json(payload), 1)
-    d = os.path.dirname(os.path.abspath(out_path))
-    os.makedirs(d, exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as fh:
-        fh.write(html)
+    write_text(Path(out_path), html)

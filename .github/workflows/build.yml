@@ -51,7 +51,7 @@ jobs:
     permissions:
       contents: write  # 把当天数据存档提交回仓库
     outputs:
-      status: ${{ steps.health.outputs.status }}
+      status: ${{ steps.live_health.outputs.status }}
       generated_at: ${{ steps.health.outputs.generated_at }}
     env:
       TZ: Asia/Shanghai
@@ -62,16 +62,37 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: pytest -q
-      - run: python build.py --out site/index.html --archive history
+      - name: 持久保存已收盘的行情
+        env:
+          TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
+        run: |
+          python market_archive.py --snapshot-dir history
+          git add db/bars/tushare
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "data: 补齐已收盘的行情存档"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+      - run: python build.py --out site/index.html --archive history --strict-archive
         env:
           TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-      - name: 体检  # 永远 exit 0，不拦发布；结论写进运行页 Summary，供 verify job 使用
+      - name: 校验本次构建
         id: health
-        continue-on-error: true  # 体检：脚本自己不会失败，这里是保险，绝不因体检拦住存档和发布
+        run: python healthcheck.py site/index.html
+      - name: 核对核心数据
+        env:
+          STATUS: ${{ steps.health.outputs.status }}
+        run: test "$STATUS" = ok || test "$STATUS" = warn
+      - name: 核对行情和页面日期
+        run: python market_archive.py --snapshot-dir history --check-page site/index.html
+        env:
+          TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
+      - name: 检查线上更新时段
+        id: live_health
         run: python healthcheck.py site/index.html --live-url https://qqjjtt.github.io/market-dashboard/
-      - name: 存档当天数据与财经日历
-        continue-on-error: true  # 存档失败不影响页面发布，运行页会出现黄色提示
+      - name: 存档并核对写入成功
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

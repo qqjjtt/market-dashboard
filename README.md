@@ -72,7 +72,7 @@ python build.py [--date YYYYMMDD] [--out site/index.html] [--round-start YYYYMMD
 
 **推送代码自动构建**：推送到 `main` 也会触发一次构建（只改 `history/`、`data/eco_cal.json`、`db/`、`docs/` 或 `*.md` 的推送不触发）。构建机器人用 `GITHUB_TOKEN` 推的存档提交按 GitHub 规则不会再触发工作流，不会循环。
 
-**构建体检**（`healthcheck.py`，只用标准库）：build job 在构建后自动体检并写进该次运行页的 Summary，体检本身不拦发布。检查内容：财经日历是否取到（失败或没有事件算异常，用存档只算提醒）、中国 CPI / PPI 卡是否有数据、美国 CPI / PPI / 非农 / 失业率卡是否有数据（缺了只提醒，FRED 偶尔慢）、构建告警条数（原文折叠列出，常态告警不算异常）、对比线上上一版的生成时间看有没有漏跑定时点（周一至周五的 12:30、21:00，超过 3 小时仍没跑算漏；不看 A 股节假日）。部署后 `verify` job 会轮询线上页面最多约 6 分钟，确认已更新到本次版本。**运行会标红**的情况：日历取数失败或无事件、中国 CPI / PPI 卡无数据、漏跑或严重延迟、线上没更新到本次版本。标红时 GitHub 会发邮件：定时运行通知最后修改定时设置的人（仓库主人），推送或手动触发的运行通知触发者。体检脚本自己出错也不会拦发布，只会记一项异常。
+**构建体检**（`healthcheck.py`，只用标准库）：build job 在构建后自动体检并写进该次运行页的 Summary，本次产物体检为 fail 时停止部署，warn 时继续。检查内容：财经日历是否取到（失败或没有事件算异常，用存档只算提醒）、中国 CPI / PPI 卡是否有数据、美国 CPI / PPI / 非农 / 失业率卡是否有数据（缺了只提醒，FRED 偶尔慢）、构建告警条数（原文折叠列出，常态告警不算异常）、对比线上上一版的生成时间看有没有漏跑定时点（周一至周五的 12:30、21:00，超过 3 小时仍没跑算漏；不看 A 股节假日）。部署后 `verify` job 会轮询线上页面最多约 6 分钟，确认已更新到本次版本。**运行会标红**的情况：日历取数失败或无事件、中国 CPI / PPI 卡无数据、漏跑或严重延迟、线上没更新到本次版本。标红时 GitHub 会发邮件：定时运行通知最后修改定时设置的人（仓库主人），推送或手动触发的运行通知触发者。体检缺少有效结果也会停止发布。
 
 每次都是整页重建，取「数据已就绪的最新交易日」；非交易日照常跑，内容不变。GitHub cron 高峰期可能延迟十几分钟到一小时。build job 超时 30 分钟，deploy job 10 分钟；`pages: write` / `id-token: write` 只授予 deploy job。
 
@@ -203,7 +203,7 @@ python build.py [--date YYYYMMDD] [--out site/index.html] [--round-start YYYYMMD
 - `etf_flow.daily.last`：时间序列的最新值——某个 dict 带有非空 `dates` 列表时，它里面与 `dates` 等长、最后一个元素是有限数值的列表各记一条 `<路径>.<字段>.last`（其余标量列表仍不逐个展开）
 - 具体有哪些 key 以实际数据为准，可先 `df.key.unique()` 查看
 
-**更新方式**：每次构建结束后 `store.update_daily` 把当天数据写进 `daily.csv`（同一交易日重跑会整体替换），并把 `history/` 里库中还没有的日期的存档补进来；`sector_flow.csv` 在取板块资金流向时合并写入（空数据源不会覆盖旧数据）。CI 的「存档」步骤把 `db/` 一并提交；只改 `db/` 的推送不触发重建。`--demo` 不读写仓库的 `db/`。
+**更新方式**：每次构建结束后 `store.update_daily` 把当天数据写进 `daily.csv`（同一交易日按指标键更新，缺失指标保留已有值），并把 `history/` 里库中还没有的日期的存档补进来；`sector_flow.csv` 在取板块资金流向时合并写入（空数据源不会覆盖旧数据）。CI 的「存档」步骤把 `db/` 一并提交；只改 `db/` 的推送不触发重建。`--demo` 不读写仓库的 `db/`。
 
 **板块流向页的自定义周期**：页面首次打开「板块流向」标签时读取 `db/sector_flow.json`，可选 当日 / 5 / 10 / 20 / 60 日 / 自定义起止日期，口径可选「原始净额」或「相对强弱」（每天先扣掉全行业中位数再累加；长周期原始净额多数为负，所以 10 日及以上默认看相对强弱）。页面含：行业排行条（附区间涨跌幅、净流入天数）、转向提示（周期 ≥ 10 日）、包含全部行业（按区间净额从高到低排列）的轮动热力图（≤ 25 个交易日按天、更长按周）、单个行业的明细（累计净额 / 每日净额 / 累计涨跌幅，三格共用横轴）。读不到该文件（本地 file:// 打开、网络失败）时只剩当日与近 5 日榜，其余周期按钮置灰。
 
@@ -291,3 +291,31 @@ store.py               # 历史数据库的读写、合并、摊平
 ## 免责声明
 
 页面只做数据整理与规则化提示，不构成投资建议或仓位建议；不含 AI 生成的点评。
+
+
+### 逐日行情存档与资料查询
+
+GitHub Actions 构建时按上交所交易日历检查缺档。日线位于
+`db/bars/tushare/YYYYMMDD.csv.gz`，含交易日、证券代码、未复权 OHLC、
+成交量（手）和成交额（千元）。收盘数据从北京时间 18 点开始检查。
+日线以同日 daily_basic 的证券集合核对，覆盖率下限为 98%。
+`coverage.json` 列出核对区间内的交易日、行情和看板快照状态。
+清单还记录存档时间和 SHA-256 校验和，后续巡检发现内容变更会报错。
+本地补档使用 `python market_archive.py --start 20261106 --end 20261127 --snapshot-dir history`。
+已有行情按日保留。原始日线随 db 存入 Git，Pages 仅发布原有汇总产物。
+
+研究查询按需运行，输出带抓取时间的 JSON。`--archive 路径` 放在子命令之前，将单次结果保存到按来源及抓取日期划分的目录。
+
+```sh
+python research_sources.py financials 000001.SZ 20260930
+python research_sources.py reports 000001.SZ 20261127
+python research_sources.py sina --limit 20
+python research_sources.py tencent sh510300
+python -m pip install -r requirements-research.txt
+python research_sources.py mx
+python research_sources.py jin10
+```
+
+妙想读取 EM_API_KEY 或 MX_APIKEY，金十读取 JIN10_MCP_TOKEN。无工具名时查询可用工具与参数。
+调用时使用 `python research_sources.py mx 工具名 --args '{"参数":"值"}'`。
+东方财富与同花顺分钟数据沿用既有分时采集，腾讯按证券返回最近日线，成交量保留上游单位。

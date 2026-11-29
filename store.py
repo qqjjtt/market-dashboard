@@ -8,12 +8,13 @@ from __future__ import annotations
 import json
 import logging
 import math
-import os
 import shutil
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+from atomic_files import write_text
 
 log = logging.getLogger("store")
 
@@ -42,7 +43,7 @@ def _typed(df: pd.DataFrame, cols) -> pd.DataFrame:
     return out.reset_index(drop=True)
 
 
-def load_csv(path, cols) -> pd.DataFrame:
+def load_csv(path, cols, *, strict=False) -> pd.DataFrame:
     """读 CSV；文件不存在 → 带列的空表；读失败或缺列 → WARNING 后返回带列的空表。trade_date 一律转 str。"""
     if path is None or not Path(path).exists():
         return _empty(cols)
@@ -51,24 +52,27 @@ def load_csv(path, cols) -> pd.DataFrame:
         df = pd.read_csv(p, dtype={c: str for c in cols if c in _STR_COLS}, encoding="utf-8")
         if not set(cols) <= set(df.columns):
             raise ValueError(f"缺列 {sorted(set(cols) - set(df.columns))}")
-        return _typed(df, cols)
+        typed = _typed(df, cols)
+        if strict:
+            for col in cols:
+                if col in _STR_COLS and df[col].isna().any():
+                    raise ValueError(f"{p.name} 的 {col} 缺失")
+                if col not in _STR_COLS and (df[col].notna() & ~np.isfinite(typed[col])).any():
+                    raise ValueError(f"{p.name} 的 {col} 含无效数值")
+            if "trade_date" in cols and not typed.trade_date.str.fullmatch(r"[0-9]{8}").all():
+                raise ValueError(f"{p.name} 的交易日格式错误")
+        return typed
     except Exception as e:  # noqa: BLE001
+        if strict:
+            raise
         log.warning("历史库文件 %s 读取失败（%s: %s），按空表处理", p.name, type(e).__name__, str(e)[:80])
         return _empty(cols)
 
 
-def _atomic_write(path: Path, text: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text)
-    os.replace(tmp, path)
-
-
 def save_csv(df: pd.DataFrame, path, keys) -> None:
-    """按 keys 升序、去掉索引写出；先写 path.tmp 再 os.replace；自动建目录；utf-8，换行 \\n。"""
+    """按 keys 升序、去掉索引写出；通过独立临时文件原子替换；自动建目录；utf-8，换行 \\n。"""
     out = df.sort_values(list(keys), kind="stable").reset_index(drop=True)
-    _atomic_write(Path(path), out.to_csv(index=False, lineterminator="\n"))
+    write_text(Path(path), out.to_csv(index=False, lineterminator="\n"))
 
 
 def merge_sector(old: pd.DataFrame, new: pd.DataFrame | None) -> pd.DataFrame:
@@ -187,14 +191,14 @@ def flatten(payload: dict) -> list:
 
 
 def update_daily(db_dir, payload: dict, history_dir=None) -> int:
-    """把 payload 摊平写进 db_dir/daily.csv（该交易日已有的行整体替换）；history_dir 给出时先补库里没有的历史存档。"""
+    """把 payload 摊平写进 db_dir/daily.csv（同日同指标的新值覆盖旧值）；history_dir 给出时先补库里没有的历史存档。"""
     td = ((payload or {}).get("meta") or {}).get("trade_date")
     if not td:
         log.warning("每日指标库：payload 缺交易日，未写入")
         return 0
     td = str(td)
     path = Path(db_dir) / DAILY_FILE
-    df = load_csv(path, DAILY_COLS)
+    df = load_csv(path, DAILY_COLS, strict=True)
     parts = [df]
     if history_dir and Path(history_dir).is_dir():
         have = set(df["trade_date"])
@@ -209,7 +213,7 @@ def update_daily(db_dir, payload: dict, history_dir=None) -> int:
                 continue
             parts.append(pd.DataFrame([(d, k, float(v)) for k, v in rows], columns=DAILY_COLS))
     rows = flatten(payload)
-    parts = [p[p["trade_date"] != td] for p in parts if len(p)]
+    parts = [p for p in parts if len(p)]
     parts.append(pd.DataFrame([(td, k, float(v)) for k, v in rows], columns=DAILY_COLS))
     merged = pd.concat(parts, ignore_index=True)
     merged = merged.drop_duplicates(["trade_date", "key"], keep="last")
@@ -220,7 +224,7 @@ def update_daily(db_dir, payload: dict, history_dir=None) -> int:
 def write_matrix(matrix: dict, out_dir) -> Path:
     """写 out_dir/db/sector_flow.json（紧凑 JSON、原子写）。"""
     path = Path(out_dir) / "db" / MATRIX_FILE
-    _atomic_write(path, json.dumps(matrix, ensure_ascii=False, allow_nan=False, separators=(",", ":")))
+    write_text(path, json.dumps(matrix, ensure_ascii=False, allow_nan=False, separators=(",", ":")))
     return path
 
 

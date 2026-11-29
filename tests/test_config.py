@@ -21,7 +21,8 @@ def test_workflow_schedule():
     assert "\n  verify:" in text
     assert "\n  gate:" in text and "--gate" in text and "needs.gate.outputs.run == 'true'" in text
     assert "!cancelled() && needs.build.result == 'success'" in text
-    assert "continue-on-error: true  # 体检" in text
+    assert 'test "$STATUS" = ok || test "$STATUS" = warn' in text
+    assert text.index('test "$STATUS"') < text.index("git add history") < text.index("actions/upload-pages-artifact")
     add_lines = [l for l in text.splitlines() if "git add" in l]
     assert any(l.strip() == "git add history" for l in add_lines)
     assert 'for p in data/eco_cal.json db; do' in text    # 日历存档与历史库只在文件存在时才加入

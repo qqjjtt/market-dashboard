@@ -3,6 +3,7 @@ from datetime import date, datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from atomic_files import write_bytes
 from render import archive_json, compact_json
 
 SH = ZoneInfo("Asia/Shanghai")
@@ -53,10 +54,7 @@ def _complete(intraday: dict, trade_date: str) -> bool:
 def _atomic_write(path: Path, data: bytes) -> None:
     if path.is_file() and path.read_bytes() == data:
         return
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(f"{path.name}.tmp")
-    tmp.write_bytes(data)
-    tmp.replace(path)
+    write_bytes(path, data)
 
 
 def archive_intraday(payload: dict, directory: str | Path, *, now: datetime) -> Path | None:
@@ -78,7 +76,7 @@ def archive_intraday(payload: dict, directory: str | Path, *, now: datetime) -> 
         return None
     path = Path(directory) / "intraday" / f"{trade_date}.json"
     if not path.exists():
-        _atomic_write(path, compact_json(intraday).encode("utf-8"))
+        write_bytes(path, compact_json(intraday).encode("utf-8"), overwrite=False)
     return path
 
 
