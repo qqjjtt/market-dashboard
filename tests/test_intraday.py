@@ -166,3 +166,26 @@ def test_scale_bar_amounts_matches_daily_turnover():
     out = it.scale_bar_amounts(intra, 0.8)
     assert [round(a) for _, _, a in out["bars"]] == [6e7, 2e7]
     assert it.scale_bar_amounts(intra, None) is intra
+
+
+def test_build_http_get_accepts_tracker_keywords(monkeypatch):
+    """回归：sources._http_get 不收 timeout 时，CI 上全部分钟线请求抛 TypeError，分时页一直空。"""
+    import inspect
+    import sources
+    assert set(inspect.signature(it._http_get).parameters) <= set(inspect.signature(sources._http_get).parameters)
+    seen = {}
+
+    class Resp:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return "好".encode("gbk")
+
+    def fake_urlopen(req, timeout):
+        seen["ua"], seen["timeout"] = req.get_header("User-agent"), timeout
+        return Resp()
+
+    monkeypatch.setattr(sources.urllib.request, "urlopen", fake_urlopen)
+    assert sources._http_get("https://x/", referer="r", encoding="gbk", timeout=4.5) == "好"
+    assert seen["timeout"] == 4.5
+    sources._http_get("https://query1.finance.yahoo.com/v8/finance/chart/512480.SS")
+    assert seen["ua"] == "Mozilla/5.0"

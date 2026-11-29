@@ -37,13 +37,16 @@ _NEWS_FMT = "%Y-%m-%d %H:%M:%S"
 _NEWS_PAGE_LIMIT = 800  # major_news 单次最多 800 行
 
 
-def _http_get(url, referer=None):
-    headers = {"User-Agent": _UA}
+def _http_get(url, referer=None, encoding="utf-8", timeout=None):
+    """签名须与 intraday_tracker._http_get 一致：分时采集会传 encoding/timeout，
+    之前这里不收 timeout，CI 上所有分钟线请求都抛 TypeError，分时页一直空着。"""
+    # Yahoo 对完整浏览器 UA（无 cookie）回 429，用简短 UA
+    headers = {"User-Agent": "Mozilla/5.0" if "finance.yahoo.com" in url else _UA}
     if referer:
         headers["Referer"] = referer
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=_HTTP_TIMEOUT) as r:
-        return r.read().decode("utf-8", errors="replace")
+    with urllib.request.urlopen(req, timeout=timeout or _HTTP_TIMEOUT) as r:
+        return r.read().decode(encoding, errors="replace")
 
 
 def _secid(code):
