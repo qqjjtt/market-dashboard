@@ -9,6 +9,7 @@
 import json
 import logging
 import os
+import re
 import time
 import urllib.request
 from collections import deque
@@ -154,6 +155,21 @@ class PermissionDenied(Exception):
     """账号没有该接口的访问权限。"""
 
 
+def _brief(e: Exception, n: int = 60) -> str:
+    """异常消息的安全摘要：去掉 token / 密钥样的长串和网址后截断，用来判断失败原因（限流、服务端出错、网络）。"""
+    msg = str(e)
+    for name in ("TUSHARE_TOKEN", "FRED_API_KEY"):
+        secret = os.environ.get(name)
+        if secret:
+            msg = msg.replace(secret, "***")
+    msg = re.sub(r"https?://\S+", "", msg)
+    msg = re.sub(r"(?i)([a-z_]*(?:key|token|secret|pass)[a-z_]*)\s*[=:]\s*\S+", r"\1=***", msg)
+    # 字母数字混排的长串（token、签名之类）一律遮掉；纯数字（如「500 次」）保留
+    msg = re.sub(r"(?<![A-Za-z0-9_-])(?=[A-Za-z0-9_-]*\d)(?=[A-Za-z0-9_-]*[A-Za-z])[A-Za-z0-9_-]{8,}(?![A-Za-z0-9_-])",
+                 "***", msg)
+    return " ".join(msg.split())[:n]
+
+
 class SourceError(Exception):
     """接口调用重试后仍失败，或配置缺失。"""
 
@@ -242,10 +258,10 @@ class TushareSource:
                     raise RateLimited(f"{api}: 频率超限") from e
                 last = e
                 if attempt < len(_RETRY_WAITS):
-                    # 只记录异常类型，不记录消息（避免泄露 token 等信息）
-                    log.warning("%s 调用失败（%s），第 %d 次重试", api, type(e).__name__, attempt + 1)
+                    # 消息先去掉 token / 长串 / 网址再记，便于判断是限流、服务端出错还是网络问题
+                    log.warning("%s 调用失败（%s：%s），第 %d 次重试", api, type(e).__name__, _brief(e), attempt + 1)
                     self._sleep(_RETRY_WAITS[attempt])
-        raise SourceError(f"{api} 调用失败（已重试 {len(_RETRY_WAITS)} 次）: {type(last).__name__}") from last
+        raise SourceError(f"{api} 调用失败（已重试 {len(_RETRY_WAITS)} 次）: {type(last).__name__}：{_brief(last)}") from last
 
     def _fetch(self, api, cols, rename=None, **kw):
         """调用并规整：选列、trade_date 转 str；空表返回带列的空 DataFrame。"""

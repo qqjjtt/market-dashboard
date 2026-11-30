@@ -253,7 +253,7 @@ def test_other_api_rate_limit_still_retried():
     assert slept == [2, 4, 8]
 
 
-def test_retry_warning_logs_type_only(caplog):
+def test_retry_warning_hides_secrets(caplog):
     secret = "key=SECRET123 boom"
     src, _ = make(FakePro(daily=Exception(secret)))
     with caplog.at_level(logging.WARNING, logger="sources"):

@@ -110,3 +110,22 @@ def test_main_never_fails_without_token(tmp_path, monkeypatch, capsys):
     monkeypatch.delenv("GITHUB_TOKEN", raising=False)
     assert alert.main(["--html", str(tmp_path / "none.html"), "--job-status", "failure"]) == 0
     assert "页面生成" in capsys.readouterr().out
+
+
+def test_fetch_failures_from_build_warnings_are_reported():
+    data = _payload(meta={"trade_date": "20261127", "expected_trade_date": "20261127", "generated_at": "x",
+                          "warnings": ["margin 调用失败（Exception：x），第 1 次重试",
+                                       "两融余额 取数失败（SourceError: margin 调用失败）",
+                                       "Shibor 取数失败（SourceError: shibor）", "两融余额 取数失败（again）"]})
+    item = next(r for r in hc.check_modules(data) if r["item"] == "取数失败")
+    assert item["level"] == "warn" and item["detail"].startswith("两融余额、Shibor（")
+    assert next(r for r in hc.check_modules(_payload()) if r["item"] == "取数失败")["level"] == "ok"
+
+
+def test_source_error_brief_hides_secrets(monkeypatch):
+    import sources
+    monkeypatch.setenv("TUSHARE_TOKEN", "tok123")
+    e = Exception("服务繁忙 tok123 请访问 https://tushare.pro/x?a=1 abcdefghijklmnopqrstuvwxyz0123")
+    out = sources._brief(e)
+    assert "tok123" not in out and "http" not in out and "abcdefghij" not in out and out.startswith("服务繁忙")
+    assert sources._brief(Exception("抱歉，您每分钟最多访问该接口500次 key=SECRET123")) == "抱歉，您每分钟最多访问该接口500次 key=***"

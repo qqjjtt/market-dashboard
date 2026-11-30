@@ -115,6 +115,19 @@ def _intraday_result(data: dict, D: str) -> dict:
     return _res("ok", "盘中分时", f"{_md(day)} {pts}/{total} · {m.get('source') or '—'}")
 
 
+_FETCH_FAIL = re.compile(r"^(.+?) 取数失败（")
+
+
+def _fetch_fail_result(meta: dict) -> dict:
+    """构建告警里「某某 取数失败」的条目：接口重试后仍失败、页面上这一块是空的或用的旧数据。"""
+    labels = list(dict.fromkeys(m.group(1) for w in _list(meta.get("warnings"))
+                                if (m := _FETCH_FAIL.match(str(w)))))
+    if not labels:
+        return _res("ok", "取数失败", "没有")
+    more = f" 等 {len(labels)} 项" if len(labels) > 5 else ""
+    return _res("warn", "取数失败", "、".join(labels[:5]) + more + "（接口重试后仍失败）")
+
+
 def check_modules(data: dict) -> list[dict]:
     """逐个面板看数据有没有、是不是当天的。只看页面数据本身，不联网。"""
     meta = _dict(data.get("meta"))
@@ -142,6 +155,7 @@ def check_modules(data: dict) -> list[dict]:
     elif data.get("limit_page") is True:
         out.append(_res("ok", "涨停地图", "已生成"))
     out.append(_intraday_result(data, D))
+    out.append(_fetch_fail_result(meta))
     return out
 
 
