@@ -195,9 +195,9 @@ CONCEPT_EXCLUDE = {
 }
 CONCEPT_EXCLUDE_RE = (r"国企改革|^参股|股通$|预增|预减|预亏|预盈|扭亏|次新|自贸区|自由贸易港|^同花顺|^ST|摘帽|"
                       r"^昨日|破净|MSCI|富时罗素|标普道琼斯")
-# days = 概念资金流取最近多少个交易日（每次构建现取，不进历史库）；chunk = 每次请求的交易日数
-# （moneyflow_cnt_ths 单次最多 4000 行，概念约 400 个/天）
-CONCEPT_FLOW = dict(days=60, chunk=8)
+# days = 概念资金流取最近多少个交易日（每次构建现取，不进历史库；要够轮动热力图的 90 日档）；
+# chunk = 每次请求的交易日数（moneyflow_cnt_ths 单次最多 4000 行，概念约 400 个/天）
+CONCEPT_FLOW = dict(days=120, chunk=8)
 # 热门概念：近 recent_days 日涨幅（复利）与「净流入 ÷ 成分股数」各占一半，按名次打分；
 # 成分股数在 [min_members, max_members] 之间才参与（太宽的大概念、太小的冷门概念不进）；
 # 先取前 candidates 个查成分股，与已选概念成分重合超过 max_overlap 的跳过，最多选 n 个补进热力墙
