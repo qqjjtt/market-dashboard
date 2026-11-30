@@ -2325,7 +2325,7 @@
 "label": "官方制造业 PMI · 十一月",
 "period": "十一月",
 "major": false,
-"value": null,
+"value": "49.4",
 "pre": "49.3",
 "fore": "49.4"
 },
@@ -2337,9 +2337,9 @@
 "label": "官方非制造业 PMI · 十一月",
 "period": "十一月",
 "major": false,
-"value": null,
+"value": "49.7",
 "pre": "49.7",
-"fore": null
+"fore": "49.6"
 },
 {
 "date": "20261203",
