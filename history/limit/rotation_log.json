@@ -10627,6 +10627,152 @@
 ]
 }
 ]
+},
+{
+"v": 1,
+"date": "20261130",
+"date_fmt": "2026-11-30",
+"date_md": "11/30",
+"up_count": 226,
+"multi_count": 146,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "603030.SH",
+"name": "全筑股份",
+"primary_concept": "",
+"sw_l2": "装修装饰"
+},
+{
+"ts_code": "002872.SZ",
+"name": "天圣制药",
+"primary_concept": "",
+"sw_l2": "化学制药"
+}
+],
+"concept": [],
+"sw": [
+{
+"name": "装修装饰",
+"up": 3,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "603030.SH",
+"name": "全筑股份",
+"board": 5
+},
+{
+"ts_code": "002081.SZ",
+"name": "金 螳 螂",
+"board": 3
+}
+]
+},
+{
+"name": "化学制药",
+"up": 2,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002872.SZ",
+"name": "天圣制药",
+"board": 5
+},
+{
+"ts_code": "000766.SZ",
+"name": "通化金马",
+"board": 2
+}
+]
+},
+{
+"name": "计算机设备",
+"up": 9,
+"multi": 6,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002197.SZ",
+"name": "证通电子",
+"board": 4
+},
+{
+"ts_code": "001339.SZ",
+"name": "智微智能",
+"board": 2
+},
+{
+"ts_code": "301391.SZ",
+"name": "卡莱特",
+"board": 2
+},
+{
+"ts_code": "002990.SZ",
+"name": "盛视科技",
+"board": 2
+}
+]
+},
+{
+"name": "IT服务",
+"up": 12,
+"multi": 12,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000158.SZ",
+"name": "常山北明",
+"board": 3
+},
+{
+"ts_code": "600410.SH",
+"name": "华胜天成",
+"board": 2
+},
+{
+"ts_code": "300339.SZ",
+"name": "润和软件",
+"board": 2
+},
+{
+"ts_code": "301316.SZ",
+"name": "慧博云通",
+"board": 2
+}
+]
+},
+{
+"name": "元件",
+"up": 7,
+"multi": 7,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603386.SH",
+"name": "骏亚科技",
+"board": 3
+},
+{
+"ts_code": "002384.SZ",
+"name": "东山精密",
+"board": 2
+},
+{
+"ts_code": "603186.SH",
+"name": "华正新材",
+"board": 2
+},
+{
+"ts_code": "002916.SZ",
+"name": "深南电路",
+"board": 2
+}
+]
+}
+]
 }
 ]
 }
