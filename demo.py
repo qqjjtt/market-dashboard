@@ -21,6 +21,10 @@ _ETF_NAMES = {
 _INDEX_BASE = {"000001.SH": 3900, "399001.SZ": 13200, "399006.SZ": 3000, "000688.SH": 1050, "000300.SH": 4600}
 _FLOW_INDUSTRIES = ["半导体", "银行", "证券", "软件开发", "白酒", "化学制药", "电池", "光伏设备", "工业金属",
                     "通信设备", "汽车零部件", "房地产开发", "煤炭开采", "电力", "消费电子"]
+# 演示用概念：(名称, 成分股数)；含几个应被剔除的泛概念，演示剔除规则
+_DEMO_CONCEPTS = [("存储芯片", 40), ("商业航天", 60), ("固态电池", 45), ("可控核聚变", 30), ("光刻机", 25),
+                  ("人形机器人", 80), ("算力租赁", 35), ("创新药", 70), ("低空经济", 90), ("AI眼镜", 28),
+                  ("融资融券", 900), ("深股通", 600), ("2026中报预增", 200), ("芯片概念", 700)]
 _FX_BASE = {"UKOIL": (80.0, 0.018), "USDOLLAR": (100.0, 0.004), "FED30D": (96.1, 0.0003),
             "USDCNH.FXCM": (6.9, 0.002)}
 _REPO_BASE = {"DR001.IB": 1.30, "DR007.IB": 1.35, "R007.IB": 1.39}
@@ -283,6 +287,23 @@ class DemoSource:
             pct = rng.normal(0, 1.5, len(_FLOW_INDUSTRIES)).round(2)
             rows += [(d, ind, a, p) for ind, a, p in zip(_FLOW_INDUSTRIES, net, pct)]
         return pd.DataFrame(rows, columns=["trade_date", "industry", "net_amount", "pct_change"])
+
+    def concept_flow(self, start, end):
+        rows = []
+        for d in _days_between(start, end):
+            rng = self._rng("conceptflow", d)
+            net = rng.normal(0, 20, len(_DEMO_CONCEPTS)).round(2)
+            pct = rng.normal(0.3, 2.0, len(_DEMO_CONCEPTS)).round(2)
+            rows += [(d, f"8859{i:02d}.TI", nm, a, p, n)
+                     for i, ((nm, n), a, p) in enumerate(zip(_DEMO_CONCEPTS, net, pct))]
+        return pd.DataFrame(rows, columns=["trade_date", "ts_code", "name", "net_amount", "pct_change", "company_num"])
+
+    def concept_members(self, ts_code):
+        i = int(str(ts_code)[4:6]) if str(ts_code)[4:6].isdigit() else 0
+        n = _DEMO_CONCEPTS[i][1] if i < len(_DEMO_CONCEPTS) else 20
+        codes = list(self._stocks["ts_code"])
+        rng = self._rng("conceptmembers", ts_code)
+        return set(rng.choice(codes, size=min(n, len(codes)), replace=False).tolist())
 
     def market_flow(self, start, end):
         days = _days_between(start, end)

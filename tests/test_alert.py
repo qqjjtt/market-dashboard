@@ -156,3 +156,12 @@ def test_source_error_brief_hides_secrets(monkeypatch):
     out = sources._brief(e)
     assert "tok123" not in out and "http" not in out and "abcdefghij" not in out and out.startswith("服务繁忙")
     assert sources._brief(Exception("抱歉，您每分钟最多访问该接口500次 key=SECRET123")) == "抱歉，您每分钟最多访问该接口500次 key=***"
+
+
+def test_concept_flow_freshness_checked_only_when_present():
+    assert "概念资金流" not in {r["item"] for r in hc.check_modules(_payload())}
+    stale = _payload(concept_flow={"date": "20261126"})
+    item = next(r for r in hc.check_modules(stale) if r["item"] == "概念资金流")
+    assert item["level"] == "warn" and "11/26" in item["detail"]
+    fresh = _payload(concept_flow={"date": "20261127"})
+    assert next(r for r in hc.check_modules(fresh) if r["item"] == "概念资金流")["level"] == "ok"

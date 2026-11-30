@@ -206,13 +206,17 @@ def concentration_wall(mf_today: pd.DataFrame, mf_yday: pd.DataFrame | None,
 
     color 在有 today 的行内按名次三等分：i < n/3 red，i < 2n/3 orange，否则 blue。
     n = 该板块成分中出现在今日 moneyflow 的数量。
-    extra = 动态热门行（一律 hot、图标取其 icon）；hot_fixed = 被标热的固定板块名。
+    extra = 动态热门行（一律 hot、图标取其 icon；带 kind 的行原样带出，如 kind="concept" 为同花顺热门概念）；
+    hot_fixed = 被标热的固定板块名。
     """
     icons = {s["name"]: s["icon"] for s in config.SECTORS}
     hot_names = set(hot_fixed or ())
+    kinds = {}
     for ex in extra or []:
         icons[ex["name"]] = ex.get("icon") or config.HOT_SECTORS["icon"]
         hot_names.add(ex["name"])
+        if ex.get("kind"):
+            kinds[ex["name"]] = ex["kind"]
     present = set(mf_today["ts_code"]) if mf_today is not None and len(mf_today) else set()
     rows = []
     for name, codes in sectors_today.items():
@@ -224,6 +228,8 @@ def concentration_wall(mf_today: pd.DataFrame, mf_yday: pd.DataFrame | None,
                          n=len(set(codes) & present), today=today,
                          yday=yday, chg=(today - yday) if today is not None and yday is not None else None,
                          color="gray"))
+        if name in kinds:
+            rows[-1]["kind"] = kinds[name]
     have = sorted((r for r in rows if r["today"] is not None), key=lambda r: -r["today"])
     miss = [r for r in rows if r["today"] is None]
     n = len(have)

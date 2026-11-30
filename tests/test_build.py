@@ -77,7 +77,15 @@ def test_build_demo_end_to_end(tmp_path):
     assert "FXCM" in usd["note"] and "DXY" in usd["note"]  # 12759 这类点位不是 DXY，须在卡片上写明
     assert len(data["fingerprint"]["groups"]) == 4
     assert data["temperature"]["series"] and data["temperature"]["kpis"]["today"] is not None
-    assert data["concentration"]["date"] == DATE and len(data["concentration"]["rows"]) == 20
+    assert data["concentration"]["date"] == DATE and len(data["concentration"]["rows"]) == 25
+    # 同花顺热门概念：自动选 5 个补进热力墙；泛概念（融资融券、深股通、中报预增）不进概念口径
+    concept_rows = [r for r in data["concentration"]["rows"] if r.get("kind") == "concept"]
+    cf = data["concept_flow"]
+    assert len(concept_rows) == len(cf["hot"]) == 5 and all(r["hot"] for r in concept_rows)
+    assert {r["name"] for r in concept_rows} == {h["name"] for h in cf["hot"]}
+    assert cf["date"] == DATE and cf["hist"]["file"] == "db/concept_flow.json"
+    listed = {r["name"] for g in ("day", "d5") for k in ("inflow", "outflow") for r in cf[g][k]}
+    assert listed and not listed & {"融资融券", "深股通", "2026中报预增"}
     assert data["news"] == {"domestic": [], "external": [], "status": "disabled", "since": None}
     assert isinstance(data["meta"]["warnings"], list)
     assert "TUSHARE_TOKEN" not in html
@@ -790,8 +798,8 @@ def test_concentration_hot_rows_and_profit(tmp_path):
     _, data = run(tmp_path)
     cn = data["concentration"]
     fixed = {s["name"] for s in config.SECTORS}
-    dyn = [r for r in cn["rows"] if r["name"] not in fixed]
-    assert len(cn["rows"]) == 20 and len(dyn) == 5
+    dyn = [r for r in cn["rows"] if r["name"] not in fixed and r.get("kind") != "concept"]   # 申万热门行
+    assert len(cn["rows"]) == 25 and len(dyn) == 5
     assert all(r["hot"] and r["icon"] == config.HOT_SECTORS["icon"] for r in dyn)
     assert len({r["name"] for r in dyn}) == 5
     done = [r for r in cn["rows"] if r["profit"] is not None]
@@ -828,7 +836,10 @@ class NoClassify(DemoSource):
 def test_hot_degrades_when_classify_fails(tmp_path, monkeypatch):
     _, data = run(tmp_path, NoClassify(), monkeypatch=monkeypatch)
     cn = data["concentration"]
-    assert len(cn["rows"]) == 15 and cn["hot"] == [] and not any(r["hot"] for r in cn["rows"])
+    sw_rows = [r for r in cn["rows"] if r.get("kind") != "concept"]
+    assert len(sw_rows) == 15 and cn["hot"] == [] and not any(r["hot"] for r in sw_rows)
+    # 热门概念用同花顺成分股，不依赖申万分类，照样补进来
+    assert len([r for r in cn["rows"] if r.get("kind") == "concept"]) == 5
     assert cn["market_profit"] is not None
 
 
@@ -857,7 +868,7 @@ def test_fixed_sector_marked_hot_by_l3_child(tmp_path, monkeypatch):
     assert row["hot"] is True
     assert cn["hot"][0]["name"] == "光伏电池组件" and cn["hot"][0]["covered"] is True
     assert "光伏电池组件" not in {r["name"] for r in cn["rows"]}  # covered 的不当动态行
-    assert len(cn["rows"]) == 20
+    assert len([r for r in cn["rows"] if r.get("kind") != "concept"]) == 20
 
 
 # ---------------------------------------------------------------- 估值·筹码

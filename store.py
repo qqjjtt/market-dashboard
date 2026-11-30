@@ -23,9 +23,11 @@ DAILY_COLS = ["trade_date", "key", "value"]
 SECTOR_FILE = "sector_flow.csv"
 DAILY_FILE = "daily.csv"
 MATRIX_FILE = "sector_flow.json"
+CONCEPT_MATRIX_FILE = "concept_flow.json"  # 概念资金流矩阵：只发布到页面目录，不进历史库
 
 _STR_COLS = {"trade_date", "industry", "key"}
-_SKIP_TOP = {"meta", "conclusions", "calendar", "eco_calendar", "news", "policy_ops", "sector_flow", "intraday"}
+_SKIP_TOP = {"meta", "conclusions", "calendar", "eco_calendar", "news", "policy_ops", "sector_flow", "concept_flow",
+             "intraday"}
 _ID_FIELDS = ("key", "code", "name", "label")
 
 
@@ -221,9 +223,9 @@ def update_daily(db_dir, payload: dict, history_dir=None) -> int:
     return len(rows)
 
 
-def write_matrix(matrix: dict, out_dir) -> Path:
-    """写 out_dir/db/sector_flow.json（紧凑 JSON、原子写）。"""
-    path = Path(out_dir) / "db" / MATRIX_FILE
+def write_matrix(matrix: dict, out_dir, name: str = MATRIX_FILE) -> Path:
+    """写 out_dir/db/<name>（默认 sector_flow.json；紧凑 JSON、原子写）。"""
+    path = Path(out_dir) / "db" / name
     write_text(path, json.dumps(matrix, ensure_ascii=False, allow_nan=False, separators=(",", ":")))
     return path
 

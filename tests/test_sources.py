@@ -296,6 +296,20 @@ def test_ip_limit_without_status_file_env(monkeypatch, tmp_path):
     assert list(tmp_path.iterdir()) == []
 
 
+def test_concept_flow_and_members():
+    flow = pd.DataFrame({"trade_date": [20261127], "ts_code": ["885001.TI"], "name": ["存储芯片"], "lead_stock": ["x"],
+                         "net_amount": [12.3], "pct_change": [4.5], "company_num": [40]})
+    members = pd.DataFrame({"ts_code": ["885001.TI"] * 3, "con_code": ["000001.SZ", "600000.SH", "300001.SZ"],
+                            "con_name": ["a", "b", "c"], "is_new": ["Y", "N", None]})
+    pro = FakePro(moneyflow_cnt_ths=flow, ths_member=members)
+    src, _ = make(pro)
+    got = src.concept_flow("20261127", "20261127")
+    assert list(got.columns) == ["trade_date", "ts_code", "name", "net_amount", "pct_change", "company_num"]
+    assert got["trade_date"].tolist() == ["20261127"]
+    assert src.concept_members("885001.TI") == {"000001.SZ", "300001.SZ"}   # is_new = N 的已移出
+    assert pro.calls[-1] == ("ths_member", {"ts_code": "885001.TI", "fields": "ts_code,con_code,con_name,is_new"})
+
+
 def test_missing_columns_warns_and_returns_empty(caplog):
     src, _ = make(FakePro(daily=pd.DataFrame({"ts_code": ["a"], "foo": [1]})))
     with caplog.at_level(logging.WARNING, logger="sources"):

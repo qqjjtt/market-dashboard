@@ -478,6 +478,25 @@ class TushareSource:
         return self._fetch("moneyflow_ind_ths", ["trade_date", "industry", "net_amount", "pct_change"],
                            start_date=start, end_date=end)
 
+    def concept_flow(self, start, end):
+        """同花顺概念板块资金流（moneyflow_cnt_ths）。net_amount：亿元（与行业资金流同一口径，实测量级吻合）；
+        pct_change：%；company_num：成分股数。单次最多 4000 行，调用方按 config.CONCEPT_FLOW['chunk'] 分段取。"""
+        df = self._fetch("moneyflow_cnt_ths",
+                         ["trade_date", "ts_code", "name", "net_amount", "pct_change", "company_num"],
+                         start_date=start, end_date=end)
+        if len(df) >= 4000:
+            log.warning("moneyflow_cnt_ths %s–%s 返回 %d 行，可能被截断", start, end, len(df))
+        return df
+
+    def concept_members(self, ts_code):
+        """同花顺概念成分（ths_member）→ 成分股代码集合；剔除已被移出板块的（is_new = N）。"""
+        df = self.call("ths_member", ts_code=ts_code, fields="ts_code,con_code,con_name,is_new")
+        if df is None or df.empty or "con_code" not in df.columns:
+            return set()
+        if "is_new" in df.columns:
+            df = df[df["is_new"].astype(str).str.upper() != "N"]
+        return set(df["con_code"].dropna().astype(str))
+
     def market_flow(self, start, end):
         """大盘资金流（moneyflow_mkt_dc）。net_amount：亿元（原值元，÷1e8）。"""
         df = self._fetch("moneyflow_mkt_dc", ["trade_date", "net_amount"], start_date=start, end_date=end)

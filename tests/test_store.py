@@ -253,6 +253,18 @@ def test_update_daily_backfills_from_history_and_skips_bad(tmp_path, caplog):
 
 # ---------- write_matrix / publish_csv ----------
 
+def test_write_matrix_named_file(tmp_path):
+    m = {"dates": ["20261127"], "names": ["存储芯片"], "net": [[1.0]], "pct": [[2.0]]}
+    p = store.write_matrix(m, tmp_path / "site", store.CONCEPT_MATRIX_FILE)
+    assert p == tmp_path / "site" / "db" / "concept_flow.json"
+    assert json.loads(p.read_text(encoding="utf-8")) == m
+
+
+def test_concept_flow_not_flattened_into_daily():
+    keys = dict(store.flatten({"concept_flow": {"day": {"inflow": [{"name": "存储芯片", "net": 1.0}]}}}))
+    assert keys == {}
+
+
 def test_write_matrix_compact_json(tmp_path):
     m = {"dates": ["20261106"], "names": ["银行"], "net": [[None]], "pct": [[1.5]]}
     p = store.write_matrix(m, tmp_path / "site")

@@ -127,6 +127,12 @@
   .sf-turn .row b { font-weight: 600; flex: none; }
   .sf-chip { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); border: 1px solid var(--hair); border-radius: 999px; padding: 1px 10px; cursor: pointer; }
   .sf-legend { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .sf-kind { display: flex; align-items: center; gap: 10px; margin: 18px 0 2px; font-size: 13px; color: var(--muted); }
+  .sf-hot { padding: 12px 14px; }
+  .sf-hot .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; font-size: 14px; }
+  .sf-hot .row b { font-weight: 600; flex: none; }
+  .sf-hot .sf-chip small { margin-left: 4px; font-size: 12px; }
+  .sf-hot .note { margin-top: 6px; }
   .sf-detail-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
   .sf-detail .tiles { margin-bottom: 10px; }
   .sf-rich > .card { margin-top: 0; }
@@ -263,7 +269,7 @@
   .card h3 { margin: 0 0 2px; font-size: 15px; font-weight: 650; line-height: 1.4; }
   .sub-line { margin: 0 0 10px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
   .sub-line b { font-weight: 650; }
-  #sector-chart { width: 100%; }
+  .sf-chart { width: 100%; }
   #etf-chart { width: 100%; height: 340px; }
   #monthly-chart { width: 100%; height: 230px; }
   #temp-chart { width: 100%; height: 320px; }
@@ -326,6 +332,8 @@
   table.wall td.bar { width: 34%; }
   .hot-tag { display: inline-block; margin-left: 6px; padding: 0 5px; font-size: 11px; font-weight: 600; line-height: 1.5;
     color: var(--up); background: var(--bg); border: 1px solid var(--up); border-radius: 3px; vertical-align: 1px; }
+  .kind-tag { display: inline-block; margin-left: 4px; padding: 0 5px; font-size: 11px; font-weight: 500; line-height: 1.5;
+    color: var(--muted); background: var(--bg); border: 1px solid var(--hair); border-radius: 3px; vertical-align: 1px; }
   table.wall td.pf { white-space: nowrap; font-size: 13px; font-weight: 600; min-width: 92px; }
   table.wall td.pf .lbl { font-weight: 400; color: var(--muted); }
   table.wall td.pf .sp { color: var(--muted); font-weight: 400; margin: 0 3px; }
@@ -1444,37 +1452,37 @@ function sfRunningChange(pct) {
   return pct.map(function (v) { if (isNum(v)) f = (f === null ? 1 : f) * (1 + v / 100); return f === null ? null : (f - 1) * 100; });
 }
 
-/* ---- 历史矩阵：首次打开板块流向页时取一次，结果缓存 ---- */
-var SF_HIST = null;
-function sfLoad() {
-  if (SF_HIST) return SF_HIST;
-  var h = DATA.sector_flow && DATA.sector_flow.hist, file = h && typeof h.file === "string" ? h.file : "";
-  SF_HIST = new Promise(function (resolve) {
+/* ---- 历史矩阵：每个文件（行业 / 概念）首次用到时取一次，结果缓存 ---- */
+var SF_HIST = {};
+function sfLoad(file) {
+  file = typeof file === "string" ? file : "";
+  if (SF_HIST[file]) return SF_HIST[file];
+  SF_HIST[file] = new Promise(function (resolve) {
     if (!file || typeof fetch !== "function" || location.protocol === "file:") { resolve(null); return; }
     fetch(file + "?v=" + encodeURIComponent((DATA.meta || {}).generated_at || ""))
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (m) { resolve(sfClean(m)); })
       .catch(function () { resolve(null); });
   });
-  return SF_HIST;
+  return SF_HIST[file];
 }
 
 function sfIso(d) { return d.slice(0, 4) + "-" + d.slice(4, 6) + "-" + d.slice(6, 8); }
 function sfUnit(mode) { return mode === "rel" ? "相对强弱" : "净额"; }
 
-function renderSector(p) {
-  var S = DATA.sector_flow || {}, M = null, med = null, chart = null, heat = null, det = null;
+function renderSectorView(p, K) {
+  var S = K.data || {}, N = K.noun, M = null, med = null, chart = null, heat = null, det = null;
   var st = { period: "d1", mode: "raw", userMode: false, cs: "", ce: "", sel: null, userSel: false, loaded: false };
   var cur = { rows: [], rank: [], heatRows: [], heatCols: [], range: [0, 0] };
   var dirty = false;
 
-  guard(p, function () { heroBand(p, "sector"); });
   var periodSeg = makeSegmented(SF_PERIODS,
     st.period, function (k) { setPeriod(k); });
   var modeSeg = makeSegmented([{ key: "raw", label: "原始净额" }, { key: "rel", label: "相对强弱" }], st.mode, function (k) {
     st.mode = k; st.userMode = true; update();
   });
-  secTitle(p, "行业资金净额", "同花顺行业口径 · 净额 = 主动买入 − 主动卖出，单位亿元" + (S.date ? " · 截至 " + fmtDay(S.date) : ""), periodSeg);
+  secTitle(p, K.title, K.sub + (S.date ? " · 截至 " + fmtDay(S.date) : ""), periodSeg);
+  if (K.hot) guard(p, function () { renderHotConcepts(p, S, function (nm) { pick(nm); }); });
   var ctl = el("div", "sf-ctl"), dateRow = el("span", "sf-dates");
   var inS = el("input"), inE = el("input");
   inS.type = "date"; inE.type = "date";
@@ -1486,7 +1494,7 @@ function renderSector(p) {
   var note = el("div", "note sf-note"), warn = el("div", "note sf-note");
   p.appendChild(note); p.appendChild(warn);
   var card = el("div", "card chart-card"), box = el("div");
-  box.id = "sector-chart";
+  box.className = "sf-chart";
   card.appendChild(box); p.appendChild(card);
 
   var rich = el("div", "sf-rich");
@@ -1498,9 +1506,9 @@ function renderSector(p) {
   var legend = el("div", "sf-legend", "红 流入 · 绿 流出，颜色越深金额越大");
   add(heatCard, heatBox, legend);
   rich.appendChild(heatCard);
-  secTitle(rich, "行业明细", "点排行条、热力图格或转向提示里的行业，在这里看它的走势");
+  secTitle(rich, N + "明细", "点排行条、热力图格或转向提示里的" + N + "，在这里看它的走势");
   var detCard = el("div", "card sf-detail"), detHead = el("div", "sf-detail-head"), select = el("select", "sf-select");
-  select.setAttribute("aria-label", "选择行业");
+  select.setAttribute("aria-label", "选择" + N);
   var tiles = el("div", "tiles"), detBox = el("div");
   add(detHead, select);
   add(detCard, detHead, tiles, detBox);
@@ -1567,10 +1575,10 @@ function renderSector(p) {
     var wanted = SF_PERIODS.filter(function (x) { return x.key === st.period; })[0];
     if (wanted && wanted.n && wanted.n > days) txt += "（历史数据只有 " + days + " 个交易日）";
     var nPos = cur.rank.filter(function (x) { return x.sum > 0; }).length, nNeg = cur.rank.filter(function (x) { return x.sum < 0; }).length;
-    if (nPos < 10 || nNeg < 10) txt += "。这段时间" + (st.mode === "rel" ? "强于全行业" : "净流入") + "的只有 " + nPos + " 个行业、" + (st.mode === "rel" ? "弱于全行业" : "净流出") + "的 " + nNeg + " 个，排行条只列这些";
-    if (st.mode === "rel") txt += "。相对强弱：扣掉当天全行业的普遍水平后，比别的行业多流入还是多流出";
-    if (days >= SF_MIN_DAYS) txt += st.mode === "rel" ? "。长周期里多数行业的原始净额都是负的，所以默认看相对强弱"
-      : "。长周期里多数行业的原始净额都是负的，想比较行业之间的强弱可切到「相对强弱」";
+    if (nPos < 10 || nNeg < 10) txt += "。这段时间" + (st.mode === "rel" ? "强于全" + N : "净流入") + "的只有 " + nPos + " 个" + N + "、" + (st.mode === "rel" ? "弱于全" + N : "净流出") + "的 " + nNeg + " 个，排行条只列这些";
+    if (st.mode === "rel") txt += "。相对强弱：扣掉当天全" + N + "的普遍水平后，比别的" + N + "多流入还是多流出";
+    if (days >= SF_MIN_DAYS) txt += st.mode === "rel" ? "。长周期里多数" + N + "的原始净额都是负的，所以默认看相对强弱"
+      : "。长周期里多数" + N + "的原始净额都是负的，想比较" + N + "之间的强弱可切到「相对强弱」";
     note.textContent = txt;
     drawBar();
     drawTurn();
@@ -1618,7 +1626,7 @@ function renderSector(p) {
         if (!r) return "";
         var out = esc(r.name) + "<br>" + (st.mode === "rel" ? "区间累计（相对强弱） " : "净额 ") + esc(fmtSigned(r.sum, 2)) + " 亿" +
           (isNum(r.chg) ? "<br>" + (M && cur.range[1] > cur.range[0] ? "区间涨跌幅 " : "涨跌幅 ") + esc(fmtSigned(r.chg, 2)) + "%" : "");
-        if (M && r.n >= 2) out += "<br>" + (st.mode === "rel" ? "强于全行业 " : "净流入 ") + r.pos + "/" + r.n + " 日";
+        if (M && r.n >= 2) out += "<br>" + (st.mode === "rel" ? "强于全" + N + " " : "净流入 ") + r.pos + "/" + r.n + " 日";
         return out;
       } }),
       xAxis: { type: "value", min: -lim, max: lim, splitNumber: 4,
@@ -1668,11 +1676,12 @@ function renderSector(p) {
   function colRange(c) { return c.i0 === c.i1 ? fmtDateLong(M.dates[c.i0]) : fmtDateLong(M.dates[c.i0]) + " 至 " + fmtDateLong(M.dates[c.i1]); }
   function drawHeat() {
     var r = cur.range, ext = sfExtend(r[0], r[1]), narrow = isNarrow();
-    var top = cur.rank;
+    var all = cur.rank, top = all, half = K.heatLimit ? Math.floor(K.heatLimit / 2) : 0;
+    if (half && all.length > half * 2) top = all.slice(0, half).concat(all.slice(all.length - half));   /* 概念太多：只画两头 */
     var cols = sfColumns(M.dates, ext[0], ext[1]);
     cur.heatRows = top; cur.heatCols = cols;
     var small = heatHead.querySelector("small");
-    small.textContent = "全部 " + top.length + " 个行业，按区间" + sfUnit(st.mode) + "从高到低 · " + fmtDateLong(M.dates[ext[0]]) + " 至 " + fmtDateLong(M.dates[ext[1]]) +
+    small.textContent = (top.length < all.length ? "前 " + half + " 与后 " + half + " 个" + N + "（共 " + all.length + " 个）" : "全部 " + top.length + " 个" + N) + "，按区间" + sfUnit(st.mode) + "从高到低 · " + fmtDateLong(M.dates[ext[0]]) + " 至 " + fmtDateLong(M.dates[ext[1]]) +
       (cols.length && cols[0].i0 !== cols[0].i1 ? " · 每列一周" : " · 每列一天") + (ext[0] !== r[0] ? "（区间不足 " + SF_MIN_DAYS + " 个交易日，已向前补足）" : "");
     var data = [], vals = [];
     top.forEach(function (row, y) {
@@ -1736,7 +1745,7 @@ function renderSector(p) {
     var r = cur.range, ext = sfExtend(r[0], r[1]), narrow = isNarrow();
     var v = sfSeries(M, row, st.mode, med), sum = sfSum(v, r[0], r[1]), chg = sfChange(M.pct[row], r[0], r[1]);
     var t1 = tile("区间累计" + sfUnit(st.mode), fmtSigned(sum.sum, 2), "亿元"), t2 = tile("区间涨跌幅", fmtSigned(chg, 2), "%");
-    var t3 = tile(st.mode === "rel" ? "强于全行业天数" : "净流入天数", sum.n ? sum.pos + "/" + sum.n : DASH, sum.n ? "日" : "");
+    var t3 = tile(st.mode === "rel" ? "强于全" + N + "天数" : "净流入天数", sum.n ? sum.pos + "/" + sum.n : DASH, sum.n ? "日" : "");
     t1.querySelector(".v").classList.add(dirClass(sum.sum));
     t2.querySelector(".v").classList.add(dirClass(chg));
     add(tiles, t1, t2, t3);
@@ -1794,7 +1803,7 @@ function renderSector(p) {
     update();
   });
   window.addEventListener("hashchange", function () { if (dirty && location.hash === "#sector") { dirty = false; update(); } });
-  sfLoad().then(function (m) {
+  sfLoad(S.hist && typeof S.hist.file === "string" ? S.hist.file : "").then(function (m) {
     st.loaded = true;
     if (m) {
       M = m; med = sfDayMedians(M); initCustom();
@@ -1803,6 +1812,53 @@ function renderSector(p) {
     if (p.offsetWidth === 0) { dirty = true; return; }           /* 页面已切走：回到板块流向时再画 */
     try { update(); } catch (e) { if (window.console) console.error(e); }
   });
+  return { refresh: function () { dirty = false; try { update(); } catch (e) { if (window.console) console.error(e); } } };
+}
+
+/* 热门概念：自动选出的几个（近 N 日涨幅 + 平均每只净流入），点名字看明细 */
+function renderHotConcepts(p, S, onPick) {
+  var hot = Array.isArray(S.hot) ? S.hot.filter(Boolean) : [];
+  if (!hot.length) return;
+  var card = el("div", "card sf-hot"), row = el("div", "row");
+  row.appendChild(el("b", null, "热门概念："));
+  hot.forEach(function (h) {
+    var c = el("button", "sf-chip", h.name);
+    c.type = "button";
+    if (isNum(h.pct_n)) c.appendChild(el("small", dirClass(h.pct_n), fmtSigned(h.pct_n, 1) + "%"));
+    c.title = "近 " + (S.hot_days || 5) + " 日涨幅 " + (isNum(h.pct_n) ? fmtSigned(h.pct_n, 2) + "%" : DASH) +
+      " · 净流入 " + (isNum(h.net_n) ? fmtSigned(h.net_n, 1) + " 亿" : DASH) + " · 成分 " + (h.members || DASH) + " 只";
+    c.addEventListener("click", function () { onPick(h.name); });
+    row.appendChild(c);
+  });
+  add(card, row, el("div", "note", "每次构建按同花顺概念自动选出：近 " + (S.hot_days || 5) +
+    " 日涨幅与平均每只成分股净流入各占一半，成分高度重合的只留一个。已同步补进散户情绪页的韭菜浓度热力墙。"));
+  p.appendChild(card);
+}
+var SF_KIND_KEY = "dashboard-sector-kind";
+function renderSector(p) {
+  guard(p, function () { heroBand(p, "sector"); });
+  var kinds = {
+    ind: { noun: "行业", data: DATA.sector_flow, title: "行业资金净额",
+      sub: "同花顺行业口径 · 净额 = 主动买入 − 主动卖出，单位亿元" },
+    cnt: { noun: "概念", data: DATA.concept_flow, title: "概念资金净额", heatLimit: 40, hot: true,
+      sub: "同花顺概念口径（剔除融资融券、沪深股通、业绩预告、次新、地域等非题材板块）· 单位亿元" }
+  };
+  var CF = DATA.concept_flow || {};
+  if (!CF.date) { renderSectorView(p, kinds.ind); return; }      /* 没有概念数据：只有行业口径 */
+  var kind = "ind";
+  try { kind = localStorage.getItem(SF_KIND_KEY) === "cnt" ? "cnt" : "ind"; } catch (e) { /* 隐私模式：用默认 */ }
+  var bar = el("div", "sf-kind"), boxes = { ind: el("div"), cnt: el("div") }, views = {};
+  add(bar, el("span", null, "口径"), makeSegmented([{ key: "ind", label: "行业" }, { key: "cnt", label: "概念" }], kind, show));
+  add(p, bar, boxes.ind, boxes.cnt);
+  function show(k) {
+    kind = k;
+    try { localStorage.setItem(SF_KIND_KEY, k); } catch (e) { /* 只是不记住 */ }
+    boxes.ind.style.display = k === "ind" ? "" : "none";
+    boxes.cnt.style.display = k === "cnt" ? "" : "none";
+    if (!views[k]) views[k] = renderSectorView(boxes[k], kinds[k]);   /* 第一次切到才画：隐藏的容器量不出宽度 */
+    else views[k].refresh();
+  }
+  show(kind);
 }
 
 /* ================= team ================= */
@@ -2241,6 +2297,9 @@ function renderWall(body) {
       document.createTextNode(" · 被套 "), el("b", "down", isNum(Cn.market_trapped) ? fmtNum(Cn.market_trapped, 1) + "%" : DASH));
   }
   card.appendChild(mk);
+  if (rows.some(function (r) { return r && r.icon === "🔥"; })) {
+    card.appendChild(el("p", "wall-intro", "带 🔥 的行是每次构建自动补入的热门板块：申万行业看近 5 日成交放大与涨幅；标「概念」的是同花顺热门概念，看近 5 日涨幅与资金流入"));
+  }
   if (!rows.length) { card.appendChild(el("div", "empty-note", "无数据")); body.appendChild(card); return; }
   var t = el("table", "wall"), thead = el("thead"), hr = el("tr");
   [["板块", ""], ["浓度（黑刻度 = 昨日）", "bar"], ["今日", "r"], ["环比（pp）", "r"], ["获利 / 被套", ""]].forEach(function (c) { hr.appendChild(el("th", c[1], c[0])); });
@@ -2251,6 +2310,7 @@ function renderWall(body) {
     var tr = el("tr", i === 0 ? "first" : "");
     var nm = el("td", "nm", (r.icon ? r.icon + " " : "") + (r.name || DASH));
     if (r.hot) nm.appendChild(el("span", "hot-tag", "热"));
+    if (r.kind === "concept") nm.appendChild(el("span", "kind-tag", "概念"));
     nm.appendChild(el("small", null, "n=" + (isNum(r.n) ? r.n : DASH)));
     var bar = el("td", "bar"), wb = el("div", "wbar");
     if (isNum(r.today)) { var fill = el("i"); fill.style.width = Math.max(0, Math.min(100, r.today)) + "%"; fill.style.background = col; wb.appendChild(fill); }

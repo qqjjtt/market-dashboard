@@ -143,6 +143,8 @@ def check_modules(data: dict) -> list[dict]:
     out.append(_res("warn", "流动性指数", "没有读数") if li.get("value") is None
                else _fresh("流动性指数", li.get("date"), D))
     out.append(_fresh("板块资金流", _dict(data.get("sector_flow")).get("date"), D))
+    if "concept_flow" in data:   # 同花顺概念口径（板块流向「概念」+ 热力墙热门概念）
+        out.append(_fresh("概念资金流", _dict(data.get("concept_flow")).get("date"), D))
     out.append(_fresh("国家队", _dict(data.get("watch")).get("date"), D))
     out.append(_fresh("散户情绪·集中度", _dict(data.get("concentration")).get("date"), D))
     if not _list(_dict(data.get("temperature")).get("series")):

@@ -25,6 +25,7 @@ import config
 import econ_calendar
 import expiry
 import healthcheck
+import metrics_concept as mc
 import metrics_etf as me
 import metrics_gauge as mg
 import metrics_liquidity as ml
@@ -802,6 +803,49 @@ def _sector_flow(c: Ctx) -> dict:
     return {"date": d, "day": ml.sector_flow_rank(df, d, 1), "d5": ml.sector_flow_rank(df, d, 5), "hist": hist}
 
 
+def _concept_default() -> dict:
+    return {"date": None, "day": _empty_rank(), "d5": _empty_rank(), "hist": None, "hot": []}
+
+
+def _concept_flow(c: Ctx) -> dict:
+    """同花顺概念资金流：每次构建现取最近 CONCEPT_FLOW['days'] 个交易日（不进历史库），只留题材类概念。
+    顺带选出热门概念（含成分股）放进 c.shared['hot_concepts']，热力墙据此补行。"""
+    cfg, hc, D = config.CONCEPT_FLOW, config.HOT_CONCEPTS, c.D
+    cal = [d for d in _cal_days(c) if d <= D] or [d for d in c.days if d <= D]
+    parts = []
+    for seg in _sector_chunks(cal[-cfg["days"]:], cfg["chunk"]):
+        part = _fetch(f"概念资金流向 {_md(seg[0])}–{_md(seg[-1])}", c.src.concept_flow, seg[0], seg[-1])
+        if isinstance(part, pd.DataFrame) and not part.empty:
+            parts.append(part)
+    df = mc.theme_flow(pd.concat(parts, ignore_index=True) if parts else None)
+    df = df[df["trade_date"] <= D]
+    matrix = store.sector_matrix(df, cfg["days"])
+    c.extras["concept_hist"] = matrix
+    if df.empty:
+        return _concept_default()
+    d = str(df["trade_date"].max())
+    if d != D:
+        log.warning("概念资金流向 数据截至 %s", _md(d))
+    hist = None
+    if len(matrix["dates"]) >= 2:
+        hist = {"file": f"db/{store.CONCEPT_MATRIX_FILE}", "days": len(matrix["dates"]),
+                "start": matrix["dates"][0], "end": matrix["dates"][-1]}
+
+    ranked = _safe("热门概念", lambda: mc.hot_concepts(df, d, hc), list)[:hc["candidates"]]
+    members = {}
+    for r in ranked:
+        got = _fetch(f"概念成分 {r['name']}", c.src.concept_members, r["code"])
+        members[r["code"]] = {x for x in (got or ()) if not str(x).upper().endswith(".BJ")}
+    taken = {s["name"] for s in config.SECTORS}
+    picks = mc.pick_concepts(ranked, members, hc["n"], hc["max_overlap"], taken)
+    c.shared["hot_concepts"] = [dict(p, codes=members[p["code"]]) for p in picks]
+    hot = [{"name": p["name"], "code": p["code"], "members": p["members"], "rank": int(p["rank"]),
+            "pct_n": round(p["pct_n"], 2), "net_n": round(p["net_n"], 2), "flow": round(p["flow"], 3)}
+           for p in picks]
+    return {"date": d, "day": ml.sector_flow_rank(df, d, 1), "d5": ml.sector_flow_rank(df, d, 5), "hist": hist,
+            "hot": hot, "hot_days": hc["recent_days"]}
+
+
 def _recent_limit_codes(flags: dict, day: str) -> set:
     ds = sorted(d for d in flags if d <= day)[-config.RECENT_LIMIT_UP_DAYS:]
     out = set()
@@ -914,8 +958,15 @@ def _concentration(c: Ctx) -> dict:
     sectors_y = None
     if mf_y is not None:
         sectors_y, _ = ms.match_sectors(basic, sw, _recent_limit_codes(c.flags, Dy), extra=extra)
-    rows = ms.concentration_wall(mf, mf_y, sectors, sectors_y, extra=extra if mode == "申万行业" else None,
-                                 hot_fixed=hot_fixed)
+    # 热门概念（同花顺，见 _concept_flow）：成分股直接给出，不依赖申万口径；与已有行重名的不补
+    concepts = [x for x in c.shared.get("hot_concepts", []) if x["name"] not in sectors]
+    for x in concepts:
+        sectors[x["name"]] = set(x["codes"])
+        if sectors_y is not None:
+            sectors_y[x["name"]] = set(x["codes"])
+    cextra = [{"name": x["name"], "icon": config.HOT_CONCEPTS["icon"], "kind": "concept"} for x in concepts]
+    rows = ms.concentration_wall(mf, mf_y, sectors, sectors_y,
+                                 extra=(extra if mode == "申万行业" else []) + cextra or None, hot_fixed=hot_fixed)
     market = ms.concentration(mf)
     market_y = ms.concentration(mf_y) if mf_y is not None else None
 
@@ -1427,6 +1478,7 @@ def _collect(src, fred, date, round_start, demo, now, eco_path=None, db_dir=None
     li = _safe("流动性指数", lambda: _liquidity_index(c), lambda: _empty_gauge(D))
     calendar = _safe("到期日提醒", lambda: _calendar(c), lambda: {"today": [], "upcoming": []})
     sector = _safe("板块资金流向", lambda: _sector_flow(c), _sector_default)
+    concept = _safe("概念资金流向", lambda: _concept_flow(c), _concept_default)  # 须在散户情绪前：热力墙要用热门概念
     sent = _safe("散户情绪", lambda: _sentiment(c), _default_sentiment)
     valuation = _safe("估值·筹码", lambda: _valuation(c), _default_valuation)
     etf = _safe("ETF", lambda: _etf(c, round_start), _default_etf)
@@ -1460,6 +1512,7 @@ def _collect(src, fred, date, round_start, demo, now, eco_path=None, db_dir=None
         "policy_ops": policy,
         "news": news,
         "sector_flow": sector,
+        "concept_flow": concept,
         "etf_flow": etf["etf_flow"],
         "seesaw": seesaw,
         "round": etf["round"],
@@ -1520,6 +1573,12 @@ def _write_db(args, payload: dict, extras: dict, *, update_metrics=True) -> None
         if args.strict_archive:
             raise
         log.warning("板块历史矩阵写入失败（%s: %s）", type(e).__name__, _short(e))
+    try:
+        store.write_matrix(extras.get("concept_hist") or empty, out_dir, store.CONCEPT_MATRIX_FILE)
+    except Exception as e:  # noqa: BLE001
+        if args.strict_archive:
+            raise
+        log.warning("概念历史矩阵写入失败（%s: %s）", type(e).__name__, _short(e))
     if args.demo:
         return
     try:
