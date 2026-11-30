@@ -73,20 +73,97 @@ def _card_result(cards, key, miss_level: str) -> dict:
     card = _find_card(cards, key)
     if card is None or card.get("value") is None:
         return _res(miss_level, f"卡片 {key}", "缺失或无数据")
-    return _res("ok", f"卡片 {key}",
-                f"{card.get('label', key)} {card['value']}{card.get('unit') or ''}（{card.get('date')}）")
+    v = card["value"]
+    v = f"{v:.2f}".rstrip("0").rstrip(".") if isinstance(v, float) else v
+    return _res("ok", f"卡片 {card.get('label') or key}", f"{v}{card.get('unit') or ''}（{card.get('date')}）")
+
+
+def _md(d) -> str:
+    d = str(d or "")
+    return f"{d[4:6]}/{d[6:8]}" if len(d) == 8 and d.isdigit() else (d or "—")
+
+
+def _fresh(item: str, got, D: str, level: str = "warn") -> dict:
+    """模块数据日期应等于页面交易日；缺失或落后都报。"""
+    got = str(got) if got else ""
+    if not got:
+        return _res(level, item, "缺失")
+    if D and got < D:
+        return _res(level, item, f"数据停在 {_md(got)}，页面交易日是 {_md(D)}")
+    return _res("ok", item, _md(got))
+
+
+def _trade_day_result(meta: dict) -> dict:
+    D, want = str(meta.get("trade_date") or ""), str(meta.get("expected_trade_date") or "")
+    if want and D < want:
+        return _res("fail", "交易日", f"{_md(want)} 的全市场日线没取到，页面停在 {_md(D)}")
+    return _res("ok", "交易日", _md(D))
+
+
+def _intraday_result(data: dict, D: str) -> dict:
+    intra = data.get("intraday")
+    if not isinstance(intra, dict):
+        return _res("warn", "盘中分时", "缺失")
+    m = _dict(intra.get("meta"))
+    day, pts, total = str(m.get("trade_date") or ""), m.get("points_count") or 0, m.get("total_grid") or 0
+    if m.get("archived"):
+        return _res("warn", "盘中分时", f"实时分时没取到，显示的是 {_md(day)} 的存档")
+    if not pts:
+        return _res("warn", "盘中分时", "0 个分钟点（分时数据源全部取不到）")
+    if total and pts < total and day <= D:   # 已收盘的交易日却不完整；盘中构建（当天、晚于页面交易日）不算
+        return _res("warn", "盘中分时", f"{_md(day)} 只有 {pts}/{total} 个分钟点")
+    return _res("ok", "盘中分时", f"{_md(day)} {pts}/{total} · {m.get('source') or '—'}")
+
+
+def check_modules(data: dict) -> list[dict]:
+    """逐个面板看数据有没有、是不是当天的。只看页面数据本身，不联网。"""
+    meta = _dict(data.get("meta"))
+    D = str(meta.get("trade_date") or "")
+    out = [_trade_day_result(meta)]
+    out.append(_res("fail", "指数行情", "缺失") if not _list(data.get("indices"))
+               else _res("ok", "指数行情", f"{len(_list(data.get('indices')))} 个"))
+    li = _dict(data.get("liquidity_index"))
+    out.append(_res("warn", "流动性指数", "没有读数") if li.get("value") is None
+               else _fresh("流动性指数", li.get("date"), D))
+    out.append(_fresh("板块资金流", _dict(data.get("sector_flow")).get("date"), D))
+    out.append(_fresh("国家队", _dict(data.get("watch")).get("date"), D))
+    out.append(_fresh("散户情绪·集中度", _dict(data.get("concentration")).get("date"), D))
+    if not _list(_dict(data.get("temperature")).get("series")):
+        out.append(_res("warn", "散户情绪·温度", "缺失"))
+    val = _dict(data.get("valuation"))
+    out.append(_fresh("估值", _dict(val.get("pb")).get("date"), D))
+    out.append(_fresh("筹码", _dict(val.get("chips")).get("date"), D))
+    ss = data.get("seesaw")
+    if isinstance(ss, dict):
+        out.append(_res("ok", "资金跷跷板", _md(str(ss.get("asof") or "").replace("-", ""))) if ss.get("status") == "ok"
+                   else _res("warn", "资金跷跷板", f"状态 {ss.get('status') or '缺失'}"))
+    if data.get("limit_page") is False:
+        out.append(_res("warn", "涨停地图", "本次没有生成"))
+    elif data.get("limit_page") is True:
+        out.append(_res("ok", "涨停地图", "已生成"))
+    out.append(_intraday_result(data, D))
+    return out
 
 
 def check_payload(data: dict | None) -> list[dict]:
     if data is None:
         return [_res("fail", "页面数据", "页面里找不到数据")]
     liq = _dict(data.get("liquidity"))
-    out = [_calendar_result(data)]
+    out = check_modules(data)
+    out.append(_calendar_result(data))
     out += [_card_result(liq.get("macro"), k, "fail") for k in CN_CARDS]
     out += [_card_result(liq.get("external"), k, "warn") for k in US_CARDS]
     n = len(_list(_dict(data.get("meta")).get("warnings")))
     out.append(_res("ok", "构建告警", f"{n} 条"))
     return out
+
+
+def health_summary(data: dict | None) -> dict:
+    """给页面用的体检结论：整体状态 + 各项结果（问题在前）。"""
+    results = check_payload(data)
+    rank = {"fail": 0, "warn": 1, "ok": 2}
+    results.sort(key=lambda r: rank.get(r["level"], 3))
+    return {"status": overall(results), "items": results}
 
 
 def overall(results: list[dict]) -> str:

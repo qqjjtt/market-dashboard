@@ -35,6 +35,25 @@
   .hist-pick { margin-left: auto; font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
   .hist-pick[hidden] { display: none; }
   .hist-pick select { font: inherit; font-size: 13px; color: var(--ink); background: var(--bg); border: 1px solid var(--hair); border-radius: 6px; padding: 3px 6px; }
+  .health { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--hair); background: var(--bg); color: var(--muted);
+            border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 12.5px; cursor: pointer; align-self: center; }
+  .health[hidden] { display: none; }
+  .health:hover { color: var(--ink); }
+  .health i { width: 7px; height: 7px; border-radius: 50%; background: var(--tone, var(--muted)); }
+  .health.warn, .health.fail { color: var(--ink); border-color: color-mix(in oklab, var(--tone) 45%, var(--hair)); }
+  .health-pop { position: fixed; z-index: 40; width: 380px; max-width: calc(100vw - 24px); max-height: 70vh; overflow-y: auto;
+                background: var(--bg); border: 1px solid var(--hair); border-radius: var(--radius); padding: 10px 14px 8px;
+                box-shadow: 0 6px 24px rgba(31, 43, 77, .14); font-size: 13.5px; }
+  .health-pop h3 { margin: 0 0 4px; font-size: 14.5px; }
+  .health-pop .sub { color: var(--muted); font-size: 12.5px; margin-bottom: 6px; }
+  .health-pop .row { display: grid; grid-template-columns: 10px auto minmax(0, 1fr); gap: 2px 8px; align-items: baseline; padding: 6px 0;
+                     border-top: 1px solid var(--hair); }
+  .health-pop .row i { width: 7px; height: 7px; border-radius: 50%; background: var(--tone); transform: translateY(-1px); }
+  .health-pop .row b { font-weight: 600; white-space: nowrap; }
+  .health-pop .row span { color: var(--muted); overflow-wrap: anywhere; }
+  .health-pop .row.warn span, .health-pop .row.fail span { color: var(--ink); }
+  .health-pop details { border-top: 1px solid var(--hair); padding-top: 6px; color: var(--muted); }
+  .health-pop summary { cursor: pointer; padding: 2px 0; }
   #demo-banner { display: none; background: var(--ink); color: #fff; text-align: center; padding: 6px 12px; font-size: 13px; font-weight: 600; }
 
   /* top bar */
@@ -565,6 +584,7 @@
 <header class="top">
   <div class="bar">
     <div class="brand"><h1>A 股盘后看板</h1><span class="meta" id="meta"></span>
+      <button type="button" class="health" id="health" hidden aria-expanded="false" aria-controls="health-pop"></button>
       <label class="hist-pick" hidden>历史<select id="hist-date" aria-label="查看历史交易日"><option value="">最新</option></select></label></div>
     <nav id="nav" aria-label="页面切换"></nav>
   </div>
@@ -3490,12 +3510,64 @@ function boot() {
   histPicker();
   bootPage();
 }
+/* ================= 数据体检：构建时逐个面板检查（缺失、日期落后、取数失败），顶部小标签显示，点开看明细 ================= */
+var HEALTH_TONE = { ok: C.down, warn: C.warm, fail: C.up };
+function renderHealth() {
+  var H = DATA.health, btn = document.getElementById("health");
+  if (!H || !Array.isArray(H.items) || (DATA.meta || {}).demo) return;
+  var bad = H.items.filter(function (r) { return r.level !== "ok"; });
+  var nFail = bad.filter(function (r) { return r.level === "fail"; }).length;
+  var status = nFail ? "fail" : bad.length ? "warn" : "ok";
+  btn.className = "health " + status;
+  btn.style.setProperty("--tone", HEALTH_TONE[status]);
+  btn.textContent = "";
+  add(btn, el("i"), document.createTextNode(status === "ok" ? "数据正常" : bad.length + " 项需注意"));   /* 颜色区分轻重：红=有异常，橙=只有提醒 */
+  btn.title = "数据体检：点开看各项明细";
+  btn.hidden = false;
+  var pop = null;
+  function close() {
+    if (!pop) return;
+    pop.remove(); pop = null; btn.setAttribute("aria-expanded", "false");
+    document.removeEventListener("click", outside, true);
+    document.removeEventListener("keydown", esc);
+  }
+  function outside(ev) { if (pop && !pop.contains(ev.target) && ev.target !== btn && !btn.contains(ev.target)) close(); }
+  function esc(ev) { if (ev.key === "Escape") { close(); btn.focus(); } }
+  function row(r) {
+    var d = el("div", "row " + r.level), i = el("i");
+    i.style.setProperty("--tone", HEALTH_TONE[r.level] || C.muted);
+    add(d, i, el("b", null, r.item), el("span", null, r.detail || ""));
+    return d;
+  }
+  btn.addEventListener("click", function () {
+    if (pop) { close(); return; }
+    pop = el("div", "health-pop"); pop.id = "health-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "数据体检");
+    pop.appendChild(el("h3", null, status === "ok" ? "数据体检：全部正常" : "数据体检：" + bad.length + " 项需要注意"));
+    pop.appendChild(el("div", "sub", "构建时自动检查各面板数据是否齐全、是否为当天（" + ((DATA.meta || {}).generated_at || DASH) + "）"));
+    bad.forEach(function (r) { pop.appendChild(row(r)); });
+    var good = H.items.filter(function (r) { return r.level === "ok"; });
+    if (good.length) {
+      var det = el("details"), sm = el("summary", null, "正常 " + good.length + " 项");
+      det.appendChild(sm); good.forEach(function (r) { det.appendChild(row(r)); });
+      if (!bad.length) det.open = true;
+      pop.appendChild(det);
+    }
+    document.body.appendChild(pop);
+    var r = btn.getBoundingClientRect(), w = pop.offsetWidth;
+    pop.style.left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12)) + "px";   /* 顶栏是吸顶的，弹层跟着视口定位 */
+    pop.style.top = (r.bottom + 6) + "px";
+    btn.setAttribute("aria-expanded", "true");
+    document.addEventListener("click", outside, true);
+    document.addEventListener("keydown", esc);
+  });
+}
 function bootPage() {
   var app = document.querySelector(".wrap");
   if (!DATA) { app.appendChild(el("p", "empty-note", "未注入数据（请通过 build.py 生成页面）")); return; }
   var m = DATA.meta || {};
   if (m.demo) document.getElementById("demo-banner").style.display = "block";
   document.getElementById("meta").textContent = "交易日 " + (fmtDay(m.trade_date) || DASH) + " · " + (m.generated_at || DASH) + " 更新";
+  guard(document.getElementById("foot"), renderHealth);
   var nav = document.getElementById("nav");
   buildNav(nav);
   navDrag(nav);

@@ -1,0 +1,112 @@
+import json
+
+import alert
+import healthcheck as hc
+
+OK_PAGE = None
+
+
+def _page(tmp_path, payload):
+    p = tmp_path / "index.html"
+    p.write_text("<script>\nconst DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n</script>", encoding="utf-8")
+    return str(p)
+
+
+def _payload(**over):
+    D = "20261127"
+    cards = lambda keys: [{"key": k, "label": k, "value": 1.0, "date": "202610"} for k in keys]
+    data = {
+        "meta": {"trade_date": D, "expected_trade_date": D, "generated_at": "2026-11-27 21:05", "warnings": []},
+        "indices": [{}], "liquidity_index": {"date": D, "value": 50}, "sector_flow": {"date": D},
+        "watch": {"date": D}, "concentration": {"date": D}, "temperature": {"series": [1]},
+        "valuation": {"pb": {"date": D}, "chips": {"date": D}}, "seesaw": {"status": "ok", "asof": "2026-11-27"},
+        "limit_page": True,
+        "intraday": {"meta": {"trade_date": D, "points_count": 241, "total_grid": 241, "source": "东财"}},
+        "eco_calendar": {"status": "ok", "events": [{}]},
+        "liquidity": {"macro": cards(hc.CN_CARDS), "external": cards(hc.US_CARDS)},
+    }
+    data.update(over)
+    return data
+
+
+def test_healthy_page_has_no_problems(tmp_path):
+    assert alert.collect_problems(_page(tmp_path, _payload()), "success", "build") == []
+    assert hc.health_summary(_payload())["status"] == "ok"
+
+
+def test_module_checks_catch_stale_and_missing(tmp_path):
+    bad = _payload(meta={"trade_date": "20261126", "expected_trade_date": "20261127", "generated_at": "x", "warnings": []},
+                   sector_flow={"date": "20261125"}, limit_page=False, seesaw={"status": "unavailable"},
+                   intraday={"meta": {"trade_date": "20261126", "points_count": 241, "total_grid": 241,
+                                      "archived": True}})
+    got = {p["item"]: p for p in alert.collect_problems(_page(tmp_path, bad), "success", "build")}
+    assert got["交易日"]["level"] == "fail" and "11/27" in got["交易日"]["detail"]
+    assert "11/25" in got["板块资金流"]["detail"]
+    assert {"涨停地图", "资金跷跷板", "盘中分时"} <= set(got)
+    assert hc.health_summary(bad)["items"][0]["level"] == "fail"   # 问题排在前面
+
+
+def test_intraday_in_session_partial_chart_is_ok():
+    data = _payload(intraday={"meta": {"trade_date": "20261130", "points_count": 90, "total_grid": 241}})
+    item = next(r for r in hc.check_modules(data) if r["item"] == "盘中分时")
+    assert item["level"] == "ok"
+    data["intraday"]["meta"]["trade_date"] = "20261127"
+    assert next(r for r in hc.check_modules(data) if r["item"] == "盘中分时")["level"] == "warn"
+
+
+def test_job_failure_without_page_and_verify_stage(tmp_path):
+    missing = str(tmp_path / "none.html")
+    items = [p["item"] for p in alert.collect_problems(missing, "failure", "build")]
+    assert items == ["页面生成"]
+    assert [p["item"] for p in alert.collect_problems(missing, "failure", "verify")] == ["上线核对"]
+    assert alert.collect_problems(missing, "success", "verify") == []
+
+
+class FakeGH:
+    def __init__(self, issues=None):
+        self.issues, self.calls = issues or [], []
+
+    def call(self, method, path, body=None):
+        self.calls.append((method, path, body))
+        if method == "GET":
+            return self.issues
+        if method == "POST" and path == "/issues":
+            return {"number": 7}
+        return {}
+
+
+P1 = [hc._res("warn", "盘中分时", "0 个分钟点")]
+
+
+def test_sync_opens_issue_with_mention_and_label():
+    gh, sent = FakeGH(), []
+    msg = alert.sync(gh, P1, "RUN", "qqjjtt", "2026-11-27 21:05", notify=lambda t, x: sent.append(t))
+    method, path, body = gh.calls[-1]
+    assert msg == "新开告警 #7" and (method, path) == ("POST", "/issues")
+    assert body["labels"] == [alert.LABEL] and body["body"].startswith("@qqjjtt ") and "盘中分时" in body["title"]
+    assert sent
+
+
+def test_sync_same_problems_only_updates_body_changed_problems_comment():
+    issue = {"number": 3, "body": alert.issue_body(P1, "R", None, None)}
+    gh = FakeGH([issue])
+    assert "只更新" in alert.sync(gh, [hc._res("warn", "盘中分时", "日期变了")], "RUN", "o", None)
+    assert [c[0] for c in gh.calls] == ["GET", "PATCH"]
+    gh = FakeGH([issue])
+    assert "已评论" in alert.sync(gh, P1 + [hc._res("fail", "交易日", "x")], "RUN", "o", None)
+    assert gh.calls[-1][1] == "/issues/3/comments"
+
+
+def test_sync_recovery_closes_issue():
+    gh = FakeGH([{"number": 3, "body": ""}, {"number": 9, "pull_request": {}}])
+    assert alert.sync(gh, [], "RUN", "o", None) == "已恢复，关闭 #3"
+    assert gh.calls[-1] == ("PATCH", "/issues/3", {"state": "closed", "state_reason": "completed"})
+    assert alert.sync(FakeGH(), [], "RUN", "o", None) == "全部正常，无告警"
+
+
+def test_main_never_fails_without_token(tmp_path, monkeypatch, capsys):
+    monkeypatch.delenv("GITHUB_REPOSITORY", raising=False)
+    monkeypatch.delenv("GH_TOKEN", raising=False)
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    assert alert.main(["--html", str(tmp_path / "none.html"), "--job-status", "failure"]) == 0
+    assert "页面生成" in capsys.readouterr().out

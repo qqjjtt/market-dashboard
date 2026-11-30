@@ -24,6 +24,7 @@ import pandas as pd
 import config
 import econ_calendar
 import expiry
+import healthcheck
 import metrics_etf as me
 import metrics_gauge as mg
 import metrics_liquidity as ml
@@ -188,7 +189,14 @@ def _fallback_is_expected(date: str, now: datetime) -> bool:
     return (now.strftime("%Y%m%d"), now.hour) < (date, 17)
 
 
-def _resolve_trade_day(src, date: str, daily: dict, now: datetime | None = None) -> str:
+def expected_trade_day(cand: list[str], date: str, now: datetime) -> str:
+    """此刻应该已经有日线的最新开市日：date 是开市日但还没到 17:00 时，退到前一个开市日。"""
+    if len(cand) > 1 and cand[-1] == date and _fallback_is_expected(date, now):
+        return cand[-2]
+    return cand[-1]
+
+
+def _resolve_trade_day(src, date: str, daily: dict, now: datetime | None = None, info: dict | None = None) -> str:
     """D = ≤ date 的最近开市日中 stock_daily 非空的最新一个（最多回看 3 个开市日）。
 
     交易日历取不到 / 为空，或候选日的日线全为空 → FatalBuildError（整体取数失败，调用方不得写输出）。
@@ -200,6 +208,8 @@ def _resolve_trade_day(src, date: str, daily: dict, now: datetime | None = None)
         raise FatalBuildError(f"交易日历获取失败（{type(e).__name__}: {_short(e)}）") from e
     if not cand:
         raise FatalBuildError("交易日历为空，无法确定交易日")
+    if info is not None:
+        info["expected"] = expected_trade_day(cand, date, now)
     for d in reversed(cand):
         df = _fetch(f"{_md(d)} 全市场日线", src.stock_daily, d)
         if isinstance(df, pd.DataFrame) and not df.empty:
@@ -1385,7 +1395,8 @@ def collect(src, fred, date: str, round_start: str | None, demo: bool, now: date
 
 def _collect(src, fred, date, round_start, demo, now, eco_path=None, db_dir=None, extras=None) -> dict:
     daily: dict = {}
-    D = _resolve_trade_day(src, date, daily, now)
+    day_info: dict = {}
+    D = _resolve_trade_day(src, date, daily, now, day_info)
     n_days = config.TEMP_WINDOW + config.AMOUNT_MA + 2
     try:
         days = list(src.trade_days(D, n_days))
@@ -1435,7 +1446,8 @@ def _collect(src, fred, date, round_start, demo, now, eco_path=None, db_dir=None
         watch_spikes=etf["watch"]["spikes"], liquidity_index=li), list)
 
     return {
-        "meta": {"trade_date": D, "generated_at": now.strftime("%Y-%m-%d %H:%M"), "demo": bool(demo),
+        "meta": {"trade_date": D, "expected_trade_date": day_info.get("expected"),
+                 "generated_at": now.strftime("%Y-%m-%d %H:%M"), "demo": bool(demo),
                  "daily_stock_count": int(daily[D]["ts_code"].nunique()), "team_pool": config.TEAM_NAME,
                  "sector_mode": sent["mode"], "tail_source": etf["tail_source"], "warnings": []},
         "conclusions": conclusions,
@@ -1577,6 +1589,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.archive and not args.demo:
         payload["intraday"] = fallback_intraday(payload.get("intraday"), args.archive, now=now)
     payload["limit_page"] = _build_limit_page(payload["meta"]["trade_date"], out_dir, args)
+    payload["health"] = healthcheck.health_summary(payload)
+    bad = [f"{r['item']}：{r['detail']}" for r in payload["health"]["items"] if r["level"] != "ok"]
+    log.log(logging.WARNING if bad else logging.INFO, "数据体检 %s%s", payload["health"]["status"],
+            ("：" + "；".join(bad)) if bad else "")
     render(str(TEMPLATE), payload, args.out)
     intraday_tpl = Path(__file__).resolve().parent / "intraday_template.html"
     if intraday_tpl.is_file() and payload.get("intraday"):

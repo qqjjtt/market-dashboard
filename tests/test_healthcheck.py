@@ -13,13 +13,21 @@ def _card(key, value=1.0):
 
 
 def _good():
+    D = "20261109"
     return {
         "eco_calendar": {"status": "ok", "events": [{"date": "20261106"}] * 3},
         "liquidity": {
             "macro": [_card("cn_cpi"), _card("cn_ppi")],
             "external": [_card(k) for k in ("us_cpi", "us_ppi", "us_nfp", "us_unrate")],
         },
-        "meta": {"warnings": ["两融不足 3 个交易所"], "generated_at": "2026-11-09 21:40"},
+        "meta": {"warnings": ["两融不足 3 个交易所"], "generated_at": "2026-11-09 21:40", "trade_date": D,
+                 "expected_trade_date": D},
+        # 各面板齐全、都是当天的
+        "indices": [{}], "liquidity_index": {"date": D, "value": 50}, "sector_flow": {"date": D},
+        "watch": {"date": D}, "concentration": {"date": D}, "temperature": {"series": [1]},
+        "valuation": {"pb": {"date": D}, "chips": {"date": D}}, "seesaw": {"status": "ok", "asof": "2026-11-09"},
+        "limit_page": True,
+        "intraday": {"meta": {"trade_date": D, "points_count": 241, "total_grid": 241}},
     }
 
 
@@ -161,7 +169,9 @@ def test_demo_page_passes(tmp_path, monkeypatch):
     res = hc.check_payload(payload)
     cal = [r for r in res if "日历" in r["item"]]
     assert cal and cal[0]["level"] == "ok"
-    assert sum(r["level"] == "ok" and r["item"] != "构建告警" and "日历" not in r["item"] for r in res) == 6
+    assert all(r["level"] == "ok" for r in res if r["item"].startswith("卡片"))
+    # 演示数据没有跷跷板实算、不生成涨停地图，其余面板都应正常
+    assert {r["item"] for r in res if r["level"] != "ok"} <= {"资金跷跷板", "涨停地图"}
 
 
 def test_live_check_missed_and_unreadable():

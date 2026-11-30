@@ -50,6 +50,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write  # 把当天数据存档提交回仓库
+      issues: write    # 数据健康告警：开 / 更新 / 关闭告警 issue
     outputs:
       status: ${{ steps.live_health.outputs.status }}
       generated_at: ${{ steps.health.outputs.generated_at }}
@@ -102,6 +103,12 @@ jobs:
           git commit -q -m "data: 存档 $(git diff --cached --name-only | xargs -n1 basename | sed 's/\.json$//' | paste -sd ' ' -)"
           git pull -q --rebase origin main
           git push -q origin HEAD:main
+      - name: 数据健康告警  # 有问题就开 / 更新 issue 并 @ 仓库主人，全部恢复后自动关闭；告警本身永不让构建失败
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}  # 可选：配置后同时推送到微信（Server酱）
+        run: python alert.py --html site/index.html --job-status "${{ job.status }}" --live-url https://qqjjtt.github.io/market-dashboard/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
@@ -127,6 +134,7 @@ jobs:
     timeout-minutes: 12
     permissions:
       contents: read
+      issues: write  # 上线失败时告警
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -138,3 +146,9 @@ jobs:
           --verify-live https://qqjjtt.github.io/market-dashboard/
           --expect-generated "${{ needs.build.outputs.generated_at }}"
           --status "${{ needs.build.outputs.status }}"
+      - name: 上线失败告警  # 构建体检本身是 fail 时，构建阶段已经报过，这里不重复
+        if: ${{ failure() && needs.build.outputs.status != 'fail' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
+        run: python alert.py --stage verify --job-status failure --html none

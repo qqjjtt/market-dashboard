@@ -27,6 +27,10 @@ def test_workflow_schedule():
     assert any(l.strip() == "git add history" for l in add_lines)
     assert 'for p in data/eco_cal.json db; do' in text    # 日历存档与历史库只在文件存在时才加入
     assert '- "db/**"' in text                            # 只提交 db 的存档不重建
+    # 数据健康告警：构建末尾无论成败都跑；上线失败另报；两处都要 issues 写权限
+    assert "python alert.py --html site/index.html --job-status" in text and "if: always()" in text
+    assert "python alert.py --stage verify" in text and text.count("issues: write") == 2
+    assert text.index("python alert.py --html") < text.index("actions/upload-pages-artifact")
 
 
 def test_sector_db_config():
