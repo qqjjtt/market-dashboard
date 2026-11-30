@@ -13,7 +13,8 @@ def test_sectors():
 def test_workflow_schedule():
     from pathlib import Path
     text = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
-    for cron in ("23 4 * * 1-5", "37,7 21-22 * * 0-4", "53 12 * * 1-5", "17,47 6-7 * * 1-5"):
+    for cron in ("23 4 * * 1-5", "37,7 21-22 * * 0-4", "53 12 * * 1-5", "17,47 6-7 * * 1-5",
+                 "53 23 * * 1-5", "7,37 16-17 * * 1-5"):
         assert f'cron: "{cron}"' in text
     assert "push:" in text and "paths-ignore:" in text
     assert '"history/**"' in text and '"data/eco_cal.json"' in text
@@ -36,3 +37,12 @@ def test_workflow_schedule():
 
 def test_sector_db_config():
     assert config.SECTOR_DB == dict(days=250, chunk=30, recheck=20)
+
+
+def test_retry_workflow_reruns_failed_build_once():
+    from pathlib import Path
+    text = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "retry.yml").read_text(encoding="utf-8")
+    assert "workflows: [build]" in text and "types: [completed]" in text
+    assert "run_attempt == 1" in text and "conclusion == 'failure'" in text   # 只重跑一次
+    assert 'select(.name == "build")' in text and "gh run rerun" in text and "--failed" in text
+    assert "actions: write" in text

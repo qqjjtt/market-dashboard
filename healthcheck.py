@@ -26,6 +26,9 @@ SLOTS = ((12, 30), (21, 0))  # 北京时间的两个定时点
 # 每个时段允许构建的窗口（北京时间，含两端）。GitHub 定时会晚到几小时，所以 workflow 里多放几条 cron，
 # 落进窗口的第一条构建，其余的由闸门跳过
 WINDOWS = (((12, 20), (14, 30)), ((20, 50), (23, 30)))
+# 早上补跑窗口（周二至周六）：前一个工作日 21:00 时段没构建成（GitHub 定时晚到、落在窗口外被跳过）时，
+# 8 点前后补跑一次，页面仍是前一交易日收盘后的数据；晚上已构建过就跳过
+MORNING = ((7, 50), (9, 30))
 CN_CARDS = ("cn_cpi", "cn_ppi")
 US_CARDS = ("us_cpi", "us_ppi", "us_nfp", "us_unrate")
 ICON = {"ok": "✅", "warn": "⚠️", "fail": "❌"}
@@ -206,14 +209,22 @@ def expected_slots(start: datetime, end: datetime) -> list[datetime]:
     return out
 
 
+def _deadline(slot: datetime, grace: timedelta) -> datetime:
+    """定时点最晚该在何时上线：12:30 时段过宽限期；21:00 时段还有第二天早上的补跑，到补跑窗口结束才算漏。"""
+    if (slot.hour, slot.minute) == SLOTS[-1]:
+        (h, m) = MORNING[1]
+        return (slot + timedelta(days=1)).replace(hour=h, minute=m)
+    return slot + grace
+
+
 def missed_slots(prev_generated: str | None, now: datetime, grace_hours: float = 3.0) -> list[str]:
-    """上次上线之后、已过宽限期仍没跑的定时点（"MM-DD HH:MM"）。"""
+    """上次上线之后、已过最晚上线时间仍没跑的定时点（"MM-DD HH:MM"）。"""
     if not prev_generated:
         return []
     prev = datetime.strptime(prev_generated, "%Y-%m-%d %H:%M").replace(tzinfo=SH)
     grace = timedelta(hours=grace_hours)
     return [s.strftime("%m-%d %H:%M") for s in expected_slots(prev, now + timedelta(days=1))
-            if s + grace <= now]
+            if _deadline(s, grace) <= now]
 
 
 def summary_markdown(results: list[dict], warnings: list[str], missed: list[str]) -> str:
@@ -264,6 +275,19 @@ def gate(event: str, now: datetime, prev_generated: str | None) -> tuple[bool, s
     if event != "schedule":
         return True, f"{event} 触发，直接构建"
     now = now.astimezone(SH)
+    (mh1, mm1), (mh2, mm2) = MORNING
+    if 1 <= now.weekday() <= 5 and now.replace(hour=mh1, minute=mm1, second=0, microsecond=0) <= now \
+            <= now.replace(hour=mh2, minute=mm2, second=59, microsecond=0):
+        last = now - timedelta(days=1)                      # 前一个工作日（周二至周六的前一天都是工作日）
+        (eh, em), _ = WINDOWS[-1]
+        evening = last.replace(hour=eh, minute=em, second=0, microsecond=0)
+        try:
+            prev = datetime.strptime(prev_generated or "", "%Y-%m-%d %H:%M").replace(tzinfo=SH)
+        except ValueError:
+            return True, "读不到线上页面的生成时间，早上补跑"
+        if prev >= evening:
+            return False, f"昨晚已构建过（线上 {prev_generated}），早上不补跑"
+        return True, f"昨晚 {last:%m-%d} 21:00 时段没构建，早上补跑"
     if now.weekday() >= 5:
         return False, "周末不跑"
     for (h1, m1), (h2, m2) in WINDOWS:

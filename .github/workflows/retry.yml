@@ -1,0 +1,32 @@
+name: retry
+
+# 构建失败自动重跑一次：build 运行第一次尝试失败、且失败的是 build 这一步（取数 / 生成页面）时，
+# 重跑失败的 job（换一台机器）。只重跑一次（第二次尝试再失败就不管了，交给告警 issue）。
+on:
+  workflow_run:
+    workflows: [build]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  retry:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: 构建失败时重跑一次
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          REPO: ${{ github.repository }}
+        run: |
+          build=$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs" --jq '.jobs[] | select(.name == "build") | .conclusion')
+          if [ "$build" != "failure" ]; then
+            echo "失败的不是 build 这一步（build：${build:-没跑}），不重跑"
+            exit 0
+          fi
+          sleep 60   # 等上一轮彻底收尾
+          gh run rerun "$RUN_ID" --failed -R "$REPO"
+          echo "已重跑运行 $RUN_ID 中失败的 job"

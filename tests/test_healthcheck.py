@@ -111,9 +111,29 @@ def test_missed_slots_examples():
 
 
 def test_missed_slots_grace_boundary():
-    # 21:00 + 3h = 00:00，恰好到点算漏
-    assert hc.missed_slots("2026-11-09 12:35", datetime(2026, 11, 10, 0, 0, tzinfo=SH)) == ["11-09 21:00"]
-    assert hc.missed_slots("2026-11-09 12:35", datetime(2026, 11, 9, 23, 59, tzinfo=SH)) == []
+    # 12:30 + 3h = 15:30，恰好到点算漏
+    assert hc.missed_slots("2026-11-09 08:05", datetime(2026, 11, 9, 15, 30, tzinfo=SH)) == ["11-09 12:30"]
+    assert hc.missed_slots("2026-11-09 08:05", datetime(2026, 11, 9, 15, 29, tzinfo=SH)) == []
+    # 21:00 时段有第二天早上的补跑：到 09:30 补跑窗口结束才算漏
+    assert hc.missed_slots("2026-11-09 12:35", datetime(2026, 11, 10, 8, 0, tzinfo=SH)) == []
+    assert hc.missed_slots("2026-11-09 12:35", datetime(2026, 11, 10, 9, 30, tzinfo=SH)) == ["11-09 21:00"]
+    # 周五晚上漏了，周六早上补跑
+    assert hc.missed_slots("2026-11-13 12:35", datetime(2026, 11, 14, 9, 0, tzinfo=SH)) == []
+
+
+def test_gate_morning_catch_up():
+    tue = lambda h, m: datetime(2026, 11, 10, h, m, tzinfo=SH)
+    assert hc.gate("schedule", tue(8, 0), "2026-11-09 14:25")[0] is True      # 周一晚上没跑 → 补跑
+    assert hc.gate("schedule", tue(7, 50), "2026-11-09 14:25")[0] is True
+    assert hc.gate("schedule", tue(9, 30), "2026-11-09 14:25")[0] is True
+    assert hc.gate("schedule", tue(7, 49), "2026-11-09 14:25")[0] is False
+    assert hc.gate("schedule", tue(9, 31), "2026-11-09 14:25")[0] is False
+    assert hc.gate("schedule", tue(8, 0), "2026-11-09 21:05")[0] is False     # 昨晚跑过了
+    assert hc.gate("schedule", tue(8, 30), "2026-11-10 08:02")[0] is False    # 早上已补跑过
+    assert hc.gate("schedule", tue(8, 0), None)[0] is True
+    assert hc.gate("schedule", datetime(2026, 11, 14, 8, 0, tzinfo=SH), "2026-11-13 14:25")[0] is True   # 周六补周五
+    assert hc.gate("schedule", datetime(2026, 11, 16, 8, 0, tzinfo=SH), "2026-11-13 14:25")[0] is False  # 周一早上不补
+    assert hc.gate("schedule", datetime(2026, 11, 15, 8, 0, tzinfo=SH), "2026-11-13 14:25")[0] is False  # 周日不补
 
 
 def test_gate_window():
