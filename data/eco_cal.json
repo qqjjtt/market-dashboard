@@ -2546,6 +2546,18 @@
 "fore": null
 },
 {
+"date": "20261221",
+"time": "09:00",
+"region": "cn",
+"item": "cn_lpr",
+"label": "LPR · 十二月",
+"period": "十二月",
+"major": true,
+"value": null,
+"pre": "3.50%",
+"fore": null
+},
+{
 "date": "20270128",
 "time": "02:00",
 "region": "us",
