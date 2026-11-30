@@ -1,12 +1,13 @@
 """TushareSource 单元测试：全部使用假 pro 对象，不触网、不使用真实 token。"""
 from datetime import datetime, timedelta
 
+import json
 import logging
 
 import pandas as pd
 import pytest
 
-from sources import AuthError, PermissionDenied, SourceError, TushareSource
+from sources import AuthError, IPLimited, PermissionDenied, SourceError, TushareSource
 
 
 class FakePro:
@@ -262,6 +263,37 @@ def test_retry_warning_hides_secrets(caplog):
     retry_logs = [r.getMessage() for r in caplog.records if "重试" in r.getMessage()]
     assert len(retry_logs) == 3
     assert all("Exception" in m and "SECRET123" not in m for m in retry_logs)
+
+
+IP_MSG = "您的IP数量超限，最大数量为10个！"
+
+
+def test_ip_limit_fails_fast_and_stops_later_calls(caplog, monkeypatch, tmp_path):
+    status = tmp_path / "tushare-status.json"
+    monkeypatch.setenv("TUSHARE_STATUS_FILE", str(status))
+    pro = FakePro(trade_cal=Exception(IP_MSG), daily=pd.DataFrame({"a": [1]}))
+    src, slept = make(pro)
+    with caplog.at_level(logging.WARNING, logger="sources"):
+        with pytest.raises(IPLimited) as ei:
+            src.call("trade_cal")
+    assert isinstance(ei.value, SourceError)          # 调用方原有的 SourceError 兜底照样接得住
+    assert len(pro.calls) == 1 and slept == []        # 不重试、不等待
+    assert "IP数量超限" in src.ip_blocked
+    assert any("拒绝了本机 IP" in r.getMessage() for r in caplog.records)
+    with pytest.raises(IPLimited):
+        src.call("daily")                             # 换接口也不再发出请求
+    assert len(pro.calls) == 1
+    st = json.loads(status.read_text(encoding="utf-8"))
+    assert st == {"reason": "ip_limit", "api": "trade_cal", "detail": src.ip_blocked}
+
+
+def test_ip_limit_without_status_file_env(monkeypatch, tmp_path):
+    monkeypatch.delenv("TUSHARE_STATUS_FILE", raising=False)
+    monkeypatch.chdir(tmp_path)
+    src, _ = make(FakePro(daily=Exception(IP_MSG)))
+    with pytest.raises(IPLimited):
+        src.call("daily")
+    assert list(tmp_path.iterdir()) == []
 
 
 def test_missing_columns_warns_and_returns_empty(caplog):

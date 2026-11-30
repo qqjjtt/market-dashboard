@@ -182,6 +182,14 @@ class RateLimited(SourceError):
     """频率超限且该接口不做重试（见 config.API_MIN_INTERVAL）。"""
 
 
+class IPLimited(SourceError):
+    """Tushare 拒绝了本机 IP：这个 token 一段时间内可用的 IP 数已满（「您的IP数量超限」）。
+    名额不会在几秒内空出来，重试和换接口都没用，所以本进程之后的 Tushare 调用一律直接失败。"""
+
+
+_IP_LIMIT = re.compile(r"IP[^，,。！!]{0,4}超限", re.I)
+
+
 def _empty(cols):
     return pd.DataFrame({c: pd.Series(dtype="object") for c in cols})
 
@@ -198,6 +206,7 @@ class TushareSource:
         self._times = deque()  # 最近 60 秒内的调用时刻
         self._news_cov = {"status": "failed", "since": None}  # 尚未调用过 major_news
         self._http_get = http_get
+        self.ip_blocked = None  # Tushare 拒绝本机 IP 后记下原因摘要，之后不再调用
 
     @classmethod
     def from_env(cls):
@@ -234,7 +243,9 @@ class TushareSource:
         """节流 + 重试。权限错误立即抛 PermissionDenied；其余异常（含频率超限）
         等 2/4/8 秒重试，共 4 次，仍失败抛 SourceError。
         例外：消息含 "token" 的错误（token 不对）立即抛 AuthError（SourceError 子类），不重试；config.API_MIN_INTERVAL 中的接口（stk_mins），以及提示为「次/天」「次/小时」配额的频率超限，
-        不重试，直接抛 RateLimited。"""
+        不重试，直接抛 RateLimited；Tushare 拒绝本机 IP（IP 数超限）抛 IPLimited，之后的调用也不再发出。"""
+        if self.ip_blocked:
+            raise IPLimited(f"{api}: Tushare 拒绝了本机 IP（{self.ip_blocked}），本次不再调用")
         last = None
         for attempt in range(len(_RETRY_WAITS) + 1):
             self._api_gap(api)
@@ -244,6 +255,9 @@ class TushareSource:
                 return pd.DataFrame() if df is None else df
             except Exception as e:  # noqa: BLE001
                 msg = str(e)
+                if _IP_LIMIT.search(msg):
+                    self._block_ip(api, e)
+                    raise IPLimited(f"{api}: Tushare 拒绝了本机 IP（{self.ip_blocked}）") from e
                 if "token" in msg.lower():
                     # 「token不对」等：重试无意义，立即失败（不记录消息，避免泄露 token）
                     log.error("%s 调用失败：token 无效或缺失（%s），不重试", api, type(e).__name__)
@@ -262,6 +276,19 @@ class TushareSource:
                     log.warning("%s 调用失败（%s：%s），第 %d 次重试", api, type(e).__name__, _brief(e), attempt + 1)
                     self._sleep(_RETRY_WAITS[attempt])
         raise SourceError(f"{api} 调用失败（已重试 {len(_RETRY_WAITS)} 次）: {type(last).__name__}：{_brief(last)}") from last
+
+    def _block_ip(self, api, e):
+        """记下 IP 被拒：日志写明原因；设置了 TUSHARE_STATUS_FILE 时写一份状态文件，供 alert.py 在告警里说明。"""
+        self.ip_blocked = _brief(e)
+        log.error("%s 调用失败：Tushare 拒绝了本机 IP（%s）。这个 token 一段时间内可用的 IP 数已满，"
+                  "不再重试，本次也不再调用其他 Tushare 接口", api, self.ip_blocked)
+        path = os.environ.get("TUSHARE_STATUS_FILE")
+        if path:
+            try:
+                with open(path, "w", encoding="utf-8") as f:
+                    json.dump({"reason": "ip_limit", "api": api, "detail": self.ip_blocked}, f, ensure_ascii=False)
+            except OSError as err:
+                log.warning("写 Tushare 状态文件失败（%s）", type(err).__name__)
 
     def _fetch(self, api, cols, rename=None, **kw):
         """调用并规整：选列、trade_date 转 str；空表返回带列的空 DataFrame。"""

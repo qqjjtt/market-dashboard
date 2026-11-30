@@ -31,6 +31,7 @@ def test_workflow_schedule():
     assert "python alert.py --html site/index.html --job-status" in text and "if: always()" in text
     assert "python alert.py --stage verify" in text and text.count("issues: write") == 2
     assert text.index("python alert.py --html") < text.index("actions/upload-pages-artifact")
+    assert "TUSHARE_STATUS_FILE: /tmp/tushare-status.json" in text   # IP 被拒时告警能写明原因
 
 
 def test_sector_db_config():

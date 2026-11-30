@@ -1589,6 +1589,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.archive and not args.demo:
         payload["intraday"] = fallback_intraday(payload.get("intraday"), args.archive, now=now)
     payload["limit_page"] = _build_limit_page(payload["meta"]["trade_date"], out_dir, args)
+    if getattr(src, "ip_blocked", None):   # Tushare 拒绝了本机 IP：体检里写明原因
+        payload["meta"]["tushare_blocked"] = src.ip_blocked
     payload["health"] = healthcheck.health_summary(payload)
     bad = [f"{r['item']}：{r['detail']}" for r in payload["health"]["items"] if r["level"] != "ok"]
     log.log(logging.WARNING if bad else logging.INFO, "数据体检 %s%s", payload["health"]["status"],

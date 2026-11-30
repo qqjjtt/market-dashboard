@@ -26,8 +26,24 @@ ICON = {"fail": "❌", "warn": "⚠️", "ok": "✅"}
 SIG_RE = re.compile(r"<!-- sig:([0-9a-f]+) -->")
 
 
+def tushare_problem(path: str | None) -> dict | None:
+    """构建中 Tushare 拒绝了本机 IP 时，sources.py 会写下状态文件（环境变量 TUSHARE_STATUS_FILE 指定）。"""
+    if not path or not os.path.isfile(path):
+        return None
+    try:
+        with open(path, encoding="utf-8") as f:
+            st = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(st, dict) or st.get("reason") != "ip_limit":
+        return None
+    return hc._res("fail", "Tushare 接口",
+                   f"这台构建机的 IP 被拒（{st.get('detail') or 'IP 数超限'}）：这个 token 一段时间内可用的 IP 数已满。"
+                   "名额空出来后，下一次定时构建会自动重试；请检查还有哪些地方在用这个 token")
+
+
 def collect_problems(html_path: str | None, job_status: str, stage: str, live_url: str | None = None,
-                     fetch=None) -> list[dict]:
+                     fetch=None, tushare_status: str | None = None) -> list[dict]:
     """本次运行的问题清单（只含 warn / fail）。"""
     problems: list[dict] = []
     payload = None
@@ -38,6 +54,8 @@ def collect_problems(html_path: str | None, job_status: str, stage: str, live_ur
         if job_status == "failure":
             problems.append(hc._res("fail", "上线核对", "线上页面没有更新到本次构建（部署失败或延迟）"))
         return problems
+    if (tp := tushare_problem(tushare_status)) is not None:   # 根本原因放最前面
+        problems.append(tp)
     if payload is not None:
         problems += [r for r in hc.health_summary(payload)["items"] if r["level"] != "ok"]
     elif job_status == "failure":
@@ -135,12 +153,14 @@ def main(argv=None) -> int:
     ap.add_argument("--job-status", default="success")
     ap.add_argument("--stage", default="build", choices=["build", "verify"])
     ap.add_argument("--live-url", help="线上页面地址，用来检查漏跑的定时点")
+    ap.add_argument("--tushare-status", default=os.environ.get("TUSHARE_STATUS_FILE"),
+                    help="sources.py 写下的 Tushare 状态文件（IP 被拒时才有）")
     a = ap.parse_args(argv)
     try:
         if a.job_status == "cancelled":
             print("运行被取消，不处理告警")
             return 0
-        problems = collect_problems(a.html, a.job_status, a.stage, a.live_url)
+        problems = collect_problems(a.html, a.job_status, a.stage, a.live_url, tushare_status=a.tushare_status)
         if a.stage == "verify" and not problems:
             print("上线核对通过，不处理告警（恢复由构建阶段负责）")
             return 0

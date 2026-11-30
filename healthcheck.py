@@ -119,13 +119,17 @@ _FETCH_FAIL = re.compile(r"^(.+?) 取数失败（")
 
 
 def _fetch_fail_result(meta: dict) -> dict:
-    """构建告警里「某某 取数失败」的条目：接口重试后仍失败、页面上这一块是空的或用的旧数据。"""
+    """构建告警里「某某 取数失败」的条目：接口重试后仍失败、页面上这一块是空的或用的旧数据。
+    Tushare 拒绝了本机 IP（meta.tushare_blocked）时，原因写成 IP 数超限。"""
     labels = list(dict.fromkeys(m.group(1) for w in _list(meta.get("warnings"))
                                 if (m := _FETCH_FAIL.match(str(w)))))
-    if not labels:
+    blocked = meta.get("tushare_blocked")
+    if not labels and not blocked:
         return _res("ok", "取数失败", "没有")
+    why = "Tushare 拒绝了本次构建的 IP：token 的 IP 数超限" if blocked else "接口重试后仍失败"
     more = f" 等 {len(labels)} 项" if len(labels) > 5 else ""
-    return _res("warn", "取数失败", "、".join(labels[:5]) + more + "（接口重试后仍失败）")
+    names = "、".join(labels[:5]) + more if labels else "部分数据"
+    return _res("warn", "取数失败", f"{names}（{why}）")
 
 
 def check_modules(data: dict) -> list[dict]:

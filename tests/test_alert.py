@@ -62,6 +62,33 @@ def test_job_failure_without_page_and_verify_stage(tmp_path):
     assert alert.collect_problems(missing, "success", "verify") == []
 
 
+def test_tushare_ip_limit_named_first(tmp_path):
+    status = tmp_path / "tushare-status.json"
+    status.write_text(json.dumps({"reason": "ip_limit", "api": "trade_cal",
+                                  "detail": "Exception：您的IP数量超限，最大数量为10个！"}, ensure_ascii=False),
+                      encoding="utf-8")
+    missing = str(tmp_path / "none.html")
+    got = alert.collect_problems(missing, "failure", "build", tushare_status=str(status))
+    assert [p["item"] for p in got] == ["Tushare 接口", "页面生成"]
+    assert got[0]["level"] == "fail" and "IP数量超限" in got[0]["detail"]
+    # 没有状态文件 / 文件坏了 / 不是 IP 问题：不多报
+    assert alert.tushare_problem(str(tmp_path / "nope.json")) is None
+    status.write_text("{bad", encoding="utf-8")
+    assert alert.tushare_problem(str(status)) is None
+    status.write_text('{"reason": "other"}', encoding="utf-8")
+    assert alert.tushare_problem(str(status)) is None
+    # verify 阶段不看它
+    assert [p["item"] for p in alert.collect_problems(missing, "failure", "verify", tushare_status=str(status))] == ["上线核对"]
+
+
+def test_fetch_fail_names_ip_limit():
+    meta = {"warnings": ["两融余额 取数失败（IPLimited: margin: Tushare 拒绝了本机 IP）"], "tushare_blocked": "IP数量超限"}
+    item = hc._fetch_fail_result(meta)
+    assert item["level"] == "warn" and "两融余额" in item["detail"] and "IP 数超限" in item["detail"]
+    assert "IP 数超限" in hc._fetch_fail_result({"warnings": [], "tushare_blocked": "x"})["detail"]
+    assert hc._fetch_fail_result({"warnings": []})["level"] == "ok"
+
+
 class FakeGH:
     def __init__(self, issues=None):
         self.issues, self.calls = issues or [], []
