@@ -10640,17 +10640,143 @@
 {
 "ts_code": "603030.SH",
 "name": "全筑股份",
-"primary_concept": "",
+"primary_concept": "算力",
 "sw_l2": "装修装饰"
 },
 {
 "ts_code": "002872.SZ",
 "name": "天圣制药",
-"primary_concept": "",
+"primary_concept": "ST摘帽",
 "sw_l2": "化学制药"
 }
 ],
-"concept": [],
+"concept": [
+{
+"name": "算力",
+"up": 34,
+"multi": 32,
+"max": 5,
+"stocks": [
+{
+"ts_code": "603030.SH",
+"name": "全筑股份",
+"board": 5
+},
+{
+"ts_code": "002197.SZ",
+"name": "证通电子",
+"board": 4
+},
+{
+"ts_code": "000889.SZ",
+"name": "中嘉博创",
+"board": 3
+},
+{
+"ts_code": "002298.SZ",
+"name": "中电鑫龙",
+"board": 3
+}
+]
+},
+{
+"name": "ST摘帽",
+"up": 2,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002872.SZ",
+"name": "天圣制药",
+"board": 5
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 56,
+"multi": 29,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603373.SH",
+"name": "安邦护卫",
+"board": 3
+},
+{
+"ts_code": "603051.SH",
+"name": "鹿山新材",
+"board": 3
+},
+{
+"ts_code": "002708.SZ",
+"name": "光洋股份",
+"board": 2
+},
+{
+"ts_code": "603236.SH",
+"name": "移远通信",
+"board": 2
+}
+]
+},
+{
+"name": "芯片",
+"up": 34,
+"multi": 29,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600520.SH",
+"name": "三佳科技",
+"board": 3
+},
+{
+"ts_code": "002081.SZ",
+"name": "金 螳 螂",
+"board": 3
+},
+{
+"ts_code": "603986.SH",
+"name": "兆易创新",
+"board": 2
+},
+{
+"ts_code": "600584.SH",
+"name": "长电科技",
+"board": 2
+}
+]
+},
+{
+"name": "华为概念",
+"up": 13,
+"multi": 12,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000158.SZ",
+"name": "常山北明",
+"board": 3
+},
+{
+"ts_code": "002261.SZ",
+"name": "拓维信息",
+"board": 3
+},
+{
+"ts_code": "300339.SZ",
+"name": "润和软件",
+"board": 2
+},
+{
+"ts_code": "300047.SZ",
+"name": "天源迪科",
+"board": 2
+}
+]
+}
+],
 "sw": [
 {
 "name": "装修装饰",
@@ -10768,6 +10894,473 @@
 {
 "ts_code": "002916.SZ",
 "name": "深南电路",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261201",
+"date_fmt": "2026-12-01",
+"date_md": "12/1",
+"up_count": 65,
+"multi_count": 21,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "002197.SZ",
+"name": "证通电子",
+"primary_concept": "算力",
+"sw_l2": "计算机设备"
+}
+],
+"concept": [
+{
+"name": "算力",
+"up": 1,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002197.SZ",
+"name": "证通电子",
+"board": 5
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 7,
+"multi": 5,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603373.SH",
+"name": "安邦护卫",
+"board": 4
+},
+{
+"ts_code": "603608.SH",
+"name": "天创股份",
+"board": 3
+},
+{
+"ts_code": "000026.SZ",
+"name": "飞亚达",
+"board": 3
+},
+{
+"ts_code": "603009.SH",
+"name": "北特科技",
+"board": 3
+}
+]
+},
+{
+"name": "华为概念",
+"up": 2,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000158.SZ",
+"name": "常山北明",
+"board": 4
+},
+{
+"ts_code": "002261.SZ",
+"name": "拓维信息",
+"board": 4
+}
+]
+},
+{
+"name": "医药",
+"up": 11,
+"multi": 3,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000766.SZ",
+"name": "通化金马",
+"board": 3
+},
+{
+"ts_code": "603739.SH",
+"name": "蔚蓝生物",
+"board": 3
+},
+{
+"ts_code": "600165.SH",
+"name": "宁科生物",
+"board": 2
+}
+]
+},
+{
+"name": "芯片",
+"up": 3,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600641.SH",
+"name": "先导基电",
+"board": 3
+},
+{
+"ts_code": "603061.SH",
+"name": "金海通",
+"board": 3
+}
+]
+}
+],
+"sw": [
+{
+"name": "计算机设备",
+"up": 1,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002197.SZ",
+"name": "证通电子",
+"board": 5
+}
+]
+},
+{
+"name": "软件开发",
+"up": 2,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002261.SZ",
+"name": "拓维信息",
+"board": 4
+},
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"board": 2
+}
+]
+},
+{
+"name": "IT服务",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000158.SZ",
+"name": "常山北明",
+"board": 4
+}
+]
+},
+{
+"name": "专业服务",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603373.SH",
+"name": "安邦护卫",
+"board": 4
+}
+]
+},
+{
+"name": "化学制品",
+"up": 4,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603739.SH",
+"name": "蔚蓝生物",
+"board": 3
+},
+{
+"ts_code": "600165.SH",
+"name": "宁科生物",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261202",
+"date_fmt": "2026-12-02",
+"date_md": "12/2",
+"up_count": 85,
+"multi_count": 12,
+"max_board": 6,
+"leaders": [
+{
+"ts_code": "002197.SZ",
+"name": "证通电子",
+"primary_concept": "算力",
+"sw_l2": "计算机设备"
+}
+],
+"concept": [
+{
+"name": "算力",
+"up": 15,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "002197.SZ",
+"name": "证通电子",
+"board": 6
+}
+]
+},
+{
+"name": "华为概念",
+"up": 20,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "000158.SZ",
+"name": "常山北明",
+"board": 5
+},
+{
+"ts_code": "002261.SZ",
+"name": "拓维信息",
+"board": 5
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 7,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603608.SH",
+"name": "天创股份",
+"board": 4
+}
+]
+},
+{
+"name": "光通信",
+"up": 3,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002281.SZ",
+"name": "光迅科技",
+"board": 4
+}
+]
+},
+{
+"name": "食品饮料",
+"up": 3,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000716.SZ",
+"name": "黑芝麻",
+"board": 3
+},
+{
+"ts_code": "603711.SH",
+"name": "香飘飘",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "计算机设备",
+"up": 3,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "002197.SZ",
+"name": "证通电子",
+"board": 6
+}
+]
+},
+{
+"name": "IT服务",
+"up": 13,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "000158.SZ",
+"name": "常山北明",
+"board": 5
+}
+]
+},
+{
+"name": "软件开发",
+"up": 6,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002261.SZ",
+"name": "拓维信息",
+"board": 5
+}
+]
+},
+{
+"name": "通信设备",
+"up": 4,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002281.SZ",
+"name": "光迅科技",
+"board": 4
+}
+]
+},
+{
+"name": "服装家纺",
+"up": 2,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603608.SH",
+"name": "天创股份",
+"board": 4
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261203",
+"date_fmt": "2026-12-03",
+"date_md": "12/3",
+"up_count": 88,
+"multi_count": 14,
+"max_board": 6,
+"leaders": [
+{
+"ts_code": "000158.SZ",
+"name": "常山北明",
+"primary_concept": "",
+"sw_l2": "IT服务"
+}
+],
+"concept": [],
+"sw": [
+{
+"name": "IT服务",
+"up": 6,
+"multi": 3,
+"max": 6,
+"stocks": [
+{
+"ts_code": "000158.SZ",
+"name": "常山北明",
+"board": 6
+},
+{
+"ts_code": "002642.SZ",
+"name": "荣联科技",
+"board": 2
+},
+{
+"ts_code": "002065.SZ",
+"name": "东华软件",
+"board": 2
+}
+]
+},
+{
+"name": "农化制品",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000525.SZ",
+"name": "红太阳",
+"board": 3
+}
+]
+},
+{
+"name": "软件开发",
+"up": 8,
+"multi": 3,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603232.SH",
+"name": "格尔软件",
+"board": 2
+},
+{
+"ts_code": "688030.SH",
+"name": "山石网科",
+"board": 2
+},
+{
+"ts_code": "003007.SZ",
+"name": "直真科技",
+"board": 2
+}
+]
+},
+{
+"name": "其他电子",
+"up": 2,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000062.SZ",
+"name": "深圳华强",
+"board": 2
+},
+{
+"ts_code": "002388.SZ",
+"name": "新亚制程",
+"board": 2
+}
+]
+},
+{
+"name": "通信设备",
+"up": 5,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600198.SH",
+"name": "大唐电信",
 "board": 2
 }
 ]

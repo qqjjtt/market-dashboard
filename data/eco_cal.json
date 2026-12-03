@@ -2349,9 +2349,9 @@
 "label": "初请失业金人数",
 "period": null,
 "major": false,
-"value": null,
-"pre": "189K",
-"fore": "188K"
+"value": "181K",
+"pre": "191K",
+"fore": "192K"
 },
 {
 "date": "20261204",
@@ -2453,6 +2453,18 @@
 "date": "20261210",
 "time": "21:30",
 "region": "us",
+"item": "us_claims",
+"label": "初请失业金人数",
+"period": null,
+"major": false,
+"value": null,
+"pre": null,
+"fore": null
+},
+{
+"date": "20261210",
+"time": "21:30",
+"region": "us",
 "item": "us_core_cpi_mom",
 "label": "核心 CPI 月率 · 十一月",
 "period": "十一月",
@@ -2495,6 +2507,42 @@
 "major": true,
 "value": null,
 "pre": "3.7%",
+"fore": null
+},
+{
+"date": "20261212",
+"time": "16:00",
+"region": "cn",
+"item": "cn_loans",
+"label": "新增人民币贷款 · 十一月",
+"period": "十一月",
+"major": true,
+"value": null,
+"pre": "-100.0B",
+"fore": null
+},
+{
+"date": "20261212",
+"time": "16:00",
+"region": "cn",
+"item": "cn_m2",
+"label": "M2 年率 · 十一月",
+"period": "十一月",
+"major": true,
+"value": null,
+"pre": "7.1%",
+"fore": null
+},
+{
+"date": "20261212",
+"time": "16:00",
+"region": "cn",
+"item": "cn_tsf",
+"label": "社会融资规模 · 十一月",
+"period": "十一月",
+"major": true,
+"value": null,
+"pre": "1,150.0B",
 "fore": null
 },
 {
@@ -2555,6 +2603,30 @@
 "major": true,
 "value": null,
 "pre": "3.50%",
+"fore": null
+},
+{
+"date": "20261223",
+"time": "21:30",
+"region": "us",
+"item": "us_core_pce_mom",
+"label": "核心 PCE 月率 · 十一月",
+"period": "十一月",
+"major": false,
+"value": null,
+"pre": "0.3%",
+"fore": null
+},
+{
+"date": "20261223",
+"time": "21:30",
+"region": "us",
+"item": "us_pce_yoy",
+"label": "PCE 年率 · 十一月",
+"period": "十一月",
+"major": false,
+"value": null,
+"pre": "3.8%",
 "fore": null
 },
 {
