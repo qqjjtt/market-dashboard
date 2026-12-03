@@ -169,5 +169,14 @@
     "archived_at": "2026-12-02T21:52:48.341570+08:00",
     "sha256": "5232cc084cd871a863558ff26399910013ebdfaf4ff916f06bf2f08584bc635e",
     "snapshot": "missing"
+  },
+  {
+    "trade_date": "20261203",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-12-03T23:23:50.309085+08:00",
+    "sha256": "5f0dc21c11016ca37d30dc1047eba0b1392d27df8664dab0b4d36821fa62ca15",
+    "snapshot": "missing"
   }
 ]
