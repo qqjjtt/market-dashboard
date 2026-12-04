@@ -11269,11 +11269,96 @@
 {
 "ts_code": "000158.SZ",
 "name": "常山北明",
-"primary_concept": "",
+"primary_concept": "华为概念",
 "sw_l2": "IT服务"
 }
 ],
-"concept": [],
+"concept": [
+{
+"name": "华为概念",
+"up": 12,
+"multi": 9,
+"max": 6,
+"stocks": [
+{
+"ts_code": "000158.SZ",
+"name": "常山北明",
+"board": 6
+},
+{
+"ts_code": "002767.SZ",
+"name": "先锋电子",
+"board": 2
+},
+{
+"ts_code": "002642.SZ",
+"name": "荣联科技",
+"board": 2
+},
+{
+"ts_code": "000062.SZ",
+"name": "深圳华强",
+"board": 2
+}
+]
+},
+{
+"name": "化工",
+"up": 20,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000525.SZ",
+"name": "红太阳",
+"board": 3
+}
+]
+},
+{
+"name": "数字经济",
+"up": 17,
+"multi": 3,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600198.SH",
+"name": "大唐电信",
+"board": 2
+},
+{
+"ts_code": "603232.SH",
+"name": "格尔软件",
+"board": 2
+},
+{
+"ts_code": "688030.SH",
+"name": "山石网科",
+"board": 2
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 4,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603583.SH",
+"name": "捷昌驱动",
+"board": 2
+}
+]
+},
+{
+"name": "民用爆破",
+"up": 6,
+"multi": 0,
+"max": 1,
+"stocks": []
+}
+],
 "sw": [
 {
 "name": "IT服务",
