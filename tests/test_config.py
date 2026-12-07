@@ -13,9 +13,10 @@ def test_sectors():
 def test_workflow_schedule():
     from pathlib import Path
     text = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
-    for cron in ("23 4 * * 1-5", "37,7 21-22 * * 0-4", "53 12 * * 1-5", "17,47 6-7 * * 1-5",
-                 "53 23 * * 1-5", "7,37 16-17 * * 1-5"):
+    for cron in ("33 3 * * 1-5", "22,52 20-21 * * 0-4", "58 11 * * 1-5", "27,57 5-6 * * 1-5",
+                 "3 23 * * 1-5", "17,47 15-16 * * 1-5"):
         assert f'cron: "{cron}"' in text
+    assert "timeout-minutes: 120" in text   # Tushare 限速后一次构建约 1 小时
     assert "push:" in text and "paths-ignore:" in text
     assert '"history/**"' in text and '"data/eco_cal.json"' in text
     assert "healthcheck.py site/index.html" in text and "--verify-live" in text

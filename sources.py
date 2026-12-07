@@ -18,6 +18,7 @@ from datetime import datetime, timedelta
 import pandas as pd
 
 import config
+import tushare_gate
 
 log = logging.getLogger(__name__)
 
@@ -196,8 +197,10 @@ def _empty(cols):
 
 class TushareSource:
     def __init__(self, pro, sleep=time.sleep, clock=time.monotonic,
-                 max_calls_per_min=config.MAX_CALLS_PER_MIN, api_min_interval=None, http_get=_http_get):
+                 max_calls_per_min=config.MAX_CALLS_PER_MIN, api_min_interval=None, http_get=_http_get, gate=None):
         self.pro = pro
+        # 真实运行（真的 sleep）时所有调用都过本机共用的 Tushare 闸门；测试里注入假 sleep/clock 时不过闸门
+        self._gate = gate if gate is not None else (tushare_gate.gate() if sleep is time.sleep else None)
         self._min_interval = config.API_MIN_INTERVAL if api_min_interval is None else api_min_interval
         self._last_call = {}  # api -> 上次调用时刻
         self._sleep = sleep
@@ -251,7 +254,8 @@ class TushareSource:
             self._api_gap(api)
             self._throttle()
             try:
-                df = getattr(self.pro, api)(**kw)
+                fn = getattr(self.pro, api)
+                df = self._gate.run(lambda: fn(**kw)) if self._gate else fn(**kw)
                 return pd.DataFrame() if df is None else df
             except Exception as e:  # noqa: BLE001
                 msg = str(e)

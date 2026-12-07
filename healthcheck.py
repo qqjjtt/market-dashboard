@@ -22,13 +22,15 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 SH = ZoneInfo("Asia/Shanghai")
-SLOTS = ((12, 30), (21, 0))  # 北京时间的两个定时点
+# 北京时间的两个定时点（构建开始时刻）。Tushare 闸门限速后（每分钟最多 4 次、间隔 3–5 秒）一次构建约 1 小时，
+# 所以比原来的 12:30、21:00 提前约 1 小时开始，页面大致在 12:30、21:00 前后上线
+SLOTS = ((11, 35), (20, 0))
 # 每个时段允许构建的窗口（北京时间，含两端）。GitHub 定时会晚到几小时，所以 workflow 里多放几条 cron，
 # 落进窗口的第一条构建，其余的由闸门跳过
-WINDOWS = (((12, 20), (14, 30)), ((20, 50), (23, 30)))
-# 早上补跑窗口（周二至周六）：前一个工作日 21:00 时段没构建成（GitHub 定时晚到、落在窗口外被跳过）时，
-# 8 点前后补跑一次，页面仍是前一交易日收盘后的数据；晚上已构建过就跳过
-MORNING = ((7, 50), (9, 30))
+WINDOWS = (((11, 35), (13, 30)), ((20, 0), (22, 30)))
+# 早上补跑窗口（周二至周六）：前一个工作日晚上时段没构建成（GitHub 定时晚到、落在窗口外被跳过）时，
+# 7 点前后补跑一次，页面仍是前一交易日收盘后的数据；晚上已构建过就跳过
+MORNING = ((7, 0), (9, 0))
 CN_CARDS = ("cn_cpi", "cn_ppi")
 US_CARDS = ("us_cpi", "us_ppi", "us_nfp", "us_unrate")
 ICON = {"ok": "✅", "warn": "⚠️", "fail": "❌"}
@@ -195,7 +197,7 @@ def overall(results: list[dict]) -> str:
 
 
 def expected_slots(start: datetime, end: datetime) -> list[datetime]:
-    """北京时间 (start, end] 内所有工作日的 12:30 和 21:00，升序。不看 A 股节假日。"""
+    """北京时间 (start, end] 内所有工作日的 SLOTS 定时点，升序。不看 A 股节假日。"""
     start, end = start.astimezone(SH), end.astimezone(SH)
     out = []
     day = start.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -210,7 +212,7 @@ def expected_slots(start: datetime, end: datetime) -> list[datetime]:
 
 
 def _deadline(slot: datetime, grace: timedelta) -> datetime:
-    """定时点最晚该在何时上线：12:30 时段过宽限期；21:00 时段还有第二天早上的补跑，到补跑窗口结束才算漏。"""
+    """定时点最晚该在何时上线：中午时段过宽限期；晚上时段还有第二天早上的补跑，到补跑窗口结束才算漏。"""
     if (slot.hour, slot.minute) == SLOTS[-1]:
         (h, m) = MORNING[1]
         return (slot + timedelta(days=1)).replace(hour=h, minute=m)
@@ -287,7 +289,7 @@ def gate(event: str, now: datetime, prev_generated: str | None) -> tuple[bool, s
             return True, "读不到线上页面的生成时间，早上补跑"
         if prev >= evening:
             return False, f"昨晚已构建过（线上 {prev_generated}），早上不补跑"
-        return True, f"昨晚 {last:%m-%d} 21:00 时段没构建，早上补跑"
+        return True, f"昨晚 {last:%m-%d} {eh:02d}:{em:02d} 时段没构建，早上补跑"
     if now.weekday() >= 5:
         return False, "周末不跑"
     for (h1, m1), (h2, m2) in WINDOWS:

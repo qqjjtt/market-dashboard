@@ -223,6 +223,10 @@ FRED_MACRO_SERIES = ["CPIAUCSL", "PPIFIS", "PAYEMS", "UNRATE"]   # 美国宏观�
 FRED_RELEASES = {"us_cpi": 10, "us_ppi": 46, "us_nfp": 50, "us_unrate": 50}   # FRED release_id：CPI / PPI / Employment Situation
 MACRO_SPARK_MONTHS = 24
 MAX_CALLS_PER_MIN = 200
+# Tushare 全局闸门（tushare_gate.py）：本机所有进程的调用串行；上一个返回后随机等 3–5 秒再发下一个；
+# 任意 60 秒内最多 4 次，第 5 次等到下一分钟。降低同一分钟内同一 token 从多个 IP 发出请求的概率（Tushare 限 10 个 IP）
+TUSHARE_MAX_PER_MIN = 4
+TUSHARE_GAP_SECONDS = (3.0, 5.0)
 DISCLOSURE_MIN = 0.8
 SPARK_DAYS = 30
 API_MIN_INTERVAL = {"stk_mins": 61}  # 单接口两次调用的最小间隔（秒）；stk_mins 账号限额 1 次/分钟

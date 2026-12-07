@@ -198,8 +198,11 @@ class LimitDataStore:
             raise RuntimeError("离线模式不能访问 Tushare")
         if self._pro is None:
             import tushare as ts
+
+            from tushare_gate import gated
             token = os.environ.get("TUSHARE_TOKEN")
-            self._pro = ts.pro_api(token) if token else ts.pro_api()
+            # 所有接口调用都过本机共用的 Tushare 闸门（串行、间隔 3–5 秒、每分钟最多 4 次）
+            self._pro = gated(ts.pro_api(token) if token else ts.pro_api())
         return self._pro
 
     # ------------------------------------------------------------------ 交易日历

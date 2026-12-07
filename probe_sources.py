@@ -134,7 +134,9 @@ def _probe_min(kind, code, date):
 # ------------------------------------------------------------------ tushare 基准
 def tushare_baseline(date):
     import tushare as ts
-    pro = ts.pro_api(os.environ["TUSHARE_TOKEN"])
+
+    from tushare_gate import gated
+    pro = gated(ts.pro_api(os.environ["TUSHARE_TOKEN"]))
     if date is None:
         end = datetime.now().strftime("%Y%m%d")
         start = (datetime.now() - timedelta(days=15)).strftime("%Y%m%d")
