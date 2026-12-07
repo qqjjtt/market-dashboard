@@ -178,5 +178,23 @@
     "archived_at": "2026-12-03T23:23:50.309085+08:00",
     "sha256": "5f0dc21c11016ca37d30dc1047eba0b1392d27df8664dab0b4d36821fa62ca15",
     "snapshot": "archived"
+  },
+  {
+    "trade_date": "20261204",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-12-08T00:27:38.364913+08:00",
+    "sha256": "4c3b697e29d407858568ebe371e702de9d15a2fb5b116c96995ea49b5f602fc8",
+    "snapshot": "missing"
+  },
+  {
+    "trade_date": "20261207",
+    "bars": "archived",
+    "source": "tushare.daily",
+    "adjustment": "none",
+    "archived_at": "2026-12-08T00:28:38.343235+08:00",
+    "sha256": "7fbf8181ca42d5f56a796865482fc420784cbe54c4591b494a5b62d6f60fa264",
+    "snapshot": "missing"
   }
 ]
