@@ -11451,6 +11451,284 @@
 ]
 }
 ]
+},
+{
+"v": 1,
+"date": "20261204",
+"date_fmt": "2026-12-04",
+"date_md": "12/4",
+"up_count": 37,
+"multi_count": 10,
+"max_board": 3,
+"leaders": [
+{
+"ts_code": "603232.SH",
+"name": "格尔软件",
+"primary_concept": "量子科技",
+"sw_l2": "软件开发"
+},
+{
+"ts_code": "600198.SH",
+"name": "大唐电信",
+"primary_concept": "量子科技",
+"sw_l2": "通信设备"
+},
+{
+"ts_code": "000536.SZ",
+"name": "华映科技",
+"primary_concept": "华为概念",
+"sw_l2": "光学光电子"
+}
+],
+"concept": [
+{
+"name": "量子科技",
+"up": 11,
+"multi": 5,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603232.SH",
+"name": "格尔软件",
+"board": 3
+},
+{
+"ts_code": "600198.SH",
+"name": "大唐电信",
+"board": 3
+},
+{
+"ts_code": "002268.SZ",
+"name": "电科网安",
+"board": 2
+},
+{
+"ts_code": "000555.SZ",
+"name": "神州信息",
+"board": 2
+}
+]
+},
+{
+"name": "华为概念",
+"up": 5,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000536.SZ",
+"name": "华映科技",
+"board": 3
+}
+]
+},
+{
+"name": "化工",
+"up": 3,
+"multi": 3,
+"max": 2,
+"stocks": [
+{
+"ts_code": "001255.SZ",
+"name": "博菲电气",
+"board": 2
+},
+{
+"ts_code": "000545.SZ",
+"name": "金浦钛业",
+"board": 2
+},
+{
+"ts_code": "603169.SH",
+"name": "兰石重装",
+"board": 2
+}
+]
+},
+{
+"name": "实控人变更",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002226.SZ",
+"name": "江南化工",
+"board": 2
+}
+]
+},
+{
+"name": "芯片",
+"up": 4,
+"multi": 0,
+"max": 1,
+"stocks": []
+}
+],
+"sw": [
+{
+"name": "软件开发",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603232.SH",
+"name": "格尔软件",
+"board": 3
+}
+]
+},
+{
+"name": "光学光电子",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000536.SZ",
+"name": "华映科技",
+"board": 3
+}
+]
+},
+{
+"name": "通信设备",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600198.SH",
+"name": "大唐电信",
+"board": 3
+}
+]
+},
+{
+"name": "计算机设备",
+"up": 3,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002268.SZ",
+"name": "电科网安",
+"board": 2
+},
+{
+"ts_code": "688489.SH",
+"name": "三未信安",
+"board": 2
+}
+]
+},
+{
+"name": "IT服务",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000555.SZ",
+"name": "神州信息",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261207",
+"date_fmt": "2026-12-07",
+"date_md": "12/7",
+"up_count": 51,
+"multi_count": 10,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "000536.SZ",
+"name": "华映科技",
+"primary_concept": "",
+"sw_l2": "光学光电子"
+},
+{
+"ts_code": "603232.SH",
+"name": "格尔软件",
+"primary_concept": "",
+"sw_l2": "软件开发"
+}
+],
+"concept": [],
+"sw": [
+{
+"name": "光学光电子",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000536.SZ",
+"name": "华映科技",
+"board": 4
+}
+]
+},
+{
+"name": "软件开发",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603232.SH",
+"name": "格尔软件",
+"board": 4
+}
+]
+},
+{
+"name": "IT服务",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000555.SZ",
+"name": "神州信息",
+"board": 3
+}
+]
+},
+{
+"name": "计算机设备",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002268.SZ",
+"name": "电科网安",
+"board": 3
+}
+]
+},
+{
+"name": "塑料",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "001255.SZ",
+"name": "博菲电气",
+"board": 3
+}
+]
+}
+]
 }
 ]
 }
