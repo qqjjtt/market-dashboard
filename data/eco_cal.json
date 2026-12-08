@@ -2594,6 +2594,18 @@
 "fore": null
 },
 {
+"date": "20261217",
+"time": "21:30",
+"region": "us",
+"item": "us_claims",
+"label": "初请失业金人数",
+"period": null,
+"major": false,
+"value": null,
+"pre": null,
+"fore": null
+},
+{
 "date": "20261221",
 "time": "09:00",
 "region": "cn",

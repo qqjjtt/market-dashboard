@@ -11651,17 +11651,103 @@
 {
 "ts_code": "000536.SZ",
 "name": "华映科技",
-"primary_concept": "",
+"primary_concept": "华为概念",
 "sw_l2": "光学光电子"
 },
 {
 "ts_code": "603232.SH",
 "name": "格尔软件",
-"primary_concept": "",
+"primary_concept": "量子科技",
 "sw_l2": "软件开发"
 }
 ],
-"concept": [],
+"concept": [
+{
+"name": "量子科技",
+"up": 6,
+"multi": 5,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603232.SH",
+"name": "格尔软件",
+"board": 4
+},
+{
+"ts_code": "000555.SZ",
+"name": "神州信息",
+"board": 3
+},
+{
+"ts_code": "002268.SZ",
+"name": "电科网安",
+"board": 3
+},
+{
+"ts_code": "603038.SH",
+"name": "华立股份",
+"board": 2
+}
+]
+},
+{
+"name": "华为概念",
+"up": 3,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000536.SZ",
+"name": "华映科技",
+"board": 4
+},
+{
+"ts_code": "002855.SZ",
+"name": "捷荣技术",
+"board": 2
+}
+]
+},
+{
+"name": "化工",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "001255.SZ",
+"name": "博菲电气",
+"board": 3
+}
+]
+},
+{
+"name": "酿酒",
+"up": 4,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603919.SH",
+"name": "金徽酒",
+"board": 2
+}
+]
+},
+{
+"name": "并购重组",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603838.SH",
+"name": "四通股份",
+"board": 2
+}
+]
+}
+],
 "sw": [
 {
 "name": "光学光电子",
