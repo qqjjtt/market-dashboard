@@ -2385,7 +2385,7 @@
 "label": "CPI 月率 · 十一月",
 "period": "十一月",
 "major": false,
-"value": null,
+"value": "-0.2%",
 "pre": "0.0%",
 "fore": "-0.2%"
 },
@@ -2397,7 +2397,7 @@
 "label": "CPI 年率 · 十一月",
 "period": "十一月",
 "major": true,
-"value": null,
+"value": "0.6%",
 "pre": "0.7%",
 "fore": "0.6%"
 },
@@ -2409,7 +2409,7 @@
 "label": "PPI 年率 · 十一月",
 "period": "十一月",
 "major": true,
-"value": null,
+"value": "5.3%",
 "pre": "5.7%",
 "fore": "5.2%"
 },
