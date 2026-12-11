@@ -11986,6 +11986,364 @@
 ]
 }
 ]
+},
+{
+"v": 1,
+"date": "20261209",
+"date_fmt": "2026-12-09",
+"date_md": "12/9",
+"up_count": 53,
+"multi_count": 15,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "002268.SZ",
+"name": "电科网安",
+"primary_concept": "数字经济",
+"sw_l2": "计算机设备"
+}
+],
+"concept": [
+{
+"name": "数字经济",
+"up": 12,
+"multi": 2,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002268.SZ",
+"name": "电科网安",
+"board": 5
+},
+{
+"ts_code": "000521.SZ",
+"name": "长虹美菱",
+"board": 4
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 14,
+"multi": 4,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603040.SH",
+"name": "新坐标",
+"board": 3
+},
+{
+"ts_code": "002456.SZ",
+"name": "欧菲光",
+"board": 2
+},
+{
+"ts_code": "002164.SZ",
+"name": "宁波东力",
+"board": 2
+},
+{
+"ts_code": "600173.SH",
+"name": "卧龙新能",
+"board": 2
+}
+]
+},
+{
+"name": "旅游",
+"up": 4,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000721.SZ",
+"name": "西安饮食",
+"board": 3
+}
+]
+},
+{
+"name": "酿酒",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "601579.SH",
+"name": "会稽山",
+"board": 3
+}
+]
+},
+{
+"name": "芯片",
+"up": 8,
+"multi": 3,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002338.SZ",
+"name": "奥普光电",
+"board": 2
+},
+{
+"ts_code": "603316.SH",
+"name": "诚邦股份",
+"board": 2
+},
+{
+"ts_code": "603360.SH",
+"name": "百傲化学",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "计算机设备",
+"up": 3,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "002268.SZ",
+"name": "电科网安",
+"board": 5
+}
+]
+},
+{
+"name": "白色家电",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000521.SZ",
+"name": "长虹美菱",
+"board": 4
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 4,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603040.SH",
+"name": "新坐标",
+"board": 3
+}
+]
+},
+{
+"name": "酒店餐饮",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000721.SZ",
+"name": "西安饮食",
+"board": 3
+}
+]
+},
+{
+"name": "非白酒",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "601579.SH",
+"name": "会稽山",
+"board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261210",
+"date_fmt": "2026-12-10",
+"date_md": "12/10",
+"up_count": 59,
+"multi_count": 13,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "000721.SZ",
+"name": "西安饮食",
+"primary_concept": "旅游",
+"sw_l2": "酒店餐饮"
+},
+{
+"ts_code": "601579.SH",
+"name": "会稽山",
+"primary_concept": "酿酒",
+"sw_l2": "非白酒"
+}
+],
+"concept": [
+{
+"name": "旅游",
+"up": 7,
+"multi": 3,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000721.SZ",
+"name": "西安饮食",
+"board": 4
+},
+{
+"ts_code": "000888.SZ",
+"name": "峨眉山Ａ",
+"board": 2
+},
+{
+"ts_code": "600749.SH",
+"name": "西藏旅游",
+"board": 2
+}
+]
+},
+{
+"name": "酿酒",
+"up": 4,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "601579.SH",
+"name": "会稽山",
+"board": 4
+}
+]
+},
+{
+"name": "芯片",
+"up": 10,
+"multi": 3,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603316.SH",
+"name": "诚邦股份",
+"board": 3
+},
+{
+"ts_code": "603360.SH",
+"name": "百傲化学",
+"board": 3
+},
+{
+"ts_code": "603203.SH",
+"name": "快克智能",
+"board": 2
+}
+]
+},
+{
+"name": "虚拟人",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002467.SZ",
+"name": "二六三",
+"board": 3
+}
+]
+},
+{
+"name": "资产管理",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002786.SZ",
+"name": "银宝山新",
+"board": 3
+}
+]
+}
+],
+"sw": [
+{
+"name": "酒店餐饮",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000721.SZ",
+"name": "西安饮食",
+"board": 4
+}
+]
+},
+{
+"name": "非白酒",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "601579.SH",
+"name": "会稽山",
+"board": 4
+}
+]
+},
+{
+"name": "通信服务",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002467.SZ",
+"name": "二六三",
+"board": 3
+}
+]
+},
+{
+"name": "半导体",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603316.SH",
+"name": "诚邦股份",
+"board": 3
+}
+]
+},
+{
+"name": "专用设备",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002786.SZ",
+"name": "银宝山新",
+"board": 3
+}
+]
+}
+]
 }
 ]
 }

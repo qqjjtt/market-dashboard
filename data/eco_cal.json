@@ -2421,7 +2421,7 @@
 "label": "FOMC 利率决议",
 "period": null,
 "major": true,
-"value": null,
+"value": "4.25%",
 "pre": "4.00%",
 "fore": "4.25%"
 },
@@ -2457,9 +2457,9 @@
 "label": "初请失业金人数",
 "period": null,
 "major": false,
-"value": null,
+"value": "193K",
 "pre": "181K",
-"fore": "193K"
+"fore": "192K"
 },
 {
 "date": "20261210",
@@ -2469,7 +2469,7 @@
 "label": "核心 CPI 月率 · 十一月",
 "period": "十一月",
 "major": false,
-"value": null,
+"value": "0.2%",
 "pre": "0.3%",
 "fore": "0.2%"
 },
@@ -2481,7 +2481,7 @@
 "label": "核心 CPI 年率 · 十一月",
 "period": "十一月",
 "major": false,
-"value": null,
+"value": "2.9%",
 "pre": "2.6%",
 "fore": "2.9%"
 },
@@ -2493,7 +2493,7 @@
 "label": "CPI 月率 · 十一月",
 "period": "十一月",
 "major": false,
-"value": null,
+"value": "-0.1%",
 "pre": "0.4%",
 "fore": "-0.1%"
 },
@@ -2505,7 +2505,7 @@
 "label": "CPI 年率 · 十一月",
 "period": "十一月",
 "major": true,
-"value": null,
+"value": "3.7%",
 "pre": "3.7%",
 "fore": "3.7%"
 },
@@ -2602,7 +2602,7 @@
 "period": null,
 "major": false,
 "value": null,
-"pre": null,
+"pre": "193K",
 "fore": null
 },
 {
@@ -2639,6 +2639,30 @@
 "major": false,
 "value": null,
 "pre": "3.8%",
+"fore": null
+},
+{
+"date": "20261231",
+"time": "09:30",
+"region": "cn",
+"item": "cn_pmi_mfg",
+"label": "官方制造业 PMI · 十二月",
+"period": "十二月",
+"major": false,
+"value": null,
+"pre": "49.4",
+"fore": null
+},
+{
+"date": "20261231",
+"time": "09:30",
+"region": "cn",
+"item": "cn_pmi_non",
+"label": "官方非制造业 PMI · 十二月",
+"period": "十二月",
+"major": false,
+"value": null,
+"pre": "49.7",
 "fore": null
 },
 {
