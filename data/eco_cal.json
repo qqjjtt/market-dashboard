@@ -2510,40 +2510,40 @@
 "fore": "3.7%"
 },
 {
-"date": "20261212",
+"date": "20261214",
 "time": "16:00",
 "region": "cn",
 "item": "cn_loans",
 "label": "新增人民币贷款 · 十一月",
 "period": "十一月",
 "major": true,
-"value": null,
+"value": "220.0B",
 "pre": "-100.0B",
-"fore": null
+"fore": "220.0B"
 },
 {
-"date": "20261212",
+"date": "20261214",
 "time": "16:00",
 "region": "cn",
 "item": "cn_m2",
 "label": "M2 年率 · 十一月",
 "period": "十一月",
 "major": true,
-"value": null,
+"value": "7.1%",
 "pre": "7.1%",
-"fore": null
+"fore": "7.1%"
 },
 {
-"date": "20261212",
+"date": "20261214",
 "time": "16:00",
 "region": "cn",
 "item": "cn_tsf",
 "label": "社会融资规模 · 十一月",
 "period": "十一月",
 "major": true,
-"value": null,
+"value": "1,600.0B",
 "pre": "1,150.0B",
-"fore": null
+"fore": "1,925.0B"
 },
 {
 "date": "20261215",
@@ -2555,7 +2555,7 @@
 "major": false,
 "value": null,
 "pre": "4.8%",
-"fore": null
+"fore": "4.9%"
 },
 {
 "date": "20261215",
@@ -2567,7 +2567,7 @@
 "major": false,
 "value": null,
 "pre": "0.4%",
-"fore": null
+"fore": "0.8%"
 },
 {
 "date": "20261215",
@@ -2579,7 +2579,7 @@
 "major": false,
 "value": null,
 "pre": "0.3%",
-"fore": null
+"fore": "-0.2%"
 },
 {
 "date": "20261215",
@@ -2591,7 +2591,7 @@
 "major": true,
 "value": null,
 "pre": "6.5%",
-"fore": null
+"fore": "5.9%"
 },
 {
 "date": "20261217",
@@ -2603,18 +2603,18 @@
 "major": false,
 "value": null,
 "pre": "193K",
-"fore": null
+"fore": "195K"
 },
 {
 "date": "20261221",
-"time": "09:00",
+"time": "09:15",
 "region": "cn",
 "item": "cn_lpr",
-"label": "LPR · 十二月",
-"period": "十二月",
+"label": "LPR",
+"period": null,
 "major": true,
 "value": null,
-"pre": "3.50%",
+"pre": "3.00%",
 "fore": null
 },
 {
@@ -2639,6 +2639,18 @@
 "major": false,
 "value": null,
 "pre": "3.8%",
+"fore": null
+},
+{
+"date": "20261224",
+"time": "21:30",
+"region": "us",
+"item": "us_claims",
+"label": "初请失业金人数",
+"period": null,
+"major": false,
+"value": null,
+"pre": null,
 "fore": null
 },
 {

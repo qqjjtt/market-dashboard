@@ -12344,6 +12344,282 @@
 ]
 }
 ]
+},
+{
+"v": 1,
+"date": "20261211",
+"date_fmt": "2026-12-11",
+"date_md": "12/11",
+"up_count": 57,
+"multi_count": 15,
+"max_board": 5,
+"leaders": [
+{
+"ts_code": "000721.SZ",
+"name": "西安饮食",
+"primary_concept": "旅游",
+"sw_l2": "酒店餐饮"
+}
+],
+"concept": [
+{
+"name": "旅游",
+"up": 4,
+"multi": 3,
+"max": 5,
+"stocks": [
+{
+"ts_code": "000721.SZ",
+"name": "西安饮食",
+"board": 5
+},
+{
+"ts_code": "000888.SZ",
+"name": "峨眉山Ａ",
+"board": 3
+},
+{
+"ts_code": "000978.SZ",
+"name": "桂林旅游",
+"board": 2
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 6,
+"multi": 3,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603370.SH",
+"name": "华新精科",
+"board": 3
+},
+{
+"ts_code": "000030.SZ",
+"name": "富奥股份",
+"board": 2
+},
+{
+"ts_code": "603166.SH",
+"name": "福达股份",
+"board": 2
+}
+]
+},
+{
+"name": "量子科技",
+"up": 3,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002017.SZ",
+"name": "东信和平",
+"board": 3
+},
+{
+"ts_code": "600658.SH",
+"name": "电子城",
+"board": 2
+}
+]
+},
+{
+"name": "DeepSeek",
+"up": 6,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600797.SH",
+"name": "浙大网新",
+"board": 2
+}
+]
+},
+{
+"name": "农业",
+"up": 5,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002696.SZ",
+"name": "百洋股份",
+"board": 2
+}
+]
+}
+],
+"sw": [
+{
+"name": "酒店餐饮",
+"up": 1,
+"multi": 1,
+"max": 5,
+"stocks": [
+{
+"ts_code": "000721.SZ",
+"name": "西安饮食",
+"board": 5
+}
+]
+},
+{
+"name": "旅游及景区",
+"up": 3,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000888.SZ",
+"name": "峨眉山Ａ",
+"board": 3
+},
+{
+"ts_code": "000978.SZ",
+"name": "桂林旅游",
+"board": 2
+}
+]
+},
+{
+"name": "电机",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603370.SH",
+"name": "华新精科",
+"board": 3
+}
+]
+},
+{
+"name": "通信设备",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002017.SZ",
+"name": "东信和平",
+"board": 3
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 2,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000030.SZ",
+"name": "富奥股份",
+"board": 2
+},
+{
+"ts_code": "603166.SH",
+"name": "福达股份",
+"board": 2
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261214",
+"date_fmt": "2026-12-14",
+"date_md": "12/14",
+"up_count": 50,
+"multi_count": 15,
+"max_board": 6,
+"leaders": [
+{
+"ts_code": "000721.SZ",
+"name": "西安饮食",
+"primary_concept": "",
+"sw_l2": "酒店餐饮"
+}
+],
+"concept": [],
+"sw": [
+{
+"name": "酒店餐饮",
+"up": 1,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "000721.SZ",
+"name": "西安饮食",
+"board": 6
+}
+]
+},
+{
+"name": "电机",
+"up": 1,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603370.SH",
+"name": "华新精科",
+"board": 4
+}
+]
+},
+{
+"name": "IT服务",
+"up": 2,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600797.SH",
+"name": "浙大网新",
+"board": 3
+},
+{
+"ts_code": "000409.SZ",
+"name": "云鼎科技",
+"board": 2
+}
+]
+},
+{
+"name": "电网设备",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603191.SH",
+"name": "望变电气",
+"board": 3
+}
+]
+},
+{
+"name": "饮料乳品",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "605179.SH",
+"name": "一鸣食品",
+"board": 3
+}
+]
+}
+]
 }
 ]
 }
