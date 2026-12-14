@@ -23,7 +23,7 @@ import urllib.request
 import healthcheck as hc
 
 LABEL = "data-health"
-SITE = "https://qqjjtt.github.io/market-dashboard/"
+SITE = os.environ.get("PUBLIC_URL") or "https://qqjjtt.github.io/market-dashboard/"   # 服务器自己提供网页时由 PUBLIC_URL 指定
 ICON = {"fail": "❌", "warn": "⚠️", "ok": "✅"}
 SIG_RE = re.compile(r"<!-- sig:([0-9a-f]+) -->")
 

@@ -32,6 +32,10 @@ pick_pip_index() {
 
 say "系统依赖与时区"
 command -v apt-get >/dev/null || { echo "这个脚本只支持 Ubuntu / Debian" >&2; exit 1; }
+# Ubuntu 的 needrestart 在 apt 装完软件后会重启「用了旧库」的服务，正在跑的构建会被打断：把它排除掉
+if [ -d /etc/needrestart/conf.d ]; then
+    echo '$nrconf{override_rc}{qr(^market-dashboard)} = 0;' | sudo tee /etc/needrestart/conf.d/market-dashboard.conf >/dev/null
+fi
 sudo apt-get update -q
 sudo apt-get install -y -q git python3 python3-venv python3-pip
 sudo timedatectl set-timezone Asia/Shanghai

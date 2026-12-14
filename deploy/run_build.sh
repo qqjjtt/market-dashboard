@@ -5,7 +5,9 @@
 #
 # 需要的环境变量（/etc/market-dashboard.env，见 deploy/setup.sh）：
 #   TUSHARE_TOKEN、FRED_API_KEY、GH_TOKEN（推送数据和 gh-pages、开告警 issue）、GITHUB_REPOSITORY、GITHUB_REPOSITORY_OWNER
-#   可选：SERVERCHAN_KEY、SITE_URL、ALERT_RUN_URL
+#   可选：SERVERCHAN_KEY、SITE_URL、ALERT_RUN_URL、PUBLIC_URL
+#   WEB_DIR：设了就发布到本机网页目录（nginx，见 deploy/setup_web.sh），这时 GitHub 推送失败不影响页面更新
+#   PUBLISH_GH_PAGES=0：不再推 gh-pages
 # 演练：DRY_RUN=1 用演示数据构建，不调 Tushare、不做上线核对（推送照常，请把 origin 指到测试仓库）
 set -uo pipefail
 
@@ -46,6 +48,12 @@ finish() {
 }
 trap finish EXIT
 
+# 有本机网页时，GitHub 连不上不算失败：提交留在本地，下一次构建会一起推上去
+push_failed() {
+    if [ -n "${WEB_DIR:-}" ]; then echo "推送 GitHub 失败，存档已提交在本机，下次构建再推"; return 0; fi
+    exit 1
+}
+
 # 数据存档提交到 main：先 rebase 上远端（本机外也可能有人推代码），再推送；网络失败时重试
 commit_push() {
     local msg=$1
@@ -79,7 +87,7 @@ if [ "$DRY_RUN" != 1 ]; then
     step "持久保存已收盘的行情"
     "$PY" market_archive.py --snapshot-dir history || exit 1
     git add db/bars/tushare
-    commit_push "data: 补齐已收盘的行情存档" || exit 1
+    commit_push "data: 补齐已收盘的行情存档" || push_failed
 fi
 
 step "生成页面（Tushare 每分钟最多 4 次，约 80 分钟）"
@@ -115,11 +123,17 @@ if [ "$DRY_RUN" != 1 ]; then
     git add history
     for p in data/eco_cal.json db; do if [ -e "$p" ]; then git add "$p"; fi; done
     names=$(git diff --cached --name-only | xargs -n1 basename 2>/dev/null | sed 's/\.json$//' | paste -sd ' ' -)
-    commit_push "data: 存档 $names" || exit 1
+    commit_push "data: 存档 $names" || push_failed
 fi
 
-step "发布到 gh-pages"
-bash deploy/publish_pages.sh site || exit 1
+if [ -n "${WEB_DIR:-}" ]; then
+    step "发布到本机网页"
+    bash deploy/publish_local.sh site || exit 1
+fi
+if [ "${PUBLISH_GH_PAGES:-1}" != 0 ]; then
+    step "发布到 gh-pages"
+    bash deploy/publish_pages.sh site || push_failed
+fi
 job_status=success
 
 if [ "$DRY_RUN" != 1 ]; then

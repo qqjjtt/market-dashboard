@@ -52,6 +52,14 @@ def test_server_deploy_files():
     lib = (root / "lib.sh").read_text(encoding="utf-8")
     assert "GIT_HTTP_LOW_SPEED_TIME" in lib and "retry()" in lib
     assert "retry pull_rebase" in run and "retry push_main" in run and "retry .venv/bin/pip install" in run
+    # 服务器自己提供网页：先发布到本机，GitHub 推送失败不影响页面
+    assert run.index("deploy/publish_local.sh site") < run.index("deploy/publish_pages.sh site") < run.index("--verify-live")
+    assert "|| push_failed" in run
+    conf = (root / "nginx" / "market-dashboard.conf").read_text(encoding="utf-8")
+    assert "auth_basic_user_file" in conf and "allow 127.0.0.1;" in conf and "satisfy any;" in conf
+    assert "needrestart" in (root / "setup.sh").read_text(encoding="utf-8")   # apt 装软件时别打断正在跑的构建
+    local = (root / "publish_local.sh").read_text(encoding="utf-8")
+    assert 'mv -T "$web/current.tmp" "$web/current"' in local
     setup = (root / "setup.sh").read_text(encoding="utf-8")
     assert "mirrors.cloud.tencent.com" in setup and "mirrors.aliyun.com" in setup and "PIP_INDEX_URL=$PIP_INDEX_URL" in setup
 
