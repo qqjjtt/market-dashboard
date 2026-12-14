@@ -316,8 +316,12 @@ def test_run_check_internal_error_still_writes_outputs(tmp_path, monkeypatch):
 def test_run_check_missing_file_still_zero(tmp_path, monkeypatch):
     out = tmp_path / "out.txt"
     monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    summ = tmp_path / "sum.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summ))
     assert hc.run_check(str(tmp_path / "nope.html"), None) == 0
     assert "status=fail" in out.read_text(encoding="utf-8")
+    text = summ.read_text(encoding="utf-8")
+    assert "没有生成页面" in text and "FileNotFoundError" not in text
 
 
 def test_verify_live_empty_expect_fails_fast():

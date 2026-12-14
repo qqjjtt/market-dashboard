@@ -1,6 +1,7 @@
 """按交易日补齐 TuShare 不复权日线。成交量为手，成交额为千元。"""
 import argparse
 import gzip
+import sys
 import hashlib
 import json
 from datetime import datetime, timedelta
@@ -12,7 +13,7 @@ import pandas as pd
 
 from healthcheck import extract_payload
 from atomic_files import write_bytes, write_text
-from sources import TushareSource
+from sources import IPLimited, SourceError, TushareSource
 
 
 class ArchiveSource(TushareSource):
@@ -79,7 +80,13 @@ if __name__ == "__main__":
     start = datetime.strptime(first, "%Y%m%d").date() if first else end - timedelta(days=9)
     if not start <= end <= cutoff:
         parser.error("日期范围无效或尚未收盘")
-    days = archive_range(ArchiveSource.from_env(), args.dir, start.strftime("%Y%m%d"), args.end)
+    try:
+        days = archive_range(ArchiveSource.from_env(), args.dir, start.strftime("%Y%m%d"), args.end)
+    except IPLimited as e:
+        # sources.py 已打印原因和 tushare-ip-limit 注解；这里只给一句话，不甩 Traceback
+        sys.exit(f"行情存档中止：{e}。名额空出来后下一次定时构建会再试")
+    except SourceError as e:
+        sys.exit(f"行情存档中止：{e}")
     if args.snapshot_dir:
         manifest = args.dir / "coverage.json"
         records = {row["trade_date"]: row for row in json.loads(manifest.read_text())} if manifest.exists() else {}

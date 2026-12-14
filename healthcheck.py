@@ -333,6 +333,11 @@ def run_check(html_path: str, live_url: str | None, now: datetime | None = None,
     """体检；任何异常都只记一项 fail 并照常写输出，永远返回 0（不拦发布）。"""
     fetch = fetch or _fetch_url
     generated_at, results, warnings, missed = "", [], [], []
+    if not os.path.isfile(html_path):
+        # 前面的步骤（取数、生成页面）失败时页面根本不存在：直接说清楚，不报看不懂的 FileNotFoundError
+        _emit([_res("fail", "页面生成", f"没有找到 {html_path}：这次构建没有生成页面，"
+                                       "通常是前面的取数步骤失败了（例如 Tushare 拒绝了 IP），详见运行记录")], [], [], "")
+        return 0
     try:
         with open(html_path, encoding="utf-8") as f:
             payload = extract_payload(f.read())
