@@ -1,0 +1,11 @@
+[Unit]
+Description=市场看板定时构建：工作日北京时间 11:35、20:00
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 11:35:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 20:00:00 Asia/Shanghai
+# 服务器关机或重启错过了时间，开机后补跑一次
+Persistent=true
+
+[Install]
+WantedBy=timers.target

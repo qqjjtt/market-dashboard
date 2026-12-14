@@ -1,0 +1,14 @@
+[Unit]
+Description=市场看板构建（取数、生成页面、发布到 GitHub Pages）
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=@USER@
+WorkingDirectory=@DIR@
+EnvironmentFile=/etc/market-dashboard.env
+ExecStart=@DIR@/deploy/run_build.sh
+# Tushare 每分钟最多 4 次，一次构建约 80 分钟
+TimeoutStartSec=150min
+Nice=10

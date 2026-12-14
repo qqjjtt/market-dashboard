@@ -1,21 +1,8 @@
 name: build
 
 on:
-  schedule:
-    # 构建时刻：每个工作日北京时间 11:35 和 20:00（healthcheck.SLOTS）。Tushare 限速后一次构建约 80 分钟，
-    # 页面大致在 13:00、21:30 前后上线。GitHub 定时对本仓库实测常晚几个小时、也常整条丢掉（12-14 白天 13 条只到了 1 条），
-    # 所以每半小时触发一次，由 gate job 判断：最近一个定时点之后线上还没构建过才构建，其余几秒内跳过。
-    # UTC 周一至周五全天 = 北京时间周一 08:00 至周六 08:00，周五晚上的定时点周六早上也能补上
-    - cron: "7,37 * * * 1-5"
-  push:
-    branches: [main]
-    # 只改存档、日历存档、文档时不必重建。github-actions 用 GITHUB_TOKEN 推的存档提交按 GitHub 规则不会再触发构建，不会循环
-    paths-ignore:
-      - "history/**"
-      - "data/eco_cal.json"
-      - "db/**"  # 历史数据库的存档提交同样不重建
-      - "docs/**"
-      - "**.md"
+  # 定时构建已搬到自己的服务器（deploy/run_build.sh，systemd 定时器工作日 11:35、20:00）：IP 固定，Tushare 只占一个名额，
+  # 定时也准。这里只留手动触发，服务器出问题时在 Actions 页 Run workflow 应急；同样发布到 gh-pages 分支。
   workflow_dispatch:
 
 permissions:
@@ -135,27 +122,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}  # 可选：配置后同时推送到微信（Server酱）
         run: python alert.py --html site/index.html --job-status "${{ job.status }}" --live-url https://qqjjtt.github.io/market-dashboard/
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+      - name: 发布到 gh-pages  # Pages 来源是 gh-pages 分支；和服务器用同一个发布脚本
+        run: bash deploy/publish_pages.sh site
 
   verify:
-    needs: [build, deploy]
-    if: ${{ !cancelled() && needs.build.result == 'success' }}  # deploy 失败时也要跑：线上不会更新，核对失败让运行标红
+    needs: [build]
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:

@@ -169,7 +169,8 @@ def main(argv=None) -> int:
             print("没有 GITHUB_REPOSITORY / GH_TOKEN，只打印：", json.dumps(problems, ensure_ascii=False))
             return 0
         server = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
-        run_url = f"{server}/{repo}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
+        # 在自己的服务器上跑时没有 Actions 运行记录，由 ALERT_RUN_URL 指定链接（如 gh-pages 的提交记录）
+        run_url = os.environ.get("ALERT_RUN_URL") or f"{server}/{repo}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
         generated_at = None
         if a.html and os.path.isfile(a.html):
             with open(a.html, encoding="utf-8") as f:
