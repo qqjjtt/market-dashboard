@@ -36,8 +36,8 @@ command -v apt-get >/dev/null || { echo "这个脚本只支持 Ubuntu / Debian" 
 if [ -d /etc/needrestart/conf.d ]; then
     echo '$nrconf{override_rc}{qr(^market-dashboard)} = 0;' | sudo tee /etc/needrestart/conf.d/market-dashboard.conf >/dev/null
 fi
-sudo apt-get update -q
-sudo apt-get install -y -q git python3 python3-venv python3-pip
+sudo apt-get -o DPkg::Lock::Timeout=900 update -q
+sudo apt-get -o DPkg::Lock::Timeout=900 install -y -q git python3 python3-venv python3-pip
 sudo timedatectl set-timezone Asia/Shanghai
 python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' || { echo "需要 Python 3.11 以上（建议 Ubuntu 24.04）" >&2; exit 1; }
 

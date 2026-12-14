@@ -18,7 +18,7 @@ say() { echo; echo "== $*"; }
 sudo test -f "$ENV_FILE" || { echo "先运行 deploy/setup.sh" >&2; exit 1; }
 
 say "nginx"
-sudo apt-get install -y -q nginx apache2-utils >/dev/null
+sudo apt-get -o DPkg::Lock::Timeout=900 install -y -q nginx apache2-utils >/dev/null   # 新机器开机后自动更新常占着 apt 锁，等它
 sudo mkdir -p "$WEB_DIR/releases"
 sudo chown -R "$RUN_USER": "$WEB_DIR"
 [ -e "$WEB_DIR/current" ] || { mkdir -p "$WEB_DIR/releases/empty"; echo "<p>还没有构建过</p>" > "$WEB_DIR/releases/empty/index.html"; ln -sfn releases/empty "$WEB_DIR/current"; }

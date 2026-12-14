@@ -12,6 +12,7 @@ stamp=$(TZ=Asia/Shanghai date '+%Y%m%d-%H%M%S')
 release="$web/releases/$stamp"
 mkdir -p "$web/releases"
 cp -a "$site"/. "$release"/
+chmod -R a+rX "$release"   # 构建写文件用的是 600 权限，nginx（www-data）读不到
 ln -sfn "releases/$stamp" "$web/current.tmp"
 mv -T "$web/current.tmp" "$web/current"
 
