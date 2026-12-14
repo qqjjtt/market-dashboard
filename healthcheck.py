@@ -25,12 +25,9 @@ SH = ZoneInfo("Asia/Shanghai")
 # 北京时间的两个定时点（构建开始时刻）。Tushare 闸门限速后（每分钟最多 4 次、间隔 3–5 秒）一次构建约 1 小时，
 # 所以比原来的 12:30、21:00 提前约 1 小时开始，页面大致在 12:30、21:00 前后上线
 SLOTS = ((11, 35), (20, 0))
-# 每个时段允许构建的窗口（北京时间，含两端）。GitHub 定时会晚到几小时，所以 workflow 里多放几条 cron，
-# 落进窗口的第一条构建，其余的由闸门跳过。窗口比定时点早 10 分钟开：按时到达的 cron（11:33、19:58）
-# 常常比定时点早一两分钟，之前窗口从 11:35、20:00 才开，按时那条全被跳过。晚上窗口放到 23:30，接住晚到的那几条
-WINDOWS = (((11, 25), (14, 0)), ((19, 50), (23, 30)))
-# 早上补跑窗口（周二至周六）：前一个工作日晚上时段没构建成（GitHub 定时晚到、落在窗口外被跳过）时，
-# 7 点前后补跑一次，页面仍是前一交易日收盘后的数据；晚上已构建过就跳过
+# 定时点前多久就算到点：按时到达的 cron（11:33、19:58）常比定时点早一两分钟
+LEAD = timedelta(minutes=10)
+# 晚上时段最晚在第二天这个时刻前上线，过了才算漏跑（见 _deadline）
 MORNING = ((7, 0), (9, 0))
 CN_CARDS = ("cn_cpi", "cn_ppi")
 US_CARDS = ("us_cpi", "us_ppi", "us_nfp", "us_unrate")
@@ -273,38 +270,30 @@ def live_check(url: str, now: datetime | None = None, fetch=None) -> list[dict]:
     return []
 
 
+def latest_due_slot(now: datetime) -> datetime:
+    """now 时已经到点（含提前 LEAD）的最近一个定时点。"""
+    now = now.astimezone(SH)
+    slots = expected_slots(now - timedelta(days=8), now + LEAD)
+    return slots[-1]
+
+
 def gate(event: str, now: datetime, prev_generated: str | None) -> tuple[bool, str]:
-    """定时运行要不要构建：(是否构建, 原因)。推送、手动触发一律构建。"""
+    """定时运行要不要构建：(是否构建, 原因)。推送、手动触发一律构建。
+
+    不看触发落在几点：GitHub 定时常晚几个小时、也常整条丢掉，按固定窗口放行会把晚到的全跳过。
+    改成只看线上页面落后没有：最近一个已到点的定时点之后线上还没构建过，就构建；否则跳过。
+    同一时刻只跑一个构建（workflow 级 concurrency），排队的那次开始时线上已更新，会被这里跳过，不会重复构建。"""
     if event != "schedule":
         return True, f"{event} 触发，直接构建"
     now = now.astimezone(SH)
-    (mh1, mm1), (mh2, mm2) = MORNING
-    if 1 <= now.weekday() <= 5 and now.replace(hour=mh1, minute=mm1, second=0, microsecond=0) <= now \
-            <= now.replace(hour=mh2, minute=mm2, second=59, microsecond=0):
-        last = now - timedelta(days=1)                      # 前一个工作日（周二至周六的前一天都是工作日）
-        (eh, em), _ = WINDOWS[-1]
-        evening = last.replace(hour=eh, minute=em, second=0, microsecond=0)
-        try:
-            prev = datetime.strptime(prev_generated or "", "%Y-%m-%d %H:%M").replace(tzinfo=SH)
-        except ValueError:
-            return True, "读不到线上页面的生成时间，早上补跑"
-        if prev >= evening:
-            return False, f"昨晚已构建过（线上 {prev_generated}），早上不补跑"
-        return True, f"昨晚 {last:%m-%d} {eh:02d}:{em:02d} 时段没构建，早上补跑"
-    if now.weekday() >= 5:
-        return False, "周末不跑"
-    for (h1, m1), (h2, m2) in WINDOWS:
-        start = now.replace(hour=h1, minute=m1, second=0, microsecond=0)
-        end = now.replace(hour=h2, minute=m2, second=59, microsecond=0)
-        if start <= now <= end:
-            try:
-                prev = datetime.strptime(prev_generated or "", "%Y-%m-%d %H:%M").replace(tzinfo=SH)
-            except ValueError:
-                return True, "读不到线上页面的生成时间，照常构建"
-            if prev >= start:
-                return False, f"本时段已构建过（线上 {prev_generated}）"
-            return True, f"落在 {h1:02d}:{m1:02d}–{h2:02d}:{m2:02d} 窗口内，构建"
-    return False, f"{now:%H:%M} 不在任何时段窗口内"
+    due = latest_due_slot(now)
+    try:
+        prev = datetime.strptime(prev_generated or "", "%Y-%m-%d %H:%M").replace(tzinfo=SH)
+    except ValueError:
+        return True, "读不到线上页面的生成时间，照常构建"
+    if prev >= due - LEAD:
+        return False, f"线上已是最新（{prev_generated}，最近定时点 {due:%m-%d %H:%M}）"
+    return True, f"{due:%m-%d %H:%M} 定时点之后还没构建过（线上 {prev_generated}），构建"
 
 
 def run_gate(url: str, event: str, now: datetime | None = None, fetch=None) -> int:

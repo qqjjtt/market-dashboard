@@ -2,6 +2,7 @@ name: retry
 
 # 构建失败自动重跑一次：build 运行第一次尝试失败、且失败的是 build 这一步（取数 / 生成页面）时，
 # 重跑失败的 job（换一台机器）。只重跑一次（第二次尝试再失败就不管了，交给告警 issue）。
+# Tushare 拒绝 IP（IP 数超限）失败的不重跑：换一台机器就多占一个 IP，只会更糟（sources.py 会留下 tushare-ip-limit 注解）。
 on:
   workflow_run:
     workflows: [build]
@@ -9,6 +10,7 @@ on:
 
 permissions:
   actions: write
+  checks: read  # 读 build job 的注解，判断是不是 Tushare 拒绝 IP
 
 jobs:
   retry:
@@ -25,6 +27,11 @@ jobs:
           build=$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs" --jq '.jobs[] | select(.name == "build") | .conclusion')
           if [ "$build" != "failure" ]; then
             echo "失败的不是 build 这一步（build：${build:-没跑}），不重跑"
+            exit 0
+          fi
+          job=$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs" --jq '.jobs[] | select(.name == "build") | .id')
+          if gh api "repos/$REPO/check-runs/$job/annotations" --jq '.[].title' | grep -q '^tushare-ip-limit$'; then
+            echo "Tushare 拒绝了 IP（IP 数超限），换机器重跑只会多占 IP，不重跑"
             exit 0
           fi
           sleep 60   # 等上一轮彻底收尾

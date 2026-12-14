@@ -293,6 +293,9 @@ class TushareSource:
                     json.dump({"reason": "ip_limit", "api": api, "detail": self.ip_blocked}, f, ensure_ascii=False)
             except OSError as err:
                 log.warning("写 Tushare 状态文件失败（%s）", type(err).__name__)
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            # 运行注解：retry.yml 看到它就不换机器重跑（换一台机器就多占一个 IP，只会更糟）
+            print("::error title=tushare-ip-limit::Tushare 拒绝了本机 IP（IP 数超限），本次不重跑", flush=True)
 
     def _fetch(self, api, cols, rename=None, **kw):
         """调用并规整：选列、trade_date 转 str；空表返回带列的空 DataFrame。"""

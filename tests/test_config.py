@@ -13,9 +13,7 @@ def test_sectors():
 def test_workflow_schedule():
     from pathlib import Path
     text = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
-    for cron in ("33 3 * * 1-5", "22,52 20-21 * * 0-4", "58 11 * * 1-5", "27,57 5-6 * * 1-5",
-                 "3 23 * * 1-5", "17,47 15-16 * * 1-5"):
-        assert f'cron: "{cron}"' in text
+    assert 'cron: "7,37 * * * 1-5"' in text   # 每半小时触发，由闸门看线上是否落后决定构建
     assert "timeout-minutes: 120" in text   # Tushare 限速后一次构建约 1 小时
     assert "push:" in text and "paths-ignore:" in text
     assert '"history/**"' in text and '"data/eco_cal.json"' in text

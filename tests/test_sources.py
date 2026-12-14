@@ -287,6 +287,15 @@ def test_ip_limit_fails_fast_and_stops_later_calls(caplog, monkeypatch, tmp_path
     assert st == {"reason": "ip_limit", "api": "trade_cal", "detail": src.ip_blocked}
 
 
+def test_ip_limit_marks_github_run_so_retry_skips(monkeypatch, tmp_path, capsys):
+    monkeypatch.delenv("TUSHARE_STATUS_FILE", raising=False)
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    src, _ = make(FakePro(daily=Exception(IP_MSG)))
+    with pytest.raises(IPLimited):
+        src.call("daily")
+    assert "::error title=tushare-ip-limit::" in capsys.readouterr().out
+
+
 def test_ip_limit_without_status_file_env(monkeypatch, tmp_path):
     monkeypatch.delenv("TUSHARE_STATUS_FILE", raising=False)
     monkeypatch.chdir(tmp_path)

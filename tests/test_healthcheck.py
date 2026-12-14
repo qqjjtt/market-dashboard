@@ -121,45 +121,38 @@ def test_missed_slots_grace_boundary():
     assert hc.missed_slots("2026-11-13 12:35", datetime(2026, 11, 14, 8, 30, tzinfo=SH)) == []
 
 
-def test_gate_morning_catch_up():
-    tue = lambda h, m: datetime(2026, 11, 10, h, m, tzinfo=SH)
-    assert hc.gate("schedule", tue(8, 0), "2026-11-09 14:25")[0] is True      # 周一晚上没跑 → 补跑
-    assert hc.gate("schedule", tue(7, 0), "2026-11-09 14:25")[0] is True
-    assert hc.gate("schedule", tue(9, 0), "2026-11-09 14:25")[0] is True
-    assert hc.gate("schedule", tue(6, 59), "2026-11-09 14:25")[0] is False
-    assert hc.gate("schedule", tue(9, 1), "2026-11-09 14:25")[0] is False
-    assert hc.gate("schedule", tue(8, 0), "2026-11-09 19:51")[0] is False     # 昨晚窗口内跑过
-    assert hc.gate("schedule", tue(8, 0), "2026-11-09 21:05")[0] is False     # 昨晚跑过了
-    assert hc.gate("schedule", tue(8, 30), "2026-11-10 08:02")[0] is False    # 早上已补跑过
-    assert hc.gate("schedule", tue(8, 0), None)[0] is True
-    assert hc.gate("schedule", datetime(2026, 11, 14, 8, 0, tzinfo=SH), "2026-11-13 14:25")[0] is True   # 周六补周五
-    assert hc.gate("schedule", datetime(2026, 11, 16, 8, 0, tzinfo=SH), "2026-11-13 14:25")[0] is False  # 周一早上不补
-    assert hc.gate("schedule", datetime(2026, 11, 15, 8, 0, tzinfo=SH), "2026-11-13 14:25")[0] is False  # 周日不补
+def test_gate_builds_whenever_page_is_behind_latest_slot():
+    d = lambda day, h, m: datetime(2026, 11, day, h, m, tzinfo=SH)    # 11-09 周一
+    # 按时到达（比定时点早两分钟）也放行
+    assert hc.gate("schedule", d(10, 11, 33), "2026-11-09 20:05")[0] is True
+    assert hc.gate("schedule", d(10, 19, 58), "2026-11-10 11:40")[0] is True
+    # 晚到几个小时也放行：17:00 到达时中午还没构建过
+    assert hc.gate("schedule", d(10, 17, 0), "2026-11-09 20:05")[0] is True
+    # 第二天凌晨、早上补前一晚
+    assert hc.gate("schedule", d(11, 3, 56), "2026-11-10 11:40")[0] is True
+    # 定时点前 10 分钟以外不算到点：上一个定时点已构建过就跳过
+    assert hc.gate("schedule", d(10, 11, 24), "2026-11-09 20:05")[0] is False
+    assert hc.gate("schedule", d(10, 15, 37), "2026-11-10 11:40")[0] is False
+    # 中午定时点前 10 分钟内开始的那次构建算数（生成时间记在构建开始）
+    assert hc.gate("schedule", d(10, 15, 0), "2026-11-10 11:27")[0] is False
 
 
-def test_gate_window():
-    d = lambda h, m: datetime(2026, 11, 10, h, m, tzinfo=SH)  # 周二
-    assert hc.gate("schedule", d(11, 33), "2026-11-09 21:05")[0] is True    # 按时到达的 cron 要放行
-    assert hc.gate("schedule", d(11, 25), "2026-11-09 21:05")[0] is True
-    assert hc.gate("schedule", d(14, 0), "2026-11-09 21:05")[0] is True
-    assert hc.gate("schedule", d(11, 24), "2026-11-09 21:05")[0] is False   # 还没到窗口
-    assert hc.gate("schedule", d(14, 1), "2026-11-09 21:05")[0] is False    # 过了窗口
-    assert hc.gate("schedule", d(19, 58), "2026-11-10 12:35")[0] is True    # 按时到达的 cron 要放行
-    assert hc.gate("schedule", d(19, 50), "2026-11-10 12:35")[0] is True
-    assert hc.gate("schedule", d(22, 45), "2026-11-10 12:35")[0] is True
-    assert hc.gate("schedule", d(23, 30), "2026-11-10 12:35")[0] is True
-    assert hc.gate("schedule", d(23, 31), "2026-11-10 12:35")[0] is False
-    assert hc.gate("schedule", d(5, 0), "2026-11-09 21:05")[0] is False     # 凌晨不跑
+def test_gate_weekend_catches_friday_evening_only():
+    sat, sun, mon = (datetime(2026, 11, 14, 8, 0, tzinfo=SH), datetime(2026, 11, 15, 12, 0, tzinfo=SH),
+                     datetime(2026, 11, 16, 6, 0, tzinfo=SH))
+    assert hc.gate("schedule", sat, "2026-11-13 12:00")[0] is True     # 周五晚上没构建，周六补
+    assert hc.gate("schedule", sat, "2026-11-13 20:03")[0] is False
+    assert hc.gate("schedule", sun, "2026-11-13 20:03")[0] is False    # 周末没有新的定时点
+    assert hc.gate("schedule", mon, "2026-11-13 20:03")[0] is False    # 周一 11:35 之前不跑
 
 
-def test_gate_already_built_and_weekend():
+def test_gate_already_built_and_manual():
     d = datetime(2026, 11, 10, 13, 0, tzinfo=SH)
-    assert hc.gate("schedule", d, "2026-11-10 12:25")[0] is False   # 本时段已跑过
+    assert hc.gate("schedule", d, "2026-11-10 11:40")[0] is False   # 本时段已跑过
     assert hc.gate("schedule", d, "2026-11-10 11:24")[0] is True
     assert hc.gate("schedule", d, None)[0] is True                  # 读不到线上页面也跑
     assert hc.gate("schedule", d, "坏格式")[0] is True
     sat = datetime(2026, 11, 14, 12, 40, tzinfo=SH)
-    assert hc.gate("schedule", sat, "2026-11-13 21:05")[0] is False
     assert hc.gate("push", sat, "2026-11-13 21:05")[0] is True        # 推送和手动触发不看时间
     assert hc.gate("workflow_dispatch", datetime(2026, 11, 10, 3, 0, tzinfo=SH), None)[0] is True
 
