@@ -165,3 +165,47 @@ def test_concept_flow_freshness_checked_only_when_present():
     assert item["level"] == "warn" and "11/26" in item["detail"]
     fresh = _payload(concept_flow={"date": "20261127"})
     assert next(r for r in hc.check_modules(fresh) if r["item"] == "概念资金流")["level"] == "ok"
+
+
+def test_github_call_retries_network_errors_but_not_4xx():
+    import io
+
+    import pytest
+    import urllib.error
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    calls, slept = [], []
+
+    def flaky(req, timeout):
+        calls.append(req.full_url)
+        if len(calls) < 3:
+            raise urllib.error.URLError("timed out")
+        return Resp(b'{"ok": true}')
+
+    gh = alert.GitHub("o/r", "t", urlopen=flaky, sleep=slept.append)
+    assert gh.call("GET", "/issues") == {"ok": True}
+    assert len(calls) == 3 and slept == [5, 15]
+
+    def forbidden(req, timeout):
+        calls.append(1)
+        raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, None)
+
+    calls.clear(); slept.clear()
+    with pytest.raises(urllib.error.HTTPError):
+        alert.GitHub("o/r", "t", urlopen=forbidden, sleep=slept.append).call("GET", "/issues")
+    assert len(calls) == 1 and slept == []
+
+    def down(req, timeout):
+        calls.append(1)
+        raise TimeoutError()
+
+    calls.clear(); slept.clear()
+    with pytest.raises(TimeoutError):
+        alert.GitHub("o/r", "t", urlopen=down, sleep=slept.append).call("GET", "/issues")
+    assert len(calls) == 4 and slept == [5, 15, 30]

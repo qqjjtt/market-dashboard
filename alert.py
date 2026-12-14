@@ -15,6 +15,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -94,17 +96,29 @@ def issue_body(problems: list[dict], run_url: str, owner: str | None, generated_
 
 
 class GitHub:
-    def __init__(self, repo: str, token: str, api: str = "https://api.github.com"):
+    WAITS = (5, 15, 30)   # 国内服务器连 GitHub 时快时慢：连接失败、超时、5xx 时按这个间隔重试
+
+    def __init__(self, repo: str, token: str, api: str = "https://api.github.com", urlopen=None, sleep=time.sleep):
         self.repo, self.token, self.api = repo, token, api.rstrip("/")
+        self._urlopen, self._sleep = urlopen or urllib.request.urlopen, sleep
 
     def call(self, method: str, path: str, body: dict | None = None):
         data = json.dumps(body).encode("utf-8") if body is not None else None
-        req = urllib.request.Request(f"{self.api}/repos/{self.repo}{path}", data=data, method=method, headers={
-            "Authorization": f"Bearer {self.token}", "Accept": "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "market-dashboard-alert"})
-        with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310
-            raw = r.read()
-        return json.loads(raw) if raw else None
+        for attempt in range(len(self.WAITS) + 1):
+            req = urllib.request.Request(f"{self.api}/repos/{self.repo}{path}", data=data, method=method, headers={
+                "Authorization": f"Bearer {self.token}", "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "market-dashboard-alert"})
+            try:
+                with self._urlopen(req, timeout=20) as r:  # noqa: S310
+                    raw = r.read()
+                return json.loads(raw) if raw else None
+            except urllib.error.HTTPError as e:
+                if e.code < 500 or attempt == len(self.WAITS):   # 4xx（权限、找不到）重试没用
+                    raise
+            except (urllib.error.URLError, TimeoutError, ConnectionError):
+                if attempt == len(self.WAITS):
+                    raise
+            self._sleep(self.WAITS[attempt])
 
 
 def serverchan(key: str, title: str, text: str, post=None) -> None:

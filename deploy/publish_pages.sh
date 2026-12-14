@@ -4,6 +4,7 @@
 #   bash deploy/publish_pages.sh site
 # 可选环境变量：PAGES_BRANCH（默认 gh-pages）、PAGES_REMOTE（默认 origin）
 set -euo pipefail
+. "$(dirname "$0")/lib.sh"   # retry；git 的超时
 
 site=${1:?用法：publish_pages.sh 页面目录}
 [ -f "$site/index.html" ] || { echo "没有 $site/index.html，不发布" >&2; exit 1; }
@@ -24,5 +25,5 @@ git -C "$tmp" -c user.name="${DEPLOY_GIT_NAME:-market-dashboard-bot}" \
     commit -q -m "deploy: $(TZ=Asia/Shanghai date '+%F %T')"
 # 从当前仓库推送：沿用它的登录方式（服务器上的 GIT_ASKPASS、Actions 里 checkout 留下的 token）
 git fetch -q "$tmp" "$branch"
-git push -q -f "$remote" "FETCH_HEAD:refs/heads/$branch"
+retry git push -q -f "$remote" "FETCH_HEAD:refs/heads/$branch"
 echo "已发布到 $branch（$(du -sh "$site" | cut -f1)）"

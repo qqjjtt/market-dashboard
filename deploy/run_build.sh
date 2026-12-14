@@ -17,6 +17,7 @@ DRY_RUN=${DRY_RUN:-0}
 export TZ=Asia/Shanghai
 export GIT_ASKPASS="$REPO_DIR/deploy/git-askpass.sh"
 export GIT_TERMINAL_PROMPT=0
+. "$REPO_DIR/deploy/lib.sh"   # retry、pull_rebase、push_main；git / pip 的超时
 
 # 同一时刻只跑一个构建（上一次没跑完，这次直接跳过）
 exec 9>"$REPO_DIR/.venv/.build.lock"
@@ -45,13 +46,12 @@ finish() {
 }
 trap finish EXIT
 
-# 数据存档提交到 main：先 rebase 上远端（本机外也可能有人推代码），再推送
+# 数据存档提交到 main：先 rebase 上远端（本机外也可能有人推代码），再推送；网络失败时重试
 commit_push() {
     local msg=$1
     if git diff --cached --quiet; then echo "存档无变化"; return 0; fi
     git commit -q -m "$msg" || return 1
-    git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; return 1; }
-    git push -q origin HEAD:main
+    retry push_main
 }
 
 step "同步代码"
@@ -60,13 +60,13 @@ git checkout -q main || exit 1
 # 已提交但没推送成功的保留，下面存档时一起推。其他没进仓库的缓存（如涨停地图的 data/limit_cache）留着，少调 Tushare
 git reset -q --hard HEAD
 git clean -fdq -- history db
-git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; echo "同步代码失败"; exit 1; }
+retry pull_rebase || { echo "同步代码失败"; exit 1; }
 git log --oneline -1
 
 step "安装依赖（requirements.txt 变了才装）"
 req_hash=$(sha256sum requirements.txt | cut -d' ' -f1)
 if [ "$(cat .venv/.req-hash 2>/dev/null)" != "$req_hash" ]; then
-    .venv/bin/pip install -q -r requirements.txt || exit 1
+    retry .venv/bin/pip install -q -r requirements.txt || exit 1   # 国内服务器由 PIP_INDEX_URL 走镜像
     echo "$req_hash" > .venv/.req-hash
 fi
 

@@ -47,7 +47,13 @@ def test_server_deploy_files():
     assert "flock -n 9" in run and "trap finish EXIT" in run and "alert.py --html site/index.html" in run
     assert run.index("git reset -q --hard HEAD") < run.index('echo "同步代码失败"')   # 失败留下的改动不能卡住下一次
     pub = (root / "publish_pages.sh").read_text(encoding="utf-8")
-    assert ".nojekyll" in pub and "push -q -f" in pub
+    assert ".nojekyll" in pub and "retry git push -q -f" in pub
+    # 国内服务器：访问 GitHub、PyPI 的操作都带超时和重试
+    lib = (root / "lib.sh").read_text(encoding="utf-8")
+    assert "GIT_HTTP_LOW_SPEED_TIME" in lib and "retry()" in lib
+    assert "retry pull_rebase" in run and "retry push_main" in run and "retry .venv/bin/pip install" in run
+    setup = (root / "setup.sh").read_text(encoding="utf-8")
+    assert "mirrors.cloud.tencent.com" in setup and "mirrors.aliyun.com" in setup and "PIP_INDEX_URL=$PIP_INDEX_URL" in setup
 
 
 def test_sector_db_config():

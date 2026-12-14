@@ -15,10 +15,12 @@ GitHub Actions：build.yml 只留手动触发，服务器出问题时应急用�
 
 ## 准备
 
-1. **服务器**：香港或国内的轻量服务器，Ubuntu 24.04，2 核 2G 够用。
-   - 香港：访问 GitHub 稳定，东财、同花顺一般也能取到，推荐。
-   - 国内：东财、同花顺最稳，但访问 GitHub 时快时慢；装依赖时加 `PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/`。
-   - 只跑构建、不对外提供网页，国内服务器也不用备案。
+1. **服务器**：腾讯云或阿里云的**轻量应用服务器**，Ubuntu 24.04，2 核 2G 够用。
+   - **固定 IP**：轻量应用服务器自带的公网 IP，只要不退订、不释放就不会变，重启关机都不变。用云服务器（CVM / ECS）的话，
+     按量付费且开了「关机不收费」时关机可能换 IP，绑一个弹性公网 IP（EIP）就固定了。装好后 `curl -s ifconfig.me` 记下 IP，重启后再看一次。
+   - **地域**：香港访问 GitHub 和境外数据都稳定，东财、同花顺一般也能取到，最省心；内地（上海、广州等）东财、同花顺最稳，
+     访问 GitHub 时快时慢，脚本已做了适配（见下面「国内服务器」）。
+   - 只跑构建、不对外提供网页，内地服务器也不用备案。
 2. **Tushare token**：建议给看板单独申请一个，别和 claude.ai 连接器、MCP、其他程序共用，免得名额被占满。
 3. **GitHub token**：在 GitHub → Settings → Developer settings → Fine-grained tokens 新建一个：
    - Repository access：只选 `market-dashboard`
@@ -31,6 +33,8 @@ GitHub Actions：build.yml 只留手动触发，服务器出问题时应急用�
 git clone https://github.com/qqjjtt/market-dashboard.git ~/market-dashboard
 cd ~/market-dashboard && bash deploy/setup.sh
 ```
+
+内地服务器 `git clone` 偶尔会卡住或失败，重新执行一次即可（仓库只有几 MB）。
 
 脚本会装依赖、把时区设为北京时间、提示输入上面几个 token（不回显，只写进 `/etc/market-dashboard.env`，权限 600）、检查 GitHub 推送权限、用这台服务器的 IP 调一次 Tushare，最后装好定时器。可以重复运行。
 
@@ -59,6 +63,15 @@ cd ~/market-dashboard && bash deploy/setup.sh
 - 服务器关机错过了时间，开机后会补跑一次。
 - 有问题时照旧在 GitHub 开告警 issue（Tushare 拒绝 IP 会写明原因），告警里的链接指向 gh-pages 的发布记录。
 - 代码更新只需推到 main，服务器每次构建前会先同步。
+
+## 国内服务器
+
+- **pip 镜像**：安装时先测 PyPI，3 秒内连不上就自动换镜像（腾讯云上用 `mirrors.cloud.tencent.com`，其他用 `mirrors.aliyun.com`），
+  并把 `PIP_INDEX_URL` 写进 `/etc/market-dashboard.env`，以后依赖更新也走它。想手动指定：`PIP_INDEX_URL=… bash deploy/setup.sh`。
+- **访问 GitHub**：拉代码、推数据、推 gh-pages 都会在失败后等 15、30、60、120 秒各重试一次；传输低于 1 KB/s 持续 60 秒就放弃那一次重来，
+  不会一直卡住。告警调 GitHub API 时也会重试。
+- **境外数据**（FRED 等）在内地可能慢或取不到，体检和告警会写明是哪一项。
+- **查看线上页面**：上线核对要读 `github.io`，内地偶尔读不到，会报「上线核对失败」，可以自己打开页面确认。
 
 ## 演练（不调 Tushare）
 
