@@ -30,6 +30,10 @@ jobs:
   gate:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read  # 查最近失败的构建
+      checks: read   # 读它的注解，看是不是 Tushare 拒绝 IP
     outputs:
       run: ${{ steps.gate.outputs.run }}
     steps:
@@ -37,9 +41,32 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Tushare 冷却  # 3 小时内有构建因 Tushare 拒绝 IP 失败，定时触发先不试：每试一次都换一台机器，多占一个 IP
+        id: cool
+        if: ${{ github.event_name == 'schedule' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          since=$(date -u -d '3 hours ago' +%s)
+          ids=$(gh api "repos/$REPO/actions/workflows/build.yml/runs?status=failure&per_page=10" \
+                --jq ".workflow_runs[] | select((.updated_at | fromdateiso8601) > $since) | .id" || true)
+          for id in $ids; do
+            job=$(gh api "repos/$REPO/actions/runs/$id/jobs" --jq '.jobs[] | select(.name == "build") | .id' || true)
+            [ -n "$job" ] || continue
+            if gh api "repos/$REPO/check-runs/$job/annotations" --jq '.[].title' 2>/dev/null | grep -q '^tushare-ip-limit$'; then
+              echo "运行 $id 因 Tushare 拒绝 IP 失败，3 小时内不再定时重试"
+              echo "cooling=true" >> "$GITHUB_OUTPUT"
+              echo "## 定时闸门"$'\n\n'"- 跳过：运行 $id 因 Tushare 拒绝 IP 失败，冷却 3 小时" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          echo "cooling=false" >> "$GITHUB_OUTPUT"
       - name: 定时闸门  # healthcheck.py 只用标准库；推送和手动触发直接放行；线上已是最新时跳过
         id: gate
-        run: python healthcheck.py --gate https://qqjjtt.github.io/market-dashboard/ --event "${{ github.event_name }}"
+        run: |
+          if [ "${{ steps.cool.outputs.cooling }}" = "true" ]; then echo "run=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python healthcheck.py --gate https://qqjjtt.github.io/market-dashboard/ --event "${{ github.event_name }}"
 
   build:
     needs: gate

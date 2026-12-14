@@ -14,6 +14,8 @@ def test_workflow_schedule():
     from pathlib import Path
     text = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
     assert 'cron: "7,37 * * * 1-5"' in text   # 每半小时触发，由闸门看线上是否落后决定构建
+    # Tushare 拒绝 IP 后冷却：定时触发 3 小时内不再换机器重试
+    assert "tushare-ip-limit" in text and "3 hours ago" in text and 'steps.cool.outputs.cooling' in text
     assert "timeout-minutes: 120" in text   # Tushare 限速后一次构建约 1 小时
     assert "push:" in text and "paths-ignore:" in text
     assert '"history/**"' in text and '"data/eco_cal.json"' in text
