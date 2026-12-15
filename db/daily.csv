@@ -11396,7 +11396,7 @@ trade_date,key,value
 20261215,fingerprint.groups.行业对照六只.ratio,87.0
 20261215,fingerprint.groups.行业对照六只.today,27.538863122
 20261215,fingerprint.groups.行业对照六只.yday,31.762788351999998
-20261215,fingerprint.tail.today,11.85221482110571
+20261215,fingerprint.tail.today,12.173040088204274
 20261215,fingerprint.tail.yday,15.05515559098499
 20261215,holdings.change,0.0
 20261215,holdings.prev_total,6153.9
@@ -11486,8 +11486,8 @@ trade_date,key,value
 20261215,liquidity.external.us_cpi.value,3.7325072370586687
 20261215,liquidity.external.us_nfp.change,-150.0
 20261215,liquidity.external.us_nfp.value,-6.0
-20261215,liquidity.external.us_ppi.change,0.23184996254312917
-20261215,liquidity.external.us_ppi.value,6.5242390603500455
+20261215,liquidity.external.us_ppi.change,-0.56523073516479
+20261215,liquidity.external.us_ppi.value,5.7443033617117
 20261215,liquidity.external.us_unrate.change,-0.09999999999999964
 20261215,liquidity.external.us_unrate.value,4.0
 20261215,liquidity.external.usd.change,0.07634753397465222
