@@ -1,4 +1,5 @@
 """集中配置（值来自 PROMPT §3 与 SPEC §4.1d）。"""
+import os as _os
 
 CORE5 = ["510300.SH", "510310.SH", "510330.SH", "159919.SZ", "510050.SH"]  # 核心五通道
 BROAD10 = CORE5 + ["510500.SH", "512100.SH", "588000.SH", "159915.SZ", "510180.SH"]  # 宽基十只
@@ -225,8 +226,10 @@ MACRO_SPARK_MONTHS = 24
 MAX_CALLS_PER_MIN = 200
 # Tushare 全局闸门（tushare_gate.py）：本机所有进程的调用串行；上一个返回后随机等 3–5 秒再发下一个；
 # 任意 60 秒内最多 4 次，第 5 次等到下一分钟。降低同一分钟内同一 token 从多个 IP 发出请求的概率（Tushare 限 10 个 IP）
-TUSHARE_MAX_PER_MIN = 4
-TUSHARE_GAP_SECONDS = (3.0, 5.0)
+# 固定 IP 的服务器上不怕多 IP，可在环境变量里放开：TUSHARE_MAX_PER_MIN=200、TUSHARE_GAP_SECONDS=0（或 "1,2"）。
+# 调用仍然串行；账号本身每分钟 MAX_CALLS_PER_MIN 次的上限由 TushareSource 另外把关
+TUSHARE_MAX_PER_MIN = int(_os.environ.get("TUSHARE_MAX_PER_MIN") or 4)
+TUSHARE_GAP_SECONDS = tuple(float(x) for x in ((_os.environ.get("TUSHARE_GAP_SECONDS") or "3,5").split(",") * 2)[:2])
 DISCLOSURE_MIN = 0.8
 SPARK_DAYS = 30
 API_MIN_INTERVAL = {"stk_mins": 61}  # 单接口两次调用的最小间隔（秒）；stk_mins 账号限额 1 次/分钟

@@ -75,3 +75,20 @@ def test_retry_workflow_reruns_failed_build_once():
     assert "run_attempt == 1" in text and "conclusion == 'failure'" in text   # 只重跑一次
     assert 'select(.name == "build")' in text and "gh run rerun" in text and "--failed" in text
     assert "actions: write" in text
+
+
+def test_tushare_gate_env_override(monkeypatch):
+    import importlib
+    import config
+    monkeypatch.setenv("TUSHARE_MAX_PER_MIN", "200")
+    monkeypatch.setenv("TUSHARE_GAP_SECONDS", "0")
+    try:
+        c = importlib.reload(config)
+        assert c.TUSHARE_MAX_PER_MIN == 200 and c.TUSHARE_GAP_SECONDS == (0.0, 0.0)
+        monkeypatch.setenv("TUSHARE_GAP_SECONDS", "1,2")
+        assert importlib.reload(config).TUSHARE_GAP_SECONDS == (1.0, 2.0)
+    finally:
+        monkeypatch.delenv("TUSHARE_MAX_PER_MIN")
+        monkeypatch.delenv("TUSHARE_GAP_SECONDS")
+        c = importlib.reload(config)
+    assert c.TUSHARE_MAX_PER_MIN == 4 and c.TUSHARE_GAP_SECONDS == (3.0, 5.0)

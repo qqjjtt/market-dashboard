@@ -70,6 +70,9 @@ cd ~/market-dashboard && bash deploy/setup.sh
   并把 `PIP_INDEX_URL` 写进 `/etc/market-dashboard.env`，以后依赖更新也走它。想手动指定：`PIP_INDEX_URL=… bash deploy/setup.sh`。
 - **访问 GitHub**：拉代码、推数据、推 gh-pages 都会在失败后等 15、30、60、120 秒各重试一次；传输低于 1 KB/s 持续 60 秒就放弃那一次重来，
   不会一直卡住。告警调 GitHub API 时也会重试。
+- **Tushare 限速**：默认每分钟最多 4 次、每次间隔 3–5 秒，是为了在 GitHub Actions 那种每次换 IP 的环境里少占 IP 名额。
+  服务器 IP 固定，可以在 `/etc/market-dashboard.env` 里放开：`TUSHARE_MAX_PER_MIN=200`、`TUSHARE_GAP_SECONDS=0`。
+  调用仍然一个接一个串行，账号每分钟 200 次的上限照样把关，触发频率超限会自动等待重试。
 - **境外数据**（FRED 等）在内地可能慢或取不到，体检和告警会写明是哪一项。
 - **查看线上页面**：上线核对要读 `github.io`，内地偶尔读不到，会报「上线核对失败」，可以自己打开页面确认。
 
