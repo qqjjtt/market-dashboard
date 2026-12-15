@@ -2553,9 +2553,9 @@
 "label": "工业增加值年率 · 十一月",
 "period": "十一月",
 "major": false,
-"value": null,
+"value": "4.6%",
 "pre": "4.8%",
-"fore": "4.9%"
+"fore": "5.0%"
 },
 {
 "date": "20261215",
@@ -2565,7 +2565,7 @@
 "label": "社零年率 · 十一月",
 "period": "十一月",
 "major": false,
-"value": null,
+"value": "0.5%",
 "pre": "0.4%",
 "fore": "0.8%"
 },
@@ -2577,9 +2577,9 @@
 "label": "PPI 月率 · 十一月",
 "period": "十一月",
 "major": false,
-"value": null,
-"pre": "0.3%",
-"fore": "-0.2%"
+"value": "-0.1%",
+"pre": "0.1%",
+"fore": "-0.1%"
 },
 {
 "date": "20261215",
@@ -2589,8 +2589,8 @@
 "label": "PPI 年率 · 十一月",
 "period": "十一月",
 "major": true,
-"value": null,
-"pre": "6.5%",
+"value": "5.7%",
+"pre": "6.3%",
 "fore": "5.9%"
 },
 {

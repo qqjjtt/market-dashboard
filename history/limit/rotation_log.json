@@ -12543,11 +12543,97 @@
 {
 "ts_code": "000721.SZ",
 "name": "西安饮食",
-"primary_concept": "",
+"primary_concept": "旅游",
 "sw_l2": "酒店餐饮"
 }
 ],
-"concept": [],
+"concept": [
+{
+"name": "旅游",
+"up": 2,
+"multi": 1,
+"max": 6,
+"stocks": [
+{
+"ts_code": "000721.SZ",
+"name": "西安饮食",
+"board": 6
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 8,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "603370.SH",
+"name": "华新精科",
+"board": 4
+},
+{
+"ts_code": "001230.SZ",
+"name": "劲旅环境",
+"board": 2
+}
+]
+},
+{
+"name": "DeepSeek",
+"up": 5,
+"multi": 5,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600797.SH",
+"name": "浙大网新",
+"board": 3
+},
+{
+"ts_code": "002432.SZ",
+"name": "九安医疗",
+"board": 2
+},
+{
+"ts_code": "600126.SH",
+"name": "杭钢股份",
+"board": 2
+},
+{
+"ts_code": "000818.SZ",
+"name": "航锦科技",
+"board": 2
+}
+]
+},
+{
+"name": "智能电网",
+"up": 3,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "603191.SH",
+"name": "望变电气",
+"board": 3
+}
+]
+},
+{
+"name": "食品饮料",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "605179.SH",
+"name": "一鸣食品",
+"board": 3
+}
+]
+}
+],
 "sw": [
 {
 "name": "酒店餐饮",
@@ -12616,6 +12702,91 @@
 "ts_code": "605179.SH",
 "name": "一鸣食品",
 "board": 3
+}
+]
+}
+]
+},
+{
+"v": 1,
+"date": "20261215",
+"date_fmt": "2026-12-15",
+"date_md": "12/15",
+"up_count": 40,
+"multi_count": 6,
+"max_board": 3,
+"leaders": [
+{
+"ts_code": "600719.SH",
+"name": "大连热电",
+"primary_concept": "",
+"sw_l2": "电力"
+}
+],
+"concept": [],
+"sw": [
+{
+"name": "电力",
+"up": 2,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600719.SH",
+"name": "大连热电",
+"board": 3
+}
+]
+},
+{
+"name": "房地产开发",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600376.SH",
+"name": "首开股份",
+"board": 2
+}
+]
+},
+{
+"name": "乘用车",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000572.SZ",
+"name": "海马汽车",
+"board": 2
+}
+]
+},
+{
+"name": "小家电",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "001259.SZ",
+"name": "利仁科技",
+"board": 2
+}
+]
+},
+{
+"name": "其他电源设备",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002364.SZ",
+"name": "中恒电气",
+"board": 2
 }
 ]
 }
