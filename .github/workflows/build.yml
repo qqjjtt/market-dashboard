@@ -1,7 +1,7 @@
 name: build
 
 on:
-  # 定时构建已搬到自己的服务器（deploy/run_build.sh，systemd 定时器工作日 11:35、20:00）：IP 固定，Tushare 只占一个名额，
+  # 定时构建已搬到自己的服务器（deploy/run_build.sh，systemd 定时器工作日 18:00）：IP 固定，Tushare 只占一个名额，
   # 定时也准。这里只留手动触发，服务器出问题时在 Actions 页 Run workflow 应急；同样发布到 gh-pages 分支。
   workflow_dispatch:
 

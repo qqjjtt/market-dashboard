@@ -96,7 +96,7 @@ days = TushareSource.from_env().trade_days_between((end - timedelta(days=14)).st
 print(f"Tushare 正常（最近两周 {len(days)} 个交易日）")
 EOF
 
-say "定时器：工作日 11:35、20:00 构建"
+say "定时器：工作日 18:00 构建"
 for unit in market-dashboard-build.service market-dashboard-build.timer; do
     sed -e "s#@USER@#$RUN_USER#g" -e "s#@DIR@#$DIR#g" "deploy/systemd/$unit" | sudo tee "/etc/systemd/system/$unit" >/dev/null
 done
@@ -112,5 +112,5 @@ cat <<EOF
        journalctl -fu market-dashboard-build        # 看进度，Ctrl+C 退出查看
   2. gh-pages 分支出现后，在 GitHub 仓库 Settings → Pages 把 Source 改成
      「Deploy from a branch」→ gh-pages / (root)
-  3. 以后每个工作日 11:35、20:00 自动构建；状态：systemctl status market-dashboard-build
+  3. 以后每个工作日 18:00 自动构建；状态：systemctl status market-dashboard-build
 EOF

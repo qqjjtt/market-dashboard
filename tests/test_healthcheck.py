@@ -96,27 +96,27 @@ def test_overall():
 
 def test_expected_slots():
     s = hc.expected_slots(datetime(2026, 11, 9, 12, 40, tzinfo=SH), datetime(2026, 11, 10, 22, 0, tzinfo=SH))
-    assert [x.strftime("%m-%d %H:%M") for x in s] == ["11-09 20:00", "11-10 11:35", "11-10 20:00"]
+    assert [x.strftime("%m-%d %H:%M") for x in s] == ["11-09 18:00", "11-10 18:00"]
     # 区间左开右闭
-    s = hc.expected_slots(datetime(2026, 11, 9, 11, 35, tzinfo=SH), datetime(2026, 11, 9, 20, 0, tzinfo=SH))
-    assert [x.strftime("%H:%M") for x in s] == ["20:00"]
+    s = hc.expected_slots(datetime(2026, 11, 9, 18, 0, tzinfo=SH), datetime(2026, 11, 10, 18, 0, tzinfo=SH))
+    assert [x.strftime("%m-%d %H:%M") for x in s] == ["11-10 18:00"]
+    # 周末没有定时点
+    assert hc.expected_slots(datetime(2026, 11, 13, 19, 0, tzinfo=SH), datetime(2026, 11, 16, 9, 0, tzinfo=SH)) == []
 
 
 def test_missed_slots_examples():
     now = datetime(2026, 11, 10, 12, 31, tzinfo=SH)
-    assert hc.missed_slots("2026-11-09 12:35", now) == ["11-09 20:00"]
-    assert hc.missed_slots("2026-11-09 12:35", datetime(2026, 11, 9, 22, 50, tzinfo=SH)) == []
-    assert hc.missed_slots("2026-11-06 21:05", datetime(2026, 11, 9, 12, 31, tzinfo=SH)) == []
+    assert hc.missed_slots("2026-11-08 18:05", now) == ["11-09 18:00"]
+    assert hc.missed_slots("2026-11-09 18:05", now) == []
+    assert hc.missed_slots("2026-11-06 18:05", datetime(2026, 11, 9, 12, 31, tzinfo=SH)) == []
     assert hc.missed_slots(None, now) == []
 
 
-def test_missed_slots_grace_boundary():
-    # 11:35 + 3h = 14:35，恰好到点算漏
-    assert hc.missed_slots("2026-11-09 08:05", datetime(2026, 11, 9, 14, 35, tzinfo=SH)) == ["11-09 11:35"]
-    assert hc.missed_slots("2026-11-09 08:05", datetime(2026, 11, 9, 14, 34, tzinfo=SH)) == []
-    # 晚上时段有第二天早上的补跑：到 09:00 补跑窗口结束才算漏
-    assert hc.missed_slots("2026-11-09 12:35", datetime(2026, 11, 10, 8, 0, tzinfo=SH)) == []
-    assert hc.missed_slots("2026-11-09 12:35", datetime(2026, 11, 10, 9, 0, tzinfo=SH)) == ["11-09 20:00"]
+def test_missed_slots_deadline_next_morning():
+    # 18:00 时段有第二天早上的补跑：到 09:00 补跑窗口结束才算漏
+    assert hc.missed_slots("2026-11-09 08:05", datetime(2026, 11, 9, 23, 0, tzinfo=SH)) == []
+    assert hc.missed_slots("2026-11-09 08:05", datetime(2026, 11, 10, 8, 59, tzinfo=SH)) == []
+    assert hc.missed_slots("2026-11-09 08:05", datetime(2026, 11, 10, 9, 0, tzinfo=SH)) == ["11-09 18:00"]
     # 周五晚上漏了，周六早上补跑
     assert hc.missed_slots("2026-11-13 12:35", datetime(2026, 11, 14, 8, 30, tzinfo=SH)) == []
 
@@ -124,32 +124,31 @@ def test_missed_slots_grace_boundary():
 def test_gate_builds_whenever_page_is_behind_latest_slot():
     d = lambda day, h, m: datetime(2026, 11, day, h, m, tzinfo=SH)    # 11-09 周一
     # 按时到达（比定时点早两分钟）也放行
-    assert hc.gate("schedule", d(10, 11, 33), "2026-11-09 20:05")[0] is True
-    assert hc.gate("schedule", d(10, 19, 58), "2026-11-10 11:40")[0] is True
-    # 晚到几个小时也放行：17:00 到达时中午还没构建过
-    assert hc.gate("schedule", d(10, 17, 0), "2026-11-09 20:05")[0] is True
+    assert hc.gate("schedule", d(10, 17, 58), "2026-11-09 18:05")[0] is True
+    # 晚到几个小时也放行
+    assert hc.gate("schedule", d(10, 22, 0), "2026-11-09 18:05")[0] is True
     # 第二天凌晨、早上补前一晚
-    assert hc.gate("schedule", d(11, 3, 56), "2026-11-10 11:40")[0] is True
+    assert hc.gate("schedule", d(11, 3, 56), "2026-11-09 18:05")[0] is True
     # 定时点前 10 分钟以外不算到点：上一个定时点已构建过就跳过
-    assert hc.gate("schedule", d(10, 11, 24), "2026-11-09 20:05")[0] is False
-    assert hc.gate("schedule", d(10, 15, 37), "2026-11-10 11:40")[0] is False
-    # 中午定时点前 10 分钟内开始的那次构建算数（生成时间记在构建开始）
-    assert hc.gate("schedule", d(10, 15, 0), "2026-11-10 11:27")[0] is False
+    assert hc.gate("schedule", d(10, 17, 49), "2026-11-09 18:05")[0] is False
+    assert hc.gate("schedule", d(10, 12, 0), "2026-11-09 18:05")[0] is False
+    # 定时点前 10 分钟内开始的那次构建算数（生成时间记在构建开始）
+    assert hc.gate("schedule", d(10, 20, 0), "2026-11-10 17:52")[0] is False
 
 
 def test_gate_weekend_catches_friday_evening_only():
     sat, sun, mon = (datetime(2026, 11, 14, 8, 0, tzinfo=SH), datetime(2026, 11, 15, 12, 0, tzinfo=SH),
                      datetime(2026, 11, 16, 6, 0, tzinfo=SH))
     assert hc.gate("schedule", sat, "2026-11-13 12:00")[0] is True     # 周五晚上没构建，周六补
-    assert hc.gate("schedule", sat, "2026-11-13 20:03")[0] is False
-    assert hc.gate("schedule", sun, "2026-11-13 20:03")[0] is False    # 周末没有新的定时点
-    assert hc.gate("schedule", mon, "2026-11-13 20:03")[0] is False    # 周一 11:35 之前不跑
+    assert hc.gate("schedule", sat, "2026-11-13 18:03")[0] is False
+    assert hc.gate("schedule", sun, "2026-11-13 18:03")[0] is False    # 周末没有新的定时点
+    assert hc.gate("schedule", mon, "2026-11-13 18:03")[0] is False    # 周一 18:00 之前不跑
 
 
 def test_gate_already_built_and_manual():
-    d = datetime(2026, 11, 10, 13, 0, tzinfo=SH)
-    assert hc.gate("schedule", d, "2026-11-10 11:40")[0] is False   # 本时段已跑过
-    assert hc.gate("schedule", d, "2026-11-10 11:24")[0] is True
+    d = datetime(2026, 11, 10, 20, 0, tzinfo=SH)
+    assert hc.gate("schedule", d, "2026-11-10 18:05")[0] is False   # 本时段已跑过
+    assert hc.gate("schedule", d, "2026-11-10 17:49")[0] is True
     assert hc.gate("schedule", d, None)[0] is True                  # 读不到线上页面也跑
     assert hc.gate("schedule", d, "坏格式")[0] is True
     sat = datetime(2026, 11, 14, 12, 40, tzinfo=SH)
@@ -194,10 +193,10 @@ def test_demo_page_passes(tmp_path, monkeypatch):
 
 def test_live_check_missed_and_unreadable():
     now = datetime(2026, 11, 10, 12, 31, tzinfo=SH)
-    page = 'const DATA = ' + json.dumps({"meta": {"generated_at": "2026-11-09 12:35"}}) + ';\n'
+    page = 'const DATA = ' + json.dumps({"meta": {"generated_at": "2026-11-08 18:05"}}) + ';\n'
     res = hc.live_check("http://x/", now=now, fetch=lambda url: page)
-    assert res[0]["level"] == "fail" and "漏跑或严重延迟：11-09 20:00" in res[0]["detail"]
-    page = 'const DATA = ' + json.dumps({"meta": {"generated_at": "2026-11-09 21:05"}}) + ';\n'
+    assert res[0]["level"] == "fail" and "漏跑或严重延迟：11-09 18:00" in res[0]["detail"]
+    page = 'const DATA = ' + json.dumps({"meta": {"generated_at": "2026-11-09 18:05"}}) + ';\n'
     assert hc.live_check("http://x/", now=now, fetch=lambda url: page) == []
 
     def boom(url):

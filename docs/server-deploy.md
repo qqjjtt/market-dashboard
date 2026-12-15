@@ -5,7 +5,7 @@ GitHub Actions 每次构建都换一台机器、换一个 IP，Tushare 的「每
 ## 整体流程
 
 ```
-服务器（systemd 定时器，工作日 11:35、20:00）
+服务器（systemd 定时器，工作日 18:00）
   └─ deploy/run_build.sh
        同步 main → 测试 → 保存已收盘行情 → 生成页面（约 80 分钟）→ 体检
        → 数据存档提交到 main → 页面推到 gh-pages 分支 → 上线核对 → 告警 issue

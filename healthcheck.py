@@ -22,10 +22,9 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 SH = ZoneInfo("Asia/Shanghai")
-# 北京时间的两个定时点（构建开始时刻）。Tushare 闸门限速后（每分钟最多 4 次、间隔 3–5 秒）一次构建约 1 小时，
-# 所以比原来的 12:30、21:00 提前约 1 小时开始，页面大致在 12:30、21:00 前后上线
-SLOTS = ((11, 35), (20, 0))
-# 定时点前多久就算到点：按时到达的 cron（11:33、19:58）常比定时点早一两分钟
+# 北京时间的定时点（构建开始时刻）：工作日 18:00 一次，一次构建约 80 分钟，页面大致在 19:30 前后上线
+SLOTS = ((18, 0),)
+# 定时点前多久就算到点：按时到达的 cron 常比定时点早一两分钟
 LEAD = timedelta(minutes=10)
 # 晚上时段最晚在第二天这个时刻前上线，过了才算漏跑（见 _deadline）
 MORNING = ((7, 0), (9, 0))
@@ -210,7 +209,7 @@ def expected_slots(start: datetime, end: datetime) -> list[datetime]:
 
 
 def _deadline(slot: datetime, grace: timedelta) -> datetime:
-    """定时点最晚该在何时上线：中午时段过宽限期；晚上时段还有第二天早上的补跑，到补跑窗口结束才算漏。"""
+    """定时点最晚该在何时上线：最后一个（晚上）时段还有第二天早上的补跑，到补跑窗口结束才算漏；其余时段过宽限期。"""
     if (slot.hour, slot.minute) == SLOTS[-1]:
         (h, m) = MORNING[1]
         return (slot + timedelta(days=1)).replace(hour=h, minute=m)
