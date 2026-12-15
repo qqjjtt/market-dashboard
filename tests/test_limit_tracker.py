@@ -283,8 +283,10 @@ def test_dashboard_fetches_selected_sources_once_and_reuses_prev_snapshot(tmp_pa
 
 def test_local_november_cache_builds_strict_json_without_upstream(tmp_path, monkeypatch):
     fixture = Path(tracker.CACHE_DIR)
-    if not (fixture / "limit_list_20261126.csv").exists():
-        pytest.skip("optional checkout-local November cache is absent")
+    # 只在本机缓存完整覆盖 11-26 前 15 个交易日时才跑；服务器构建会边跑边写一部分缓存，不完整时跳过
+    window = ["20261106", *(f"202611{d:02d}" for d in (9, 10, 11, 12, 13, 16, 17, 18, 19, 20, 23, 24, 25, 26))]
+    if not all((fixture / f"limit_list_{d}.csv").exists() for d in window):
+        pytest.skip("optional checkout-local November cache is absent or incomplete")
 
     class FixedDateTime(datetime):
         @classmethod
