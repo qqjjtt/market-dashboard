@@ -22,8 +22,9 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 SH = ZoneInfo("Asia/Shanghai")
-# 北京时间的定时点（构建开始时刻）：工作日 18:00 一次，一次构建约 80 分钟，页面大致在 19:30 前后上线
-SLOTS = ((18, 0),)
+# 北京时间的定时点（构建开始时刻），一次构建约 10 分钟：
+# 21:30 当天的资金流、筹码等都已公布；次日 10:00 补上 ETF 份额（9–10 点）、两融（8:30）、开盘啦题材（8:00）
+SLOTS = ((10, 0), (21, 30))
 # 定时点前多久就算到点：按时到达的 cron 常比定时点早一两分钟
 LEAD = timedelta(minutes=10)
 # 晚上时段最晚在第二天这个时刻前上线，过了才算漏跑（见 _deadline）

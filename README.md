@@ -74,7 +74,7 @@ python build.py [--date YYYYMMDD] [--out site/index.html] [--round-start YYYYMMD
 
 **Tushare 调用规则**（`tushare_gate.py`，本机所有进程共用一份调用记录）：所有调用串行，上一个返回后随机等 3–5 秒再发下一个；任意 60 秒内最多 4 次，第 5 次等到下一分钟。用来降低同一分钟内同一 token 从多个 IP 发请求、触发「IP 数量超限（最多 10 个）」的概率。代价是一次完整构建约 1 小时，所以定时提前开始。
 
-**定时构建在自己的服务器上跑**（见 [docs/server-deploy.md](docs/server-deploy.md)）：工作日北京时间 **18:00** 由 systemd 定时器运行 `deploy/run_build.sh`，一次约 80 分钟，页面推到 `gh-pages` 分支，由 GitHub Pages 发布。GitHub Actions 每次换机器换 IP，容易把 Tushare 的 IP 名额占满，定时也常晚几个小时或丢掉，所以 `build.yml` 只留手动触发作应急。
+**定时构建在自己的服务器上跑**（见 [docs/server-deploy.md](docs/server-deploy.md)）：工作日北京时间 **21:30** 和次日 **10:00** 由 systemd 定时器运行 `deploy/run_build.sh`，一次约 10 分钟，页面发布到服务器自己的网页（nginx），同时推一份到 `gh-pages` 分支。GitHub Actions 每次换机器换 IP，容易把 Tushare 的 IP 名额占满，定时也常晚几个小时或丢掉，所以 `build.yml` 只留手动触发作应急。
 
 **推送代码自动构建**：推送到 `main` 也会触发一次构建（只改 `history/`、`data/eco_cal.json`、`db/`、`docs/` 或 `*.md` 的推送不触发）。构建机器人用 `GITHUB_TOKEN` 推的存档提交按 GitHub 规则不会再触发工作流，不会循环。
 
@@ -187,7 +187,7 @@ python build.py [--date YYYYMMDD] [--out site/index.html] [--round-start YYYYMMD
   - 去重：同一事件同一天只留一条（有公布值的优先）；同一事件同一报告期在 45 天内只留一条（有公布值的优先，再取日期较晚的）。已知副作用：美国 GDP 初值、修正值、终值共用同一报告期（如「第三季度」）且相隔不到 45 天，日历里只会留下其中一条。
 - **存档文件 `data/eco_cal.json`**（`{covered_from, events}`）：日历的底稿，由构建机器人和每日数据存档一起提交回仓库。`eco_cal` 取数失败时，页面直接用存档文件并提示「本次未能刷新，显示的是存档数据」。命令行参数 `--eco-cal PATH` 可改路径（默认 `data/eco_cal.json`；`--demo` 不用）。
 - **刷新与回填**：每次构建刷新 [今天 − 14 天，今天 + 60 天]（中国 3 段 × 31 天、美国 15 段 × 5 天，约 18 次调用；某段返回 100 行（接口上限）会对半拆开重取，另加调用），单次构建最多调用 `config.ECO_CAL_MAX_CALLS`（30）次，刷新用剩的额度再向前回填，目标回到今天 − 182 天，所以半年回填要分好几次构建才补完。存档只增不减（页面只显示最近约 6 个月）；刷新窗口取全时，窗口里没有公布值、这次又没再出现的旧条目（改期、取消）会被去掉。
-- **每天一次构建**：工作日 18:00 开始，页面约 19:30 上线；前一晚（北京时间夜里）公布的美国数据在下一个工作日 18:00 那次进入看板。
+- **两次构建**：21:30 那次出当天数据（资金流、筹码 20–21 点才公布）；次日 10:00 那次仍是前一交易日的页面，补上第二天早上才公布的 ETF 份额（国家队、资金跷跷板）、两融、开盘啦题材、外汇和前一晚的美国数据。
 - **注意**：实测美国 CPI、非农等都在 `eco_cal` 里（如 10 月 CPI 在 11/10 21:30，非农每月一次）；万一缺了，美国卡片的「下次公布」退回 FRED 公布日程，只有日期（见「流动性」里的宏观卡片说明）。
 - **本地运行会改动仓库文件**：不带 `--demo` 的 `python build.py` 会读写 `data/eco_cal.json`（已纳入 Git），本地跑完 `git status` 会看到它被改动；不想提交就 `git checkout data/eco_cal.json`，或用 `--eco-cal` 指到别处。
 

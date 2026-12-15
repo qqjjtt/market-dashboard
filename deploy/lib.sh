@@ -1,5 +1,5 @@
 # deploy 脚本共用的函数（source 进来用）。
-# 国内服务器访问 GitHub、PyPI 时快时慢，偶尔会断：网络操作统一加超时和重试，免得一次抖动白跑 80 分钟的构建。
+# 国内服务器访问 GitHub、PyPI 时快时慢，偶尔会断：网络操作统一加超时和重试，免得一次抖动白跑一次构建。
 
 # 传输速度低于 1 KB/s 持续 60 秒就放弃这一次（否则可能一直卡住），交给 retry 重来
 export GIT_HTTP_LOW_SPEED_LIMIT=${GIT_HTTP_LOW_SPEED_LIMIT:-1000}

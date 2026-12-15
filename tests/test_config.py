@@ -34,8 +34,9 @@ def test_server_deploy_files():
     from pathlib import Path
     root = Path(__file__).resolve().parent.parent / "deploy"
     timer = (root / "systemd" / "market-dashboard-build.timer").read_text(encoding="utf-8")
-    assert "OnCalendar=Mon..Fri *-*-* 18:00:00 Asia/Shanghai" in timer and "Persistent=true" in timer
-    assert timer.count("OnCalendar=") == 1
+    assert "OnCalendar=Mon..Fri *-*-* 10:00:00 Asia/Shanghai" in timer
+    assert "OnCalendar=Mon..Fri *-*-* 21:30:00 Asia/Shanghai" in timer and "Persistent=true" in timer
+    assert timer.count("OnCalendar=") == 2
     service = (root / "systemd" / "market-dashboard-build.service").read_text(encoding="utf-8")
     assert "EnvironmentFile=/etc/market-dashboard.env" in service and "TimeoutStartSec=150min" in service
     run = (root / "run_build.sh").read_text(encoding="utf-8")

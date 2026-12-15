@@ -1,8 +1,9 @@
 [Unit]
-Description=市场看板定时构建：工作日北京时间 18:00
+Description=市场看板定时构建：工作日北京时间 21:30 出当天数据，次日 10:00 补齐次日才公布的数据
 
 [Timer]
-OnCalendar=Mon..Fri *-*-* 18:00:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 10:00:00 Asia/Shanghai
+OnCalendar=Mon..Fri *-*-* 21:30:00 Asia/Shanghai
 # 服务器关机或重启错过了时间，开机后补跑一次
 Persistent=true
 

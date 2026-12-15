@@ -9,6 +9,6 @@ User=@USER@
 WorkingDirectory=@DIR@
 EnvironmentFile=/etc/market-dashboard.env
 ExecStart=@DIR@/deploy/run_build.sh
-# Tushare 每分钟最多 4 次，一次构建约 80 分钟
+# 默认限速（每分钟 4 次）下一次约 80 分钟；服务器放开限速后约 10 分钟，超时按慢的留
 TimeoutStartSec=150min
 Nice=10

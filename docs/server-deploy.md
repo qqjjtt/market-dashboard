@@ -5,9 +5,9 @@ GitHub Actions 每次构建都换一台机器、换一个 IP，Tushare 的「每
 ## 整体流程
 
 ```
-服务器（systemd 定时器，工作日 18:00）
+服务器（systemd 定时器，工作日 21:30、10:00）
   └─ deploy/run_build.sh
-       同步 main → 测试 → 保存已收盘行情 → 生成页面（约 80 分钟）→ 体检
+       同步 main → 测试 → 保存已收盘行情 → 生成页面（约 2 分钟）→ 体检
        → 数据存档提交到 main → 页面推到 gh-pages 分支 → 上线核对 → 告警 issue
 GitHub Pages：来源 = gh-pages 分支根目录
 GitHub Actions：build.yml 只留手动触发，服务器出问题时应急用（同样推 gh-pages）
@@ -40,7 +40,7 @@ cd ~/market-dashboard && bash deploy/setup.sh
 
 ## 第一次上线
 
-1. 手动构建一次（约 80 分钟）：
+1. 手动构建一次（约 10 分钟）：
 
    ```bash
    sudo systemctl start --no-block market-dashboard-build

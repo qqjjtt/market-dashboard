@@ -90,7 +90,7 @@ if [ "$DRY_RUN" != 1 ]; then
     commit_push "data: 补齐已收盘的行情存档" || push_failed
 fi
 
-step "生成页面（Tushare 每分钟最多 4 次，约 80 分钟）"
+step "生成页面（Tushare 限速见 TUSHARE_MAX_PER_MIN）"
 rm -rf site
 if [ "$DRY_RUN" = 1 ]; then
     "$PY" build.py --demo --out site/index.html || exit 1
