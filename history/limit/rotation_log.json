@@ -12719,11 +12719,77 @@
 {
 "ts_code": "600719.SH",
 "name": "大连热电",
-"primary_concept": "",
+"primary_concept": "电力",
 "sw_l2": "电力"
 }
 ],
-"concept": [],
+"concept": [
+{
+"name": "电力",
+"up": 1,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600719.SH",
+"name": "大连热电",
+"board": 3
+}
+]
+},
+{
+"name": "芯片",
+"up": 8,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "001212.SZ",
+"name": "中旗新材",
+"board": 2
+}
+]
+},
+{
+"name": "地产链",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600376.SH",
+"name": "首开股份",
+"board": 2
+}
+]
+},
+{
+"name": "汽车类",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000572.SZ",
+"name": "海马汽车",
+"board": 2
+}
+]
+},
+{
+"name": "电源",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002364.SZ",
+"name": "中恒电气",
+"board": 2
+}
+]
+}
+],
 "sw": [
 {
 "name": "电力",
