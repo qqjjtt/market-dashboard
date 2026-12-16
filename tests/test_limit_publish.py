@@ -19,7 +19,7 @@ def _payload(day="20261127", provisional=False, available=True):
         "history": {"daily": [{"available": True, "big": [1] * 50}]},
         "stocks": {"up": [stock], "zha": [], "down": []},
         "sw_matrix": {"L1": [1] * 1000}, "ladder": [1] * 100,
-        "rotation_log": [rec], "trend": {"dates": [day]},
+        "rotation_log": [rec], "board_stats": {"dates": [day]},
     }
 
 
@@ -32,7 +32,7 @@ def test_day_record_trims_and_packs_stocks_by_column():
     row = dict(zip(up["cols"], up["rows"][0]))
     assert row["name"] == "浦发银行" and row["limit_times"] == 2
     page = lp.page_payload(_payload())
-    assert page["rotation_log"][0]["date"] == "20261127" and page["trend"]["dates"] == ["20261127"]
+    assert page["rotation_log"][0]["date"] == "20261127" and page["board_stats"]["dates"] == ["20261127"] and "trend" not in page
 
 
 def test_archive_day_skips_provisional_and_unavailable(tmp_path):

@@ -397,24 +397,6 @@ def test_backfill_saves_enriched_snapshots_and_rotation(tmp_path):
     assert [r["date"] for r in saved["days"]] == DAYS[:2]
 
 
-def test_sector_trend_counts_up_and_multi_per_day_with_gaps(tmp_path):
-    write_calendar(tmp_path, DAYS)
-    members().to_csv(tmp_path / "sw_members.csv", index=False)
-    a = "000001.SZ"
-    write_day(tmp_path, "limit_list", DAYS[0], [limit(DAYS[0], a, 1)])
-    write_day(tmp_path, "limit_list", DAYS[1], [limit(DAYS[1], a, 2)])
-    store = tracker.LimitDataStore(pro=NoAPI(), cache_dir=tmp_path, offline=True)
-    tracker.backfill_history(store, DAYS[0], DAYS[1], prices=False)
-    trend = tracker.build_sector_trend(store, DAYS[:3])
-    row = trend["sw"][0]
-    assert trend["dates"] == DAYS[:3]
-    assert row["up"] == [1, 1, None] and row["multi"] == [0, 1, None]
-    assert row["total_up"] == 2 and row["total_multi"] == 1
-    payload = tracker.build_dashboard_payload(store, DAYS[1], lookback_days=5)
-    assert payload["trend"]["dates"] == [r["date"] for r in payload["rotation_log"]]
-    json.dumps(payload["trend"], allow_nan=False)
-
-
 def test_board_stats_counts_every_limit_up_by_all_concepts_and_sw(tmp_path):
     write_calendar(tmp_path, DAYS)
     members().to_csv(tmp_path / "sw_members.csv", index=False)
@@ -428,12 +410,17 @@ def test_board_stats_counts_every_limit_up_by_all_concepts_and_sw(tmp_path):
     tracker.backfill_history(store, DAYS[0], DAYS[1], prices=False)
     stats = tracker.build_board_stats(store, DAYS[:3])
     assert stats["dates"] == DAYS[:3]
-    day1 = {r[0]: r[1:] for r in stats["concept"][0]}
-    assert day1 == {"算力": [1, 1, 0], "机器人": [1, 0, 0]}
-    assert stats["sw"][0] == [["元件", 1, 0, 0]]        # b 不在申万成分里，不计
-    assert stats["concept"][1] == [] and stats["no_concept"][1] == [1, 0]
-    assert stats["sw"][1] == [["元件", 1, 0, 1]]          # 第 2 天二板，算连板
-    assert stats["concept"][2] is None and stats["sw"][2] is None
+
+    def day(axis, i):
+        rows = stats[axis][i]
+        return None if rows is None else {stats["names"][axis][r[0]]: r[1:] for r in rows}
+
+    assert day("concept", 0) == {"算力": [1, 1, 0], "机器人": [1, 0, 0]}
+    assert day("sw", 0) == {"元件": [1, 0, 0]}            # b 不在申万成分里，不计
+    assert day("concept", 1) == {} and stats["no_concept"][1] == [1, 0]
+    assert day("sw", 1) == {"元件": [1, 0, 1]}            # 第 2 天二板，算连板
+    assert day("concept", 2) is None and day("sw", 2) is None
     payload = tracker.build_dashboard_payload(store, DAYS[1], lookback_days=5)
-    assert payload["board_stats"]["dates"] == [r["date"] for r in payload["rotation_log"]][-tracker.BOARD_STATS_DAYS:]
+    assert payload["board_stats"]["dates"] == [r["date"] for r in payload["rotation_log"]]
+    assert "trend" not in payload
     json.dumps(payload["board_stats"], allow_nan=False)

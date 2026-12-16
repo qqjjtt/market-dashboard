@@ -1427,60 +1427,6 @@ def backfill_history(store: LimitDataStore, start: str, end: str | None = None, 
     return {"start": days[0], "end": days[-1], "days": len(days), "saved": len(done), "missing": missing}
 
 
-TREND_TOP = 8
-
-
-def build_sector_trend(store: LimitDataStore, dates: list[str], snapshots: dict | None = None) -> dict:
-    """每个交易日各板块的涨停家数和连板家数，供长期走势图使用。
-
-    优先用内存里的当日明细，其余读 stocks/ 存档；两者都没有的日子记为缺失（None）。
-    每种分组挑总连板家数（并列看涨停家数）最多的前 TREND_TOP 个板块。
-    """
-    snapshots = snapshots or {}
-    daily = []
-    for d in dates:
-        snap = snapshots.get(d)
-        if snap is not None:
-            rows = [(s.get("primary_concept"), s.get("sw_l2"), s.get("limit_times")) for s in snap[0]]
-        else:
-            try:
-                df = pd.read_csv(store.cache_dir / SNAPSHOT_DIR / f"{d}.csv", dtype={"trade_date": str})
-                df = df[df["limit"].astype(str).str.upper().eq("U")]
-                rows = list(zip(df["primary_concept"], df["sw_l2"], pd.to_numeric(df["limit_times"], errors="coerce")))
-            except (OSError, ValueError, KeyError, pd.errors.ParserError):
-                daily.append(None)
-                continue
-        counts = {"concept": {}, "sw": {}}
-        for concept, sw, h in rows:
-            for axis, name in (("concept", concept), ("sw", sw)):
-                if not isinstance(name, str) or not name or name == "未分类":
-                    continue
-                c = counts[axis].setdefault(name, [0, 0])
-                c[0] += 1
-                if isinstance(h, (int, float)) and not math.isnan(h) and h >= 2:
-                    c[1] += 1
-        daily.append(counts)
-
-    out = {"dates": dates, "dates_md": [_date_md(d) for d in dates]}
-    for axis in ("concept", "sw"):
-        totals: dict[str, list[int]] = {}
-        for day in daily:
-            for name, (up, multi) in (day or {}).get(axis, {}).items():
-                t = totals.setdefault(name, [0, 0])
-                t[0] += up
-                t[1] += multi
-        names = sorted(totals, key=lambda n: (-totals[n][1], -totals[n][0], n))[:TREND_TOP]
-        out[axis] = [{
-            "name": n, "total_up": totals[n][0], "total_multi": totals[n][1],
-            "up": [None if day is None else day[axis].get(n, [0, 0])[0] for day in daily],
-            "multi": [None if day is None else day[axis].get(n, [0, 0])[1] for day in daily],
-        } for n in names]
-    return out
-
-
-BOARD_STATS_DAYS = 20
-
-
 def _day_board_rows(store: LimitDataStore, day: str, snapshots: dict) -> list[tuple] | None:
     """某个交易日的涨停、炸板股：(limit, concepts, sw_l2, 连板高度)。优先用内存里的明细，其余读 stocks/ 存档；都没有返回 None。"""
     snap = snapshots.get(day)
@@ -1498,12 +1444,14 @@ def _day_board_rows(store: LimitDataStore, day: str, snapshots: dict) -> list[tu
 
 
 def build_board_stats(store: LimitDataStore, dates: list[str], snapshots: dict | None = None) -> dict:
-    """最近 BOARD_STATS_DAYS 个交易日，每个题材、申万二级每天的涨停和炸板家数（首板也算），供「近几日上板题材」使用。
+    """轮动记录覆盖的每个交易日，每个题材、申万二级当天的涨停、炸板、连板家数（首板也算），供「板块走势」折线图和明细表使用。
 
-    按天存 [名称, 涨停, 炸板, 连板（2 板及以上）]，只列当天上过板的；缺数据的日子为 None。题材按开盘啦给的全部题材计，一只股票可以算进几个题材。
+    名称存一次（names），每天存 [名称序号, 涨停, 炸板, 连板（2 板及以上）]，只列当天上过板的；缺数据的日子为 None。
+    题材按开盘啦给的全部题材计，一只股票可以算进几个题材。no_concept 是当天没有题材的 [涨停, 炸板] 家数。
     """
     snapshots = snapshots or {}
-    dates = list(dates)[-BOARD_STATS_DAYS:]
+    dates = list(dates)
+    names = {"concept": {}, "sw": {}}
     out = {"dates": dates, "dates_md": [_date_md(d) for d in dates], "concept": [], "sw": [], "no_concept": []}
     for d in dates:
         rows = _day_board_rows(store, d, snapshots)
@@ -1518,15 +1466,18 @@ def build_board_stats(store: LimitDataStore, dates: list[str], snapshots: dict |
             multi = lim == "U" and isinstance(height, (int, float)) and height >= 2
             if not concepts:
                 missing[i] += 1
-            names = {"concept": concepts, "sw": [sw] if isinstance(sw, str) and sw and sw != "未分类" else []}
-            for axis, values in names.items():
-                for name in dict.fromkeys(values):
+            values = {"concept": concepts, "sw": [sw] if isinstance(sw, str) and sw and sw != "未分类" else []}
+            for axis, vals in values.items():
+                for name in dict.fromkeys(vals):
                     c = counts[axis].setdefault(name, [0, 0, 0])
                     c[i] += 1
                     c[2] += multi
         for axis in ("concept", "sw"):
-            out[axis].append(sorted(([n, u, z, m] for n, (u, z, m) in counts[axis].items()), key=lambda r: (-r[1], -r[2], r[0])))
+            ids = names[axis]
+            ranked = sorted(counts[axis].items(), key=lambda kv: (-kv[1][0], -kv[1][1], kv[0]))
+            out[axis].append([[ids.setdefault(n, len(ids)), u, z, m] for n, (u, z, m) in ranked])
         out["no_concept"].append(missing)
+    out["names"] = {axis: list(ids) for axis, ids in names.items()}
     return out
 
 
@@ -1695,7 +1646,6 @@ def build_dashboard_payload(
     concepts, cross = build_concept_ranking_and_cross(up, zha)
     history = build_multi_day_history(store, hist_days, sw_members, snapshots=snapshots, previous_day=prior_to_window)
     rotation_log = update_rotation_log(store, snapshots, hist_days)
-    trend = build_sector_trend(store, [r["date"] for r in rotation_log], snapshots)
     board_stats = build_board_stats(store, [r["date"] for r in rotation_log], snapshots)
     summary, leaders = _daily_board_summary(up, zha, down, available=available)
     for height in ("b1", "b2", "b3", "b4p"):
@@ -1758,6 +1708,6 @@ def build_dashboard_payload(
         },
         "overview": overview, "diagnosis": diagnosis, "promotion": promo, "ladder": ladder,
         "sw_matrix": sw_matrix, "concepts": concepts, "cross_matrix": cross,
-        "stocks": {"up": up, "zha": zha, "down": down}, "history": history, "rotation_log": rotation_log, "trend": trend,
+        "stocks": {"up": up, "zha": zha, "down": down}, "history": history, "rotation_log": rotation_log,
         "board_stats": board_stats,
     }
