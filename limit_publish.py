@@ -49,8 +49,9 @@ def day_record(payload: dict) -> dict:
 
 
 def page_payload(payload: dict) -> dict:
-    """嵌进 limit.html 的数据：当天的回放数据，加上全程的轮动记录和板块走势。"""
-    return {**day_record(payload), "rotation_log": payload.get("rotation_log") or [], "trend": payload.get("trend") or {}}
+    """嵌进 limit.html 的数据：当天的回放数据，加上全程的轮动记录、板块走势和近 20 日上板统计。"""
+    return {**day_record(payload), "rotation_log": payload.get("rotation_log") or [], "trend": payload.get("trend") or {},
+            "board_stats": payload.get("board_stats") or {}}
 
 
 def seed_cache(archive: Path, cache: Path) -> None:
