@@ -12857,6 +12857,90 @@
 ]
 }
 ]
+},
+{
+"v": 1,
+"date": "20261216",
+"date_fmt": "2026-12-16",
+"date_md": "12/16",
+"up_count": 32,
+"multi_count": 5,
+"max_board": 3,
+"leaders": [
+{
+"ts_code": "600376.SH",
+"name": "首开股份",
+"primary_concept": "",
+"sw_l2": "房地产开发"
+}
+],
+"concept": [],
+"sw": [
+{
+"name": "房地产开发",
+"up": 2,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600376.SH",
+"name": "首开股份",
+"board": 3
+},
+{
+"ts_code": "002133.SZ",
+"name": "广宇集团",
+"board": 2
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603926.SH",
+"name": "铁流股份",
+"board": 2
+}
+]
+},
+{
+"name": "电机",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "003021.SZ",
+"name": "兆威机电",
+"board": 2
+}
+]
+},
+{
+"name": "半导体",
+"up": 1,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "600877.SH",
+"name": "电科芯片",
+"board": 2
+}
+]
+},
+{
+"name": "环境治理",
+"up": 2,
+"multi": 0,
+"max": 1,
+"stocks": []
+}
+]
 }
 ]
 }
