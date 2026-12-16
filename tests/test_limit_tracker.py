@@ -429,9 +429,10 @@ def test_board_stats_counts_every_limit_up_by_all_concepts_and_sw(tmp_path):
     stats = tracker.build_board_stats(store, DAYS[:3])
     assert stats["dates"] == DAYS[:3]
     day1 = {r[0]: r[1:] for r in stats["concept"][0]}
-    assert day1 == {"算力": [1, 1], "机器人": [1, 0]}
-    assert stats["sw"][0] == [["元件", 1, 0]]        # b 不在申万成分里，不计
+    assert day1 == {"算力": [1, 1, 0], "机器人": [1, 0, 0]}
+    assert stats["sw"][0] == [["元件", 1, 0, 0]]        # b 不在申万成分里，不计
     assert stats["concept"][1] == [] and stats["no_concept"][1] == [1, 0]
+    assert stats["sw"][1] == [["元件", 1, 0, 1]]          # 第 2 天二板，算连板
     assert stats["concept"][2] is None and stats["sw"][2] is None
     payload = tracker.build_dashboard_payload(store, DAYS[1], lookback_days=5)
     assert payload["board_stats"]["dates"] == [r["date"] for r in payload["rotation_log"]][-tracker.BOARD_STATS_DAYS:]
