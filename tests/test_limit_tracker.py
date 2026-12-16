@@ -424,3 +424,25 @@ def test_board_stats_counts_every_limit_up_by_all_concepts_and_sw(tmp_path):
     assert payload["board_stats"]["dates"] == [r["date"] for r in payload["rotation_log"]]
     assert "trend" not in payload
     json.dumps(payload["board_stats"], allow_nan=False)
+
+
+def test_rotation_ranks_all_concepts_by_limit_up_count_and_upgrades_old_log(tmp_path):
+    write_calendar(tmp_path, DAYS)
+    members().to_csv(tmp_path / "sw_members.csv", index=False)
+    a, b = "000001.SZ", "000002.SZ"
+    # a 三板，题材 机器人、算力；b 首板，题材 算力 → 算力 2 家排第一（首板也算），机器人 1 家
+    write_day(tmp_path, "limit_list", DAYS[0], [limit(DAYS[0], a, 3), limit(DAYS[0], b, 1)])
+    write_day(tmp_path, "kpl_u", DAYS[0], [topic(DAYS[0], a), topic(DAYS[0], b, lu_desc="", theme="算力")])
+    store = tracker.LimitDataStore(pro=NoAPI(), cache_dir=tmp_path, offline=True)
+    tracker.backfill_history(store, DAYS[0], DAYS[0], prices=False)
+    # 模拟旧版本记录：重算后应换成新口径
+    (tmp_path / tracker.ROTATION_LOG).write_text(json.dumps({"days": [{"v": 1, "date": DAYS[0]}, {"v": 1, "date": DAYS[1]}]}),
+                                                 encoding="utf-8")
+    log = tracker.update_rotation_log(store, {}, [])
+    assert [r["date"] for r in log] == [DAYS[0]]                 # DAYS[1] 没有明细，丢掉
+    rec = log[0]
+    assert rec["v"] == tracker.ROTATION_VERSION
+    assert [(g["name"], g["up"], g["multi"], g["max"]) for g in rec["concept"]] == [("算力", 2, 1, 3), ("机器人", 1, 1, 3)]
+    assert [s["board"] for s in rec["concept"][0]["stocks"]] == [3, 1]
+    saved = json.loads((tmp_path / tracker.ROTATION_LOG).read_text(encoding="utf-8"))
+    assert [r["v"] for r in saved["days"]] == [tracker.ROTATION_VERSION]

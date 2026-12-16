@@ -1321,30 +1321,32 @@ def build_multi_day_history(
 
 
 ROTATION_LOG = "rotation_log.json"
-ROTATION_VERSION = 1
+ROTATION_VERSION = 2   # 2：题材按开盘啦全部题材计、按涨停家数排名；旧版本记录从 stocks/ 明细重算
 ROTATION_TOP = 5
 
 
 def summarize_rotation_day(day: str, up: list[dict]) -> dict:
-    """一个交易日的连板轮动摘要：按最高板、连板家数、涨停家数给题材和申万二级排名。"""
-    def ranked(key):
+    """一个交易日的涨停轮动摘要：按涨停家数、连板家数、最高板给题材和申万二级排名（首板也算）。
+
+    题材按开盘啦给的全部题材计，一只股票可以算进几个题材。
+    """
+    def ranked(names_of):
         groups: dict[str, dict] = {}
         for s in up:
-            name = s.get(key)
-            if not name or name == "未分类":
-                continue
-            g = groups.setdefault(name, {"name": name, "up": 0, "multi": 0, "max": 0, "lb": []})
-            h = s.get("limit_times")
-            g["up"] += 1
-            if isinstance(h, int):
-                g["max"] = max(g["max"], h)
-                if h >= 2:
-                    g["multi"] += 1
-                    g["lb"].append(s)
-        rows = sorted(groups.values(), key=lambda g: (-g["max"], -g["multi"], -g["up"], g["name"]))[:ROTATION_TOP]
+            for name in dict.fromkeys(names_of(s)):
+                if not name or name == "未分类":
+                    continue
+                g = groups.setdefault(name, {"name": name, "up": 0, "multi": 0, "max": 0, "members": []})
+                h = s.get("limit_times")
+                g["up"] += 1
+                g["members"].append(s)
+                if isinstance(h, int):
+                    g["max"] = max(g["max"], h)
+                    g["multi"] += h >= 2
+        rows = sorted(groups.values(), key=lambda g: (-g["up"], -g["multi"], -g["max"], g["name"]))[:ROTATION_TOP]
         for g in rows:
-            lb = sorted(g.pop("lb"), key=lambda s: (-s["limit_times"], -(s.get("fd_yi") or 0)))
-            g["stocks"] = [{"ts_code": s["ts_code"], "name": s["name"], "board": s["limit_times"]} for s in lb[:4]]
+            members = sorted(g.pop("members"), key=lambda s: (-(s.get("limit_times") or 0), -(s.get("fd_yi") or 0)))
+            g["stocks"] = [{"ts_code": s["ts_code"], "name": s["name"], "board": s.get("limit_times")} for s in members[:4]]
         return rows
 
     boards = [s["limit_times"] for s in up if isinstance(s.get("limit_times"), int)]
@@ -1354,7 +1356,7 @@ def summarize_rotation_day(day: str, up: list[dict]) -> dict:
         "up_count": len(up), "multi_count": sum(b >= 2 for b in boards), "max_board": top or None,
         "leaders": [{"ts_code": s["ts_code"], "name": s["name"], "primary_concept": s.get("primary_concept"),
                      "sw_l2": s.get("sw_l2")} for s in up if top and s.get("limit_times") == top][:3],
-        "concept": ranked("primary_concept"), "sw": ranked("sw_l2"),
+        "concept": ranked(lambda s: s.get("concepts") or []), "sw": ranked(lambda s: [s.get("sw_l2")]),
     }
 
 
@@ -1481,6 +1483,28 @@ def build_board_stats(store: LimitDataStore, dates: list[str], snapshots: dict |
     return out
 
 
+def _snapshot_up(store: LimitDataStore, day: str) -> list[dict] | None:
+    """从 stocks/ 存档读回某天的涨停股（轮动摘要需要的字段）；没有存档返回 None。"""
+    try:
+        df = pd.read_csv(store.cache_dir / SNAPSHOT_DIR / f"{day}.csv", dtype=str, keep_default_na=False)
+        df = df[df["limit"].str.upper().eq("U")]
+    except (OSError, ValueError, KeyError, pd.errors.ParserError):
+        return None
+    return [{"ts_code": r["ts_code"], "name": r["name"], "limit_times": _integer(r.get("limit_times"), minimum=1),
+             "fd_yi": _num(r.get("fd_yi")), "sw_l2": r.get("sw_l2"), "primary_concept": r.get("primary_concept"),
+             "concepts": [c for c in str(r.get("concepts") or "").split("、") if c]} for r in df.to_dict("records")]
+
+
+def _stale_rotation_days(store: LimitDataStore) -> list[str]:
+    """记录里有、但还是旧版本格式的交易日。"""
+    try:
+        saved = json.loads((store.cache_dir / ROTATION_LOG).read_text(encoding="utf-8"))
+        return sorted({r["date"] for r in saved.get("days", []) if isinstance(r, dict) and r.get("date")
+                       and r.get("v") != ROTATION_VERSION})
+    except (OSError, ValueError, KeyError, AttributeError, TypeError):
+        return []
+
+
 def update_rotation_log(store: LimitDataStore, snapshots: dict, days: list[str]) -> list[dict]:
     """把已定稿交易日的轮动摘要追加进本地记录，返回全部记录（按日期升序）。
 
@@ -1489,6 +1513,15 @@ def update_rotation_log(store: LimitDataStore, snapshots: dict, days: list[str])
     path = store.cache_dir / ROTATION_LOG
     records = _read_rotation_log(store)
     merged, changed = dict(records), False
+    # 旧版本记录：用存档的逐日明细按新口径重算，重算不了的（没有明细）丢掉
+    for d in _stale_rotation_days(store):
+        if d in records:
+            continue
+        snap = snapshots.get(d)
+        up = snap[0] if snap is not None else _snapshot_up(store, d)
+        changed = True
+        if up is not None:
+            records[d] = merged[d] = summarize_rotation_day(d, up)
     for d in days:
         snap = snapshots.get(d)
         if snap is None:
