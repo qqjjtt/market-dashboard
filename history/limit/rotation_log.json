@@ -20614,6 +20614,156 @@
 ]
 }
 ]
+},
+{
+"v": 2,
+"date": "20261217",
+"date_fmt": "2026-12-17",
+"date_md": "12/17",
+"up_count": 48,
+"multi_count": 8,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "600376.SH",
+"name": "首开股份",
+"primary_concept": "",
+"sw_l2": "房地产开发"
+}
+],
+"concept": [],
+"sw": [
+{
+"name": "通信设备",
+"up": 5,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000586.SZ",
+"name": "汇源通信",
+"board": 2
+},
+{
+"ts_code": "002881.SZ",
+"name": "美格智能",
+"board": 1
+},
+{
+"ts_code": "002583.SZ",
+"name": "海能达",
+"board": 1
+},
+{
+"ts_code": "300638.SZ",
+"name": "广和通",
+"board": 1
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 5,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "000678.SZ",
+"name": "襄阳轴承",
+"board": 1
+},
+{
+"ts_code": "603009.SH",
+"name": "北特科技",
+"board": 1
+},
+{
+"ts_code": "603758.SH",
+"name": "秦安股份",
+"board": 1
+},
+{
+"ts_code": "603266.SH",
+"name": "天龙股份",
+"board": 1
+}
+]
+},
+{
+"name": "消费电子",
+"up": 4,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002045.SZ",
+"name": "国光电器",
+"board": 2
+},
+{
+"ts_code": "002888.SZ",
+"name": "惠威科技",
+"board": 1
+},
+{
+"ts_code": "002660.SZ",
+"name": "茂硕电源",
+"board": 1
+},
+{
+"ts_code": "920876.BJ",
+"name": "慧为智能",
+"board": 1
+}
+]
+},
+{
+"name": "电网设备",
+"up": 3,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "001382.SZ",
+"name": "新亚电缆",
+"board": 1
+},
+{
+"ts_code": "600468.SH",
+"name": "百利电气",
+"board": 1
+},
+{
+"ts_code": "001208.SZ",
+"name": "华菱线缆",
+"board": 1
+}
+]
+},
+{
+"name": "计算机设备",
+"up": 3,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "002268.SZ",
+"name": "电科网安",
+"board": 1
+},
+{
+"ts_code": "001229.SZ",
+"name": "魅视科技",
+"board": 1
+},
+{
+"ts_code": "002197.SZ",
+"name": "证通电子",
+"board": 1
+}
+]
+}
+]
 }
 ]
 }
