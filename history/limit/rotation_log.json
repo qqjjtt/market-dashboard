@@ -20627,11 +20627,152 @@
 {
 "ts_code": "600376.SH",
 "name": "首开股份",
-"primary_concept": "",
+"primary_concept": "地产链",
 "sw_l2": "房地产开发"
 }
 ],
-"concept": [],
+"concept": [
+{
+"name": "机器人概念",
+"up": 12,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603728.SH",
+"name": "鸣志电器",
+"board": 2
+},
+{
+"ts_code": "000678.SZ",
+"name": "襄阳轴承",
+"board": 1
+},
+{
+"ts_code": "301210.SZ",
+"name": "金杨精密",
+"board": 1
+},
+{
+"ts_code": "603009.SH",
+"name": "北特科技",
+"board": 1
+}
+]
+},
+{
+"name": "数字经济",
+"up": 8,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002467.SZ",
+"name": "二六三",
+"board": 2
+},
+{
+"ts_code": "002268.SZ",
+"name": "电科网安",
+"board": 1
+},
+{
+"ts_code": "002368.SZ",
+"name": "太极股份",
+"board": 1
+},
+{
+"ts_code": "002583.SZ",
+"name": "海能达",
+"board": 1
+}
+]
+},
+{
+"name": "AI应用",
+"up": 7,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002467.SZ",
+"name": "二六三",
+"board": 2
+},
+{
+"ts_code": "002268.SZ",
+"name": "电科网安",
+"board": 1
+},
+{
+"ts_code": "600201.SH",
+"name": "生物股份",
+"board": 1
+},
+{
+"ts_code": "600850.SH",
+"name": "电科数字",
+"board": 1
+}
+]
+},
+{
+"name": "端侧AI",
+"up": 6,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002045.SZ",
+"name": "国光电器",
+"board": 2
+},
+{
+"ts_code": "002969.SZ",
+"name": "嘉美包装",
+"board": 1
+},
+{
+"ts_code": "002881.SZ",
+"name": "美格智能",
+"board": 1
+},
+{
+"ts_code": "002888.SZ",
+"name": "惠威科技",
+"board": 1
+}
+]
+},
+{
+"name": "算力",
+"up": 5,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "300608.SZ",
+"name": "思特奇",
+"board": 2
+},
+{
+"ts_code": "600850.SH",
+"name": "电科数字",
+"board": 1
+},
+{
+"ts_code": "600654.SH",
+"name": "中安科",
+"board": 1
+},
+{
+"ts_code": "001229.SZ",
+"name": "魅视科技",
+"board": 1
+}
+]
+}
+],
 "sw": [
 {
 "name": "通信设备",
