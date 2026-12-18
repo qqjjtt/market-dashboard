@@ -2650,7 +2650,7 @@
 "period": null,
 "major": false,
 "value": null,
-"pre": null,
+"pre": "181K",
 "fore": null
 },
 {
@@ -2675,6 +2675,30 @@
 "major": false,
 "value": null,
 "pre": "49.7",
+"fore": null
+},
+{
+"date": "20270108",
+"time": "21:30",
+"region": "us",
+"item": "us_nfp",
+"label": "非农就业人数 · 十二月",
+"period": "十二月",
+"major": true,
+"value": null,
+"pre": "-6K",
+"fore": null
+},
+{
+"date": "20270108",
+"time": "21:30",
+"region": "us",
+"item": "us_unrate",
+"label": "失业率 · 十二月",
+"period": "十二月",
+"major": false,
+"value": null,
+"pre": "4.0%",
 "fore": null
 },
 {

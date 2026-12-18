@@ -20905,6 +20905,157 @@
 ]
 }
 ]
+},
+{
+"v": 2,
+"date": "20261218",
+"date_fmt": "2026-12-18",
+"date_md": "12/18",
+"up_count": 50,
+"multi_count": 10,
+"max_board": 3,
+"leaders": [
+{
+"ts_code": "002045.SZ",
+"name": "国光电器",
+"primary_concept": "",
+"sw_l2": "消费电子"
+},
+{
+"ts_code": "000586.SZ",
+"name": "汇源通信",
+"primary_concept": "",
+"sw_l2": "通信设备"
+}
+],
+"concept": [],
+"sw": [
+{
+"name": "IT服务",
+"up": 4,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002368.SZ",
+"name": "太极股份",
+"board": 2
+},
+{
+"ts_code": "002642.SZ",
+"name": "荣联科技",
+"board": 1
+},
+{
+"ts_code": "002609.SZ",
+"name": "捷顺科技",
+"board": 1
+},
+{
+"ts_code": "300078.SZ",
+"name": "思创智联",
+"board": 1
+}
+]
+},
+{
+"name": "电力",
+"up": 4,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "600396.SH",
+"name": "华电辽能",
+"board": 1
+},
+{
+"ts_code": "002617.SZ",
+"name": "露笑科技",
+"board": 1
+},
+{
+"ts_code": "600868.SH",
+"name": "梅雁吉祥",
+"board": 1
+},
+{
+"ts_code": "600719.SH",
+"name": "大连热电",
+"board": 1
+}
+]
+},
+{
+"name": "通信设备",
+"up": 3,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000586.SZ",
+"name": "汇源通信",
+"board": 3
+},
+{
+"ts_code": "002583.SZ",
+"name": "海能达",
+"board": 2
+},
+{
+"ts_code": "002017.SZ",
+"name": "东信和平",
+"board": 1
+}
+]
+},
+{
+"name": "化学制药",
+"up": 3,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "000566.SZ",
+"name": "海南海药",
+"board": 1
+},
+{
+"ts_code": "002693.SZ",
+"name": "双成药业",
+"board": 1
+},
+{
+"ts_code": "300086.SZ",
+"name": "康芝药业",
+"board": 1
+}
+]
+},
+{
+"name": "半导体",
+"up": 3,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "002119.SZ",
+"name": "康强电子",
+"board": 1
+},
+{
+"ts_code": "603316.SH",
+"name": "诚邦股份",
+"board": 1
+},
+{
+"ts_code": "603690.SH",
+"name": "至纯科技",
+"board": 1
+}
+]
+}
+]
 }
 ]
 }
