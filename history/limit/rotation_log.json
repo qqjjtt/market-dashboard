@@ -21192,6 +21192,166 @@
 ]
 }
 ]
+},
+{
+"v": 2,
+"date": "20261221",
+"date_fmt": "2026-12-21",
+"date_md": "12/21",
+"up_count": 86,
+"multi_count": 9,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "002045.SZ",
+"name": "国光电器",
+"primary_concept": "",
+"sw_l2": "消费电子"
+}
+],
+"concept": [],
+"sw": [
+{
+"name": "软件开发",
+"up": 11,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "601360.SH",
+"name": "三六零",
+"board": 1
+},
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"board": 1
+},
+{
+"ts_code": "002439.SZ",
+"name": "启明星辰",
+"board": 1
+},
+{
+"ts_code": "603232.SH",
+"name": "格尔软件",
+"board": 1
+}
+]
+},
+{
+"name": "IT服务",
+"up": 9,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002368.SZ",
+"name": "太极股份",
+"board": 3
+},
+{
+"ts_code": "300674.SZ",
+"name": "宇信科技",
+"board": 1
+},
+{
+"ts_code": "600536.SH",
+"name": "中国软件",
+"board": 1
+},
+{
+"ts_code": "600797.SH",
+"name": "浙大网新",
+"board": 1
+}
+]
+},
+{
+"name": "专用设备",
+"up": 6,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "300307.SZ",
+"name": "慈星股份",
+"board": 1
+},
+{
+"ts_code": "002021.SZ",
+"name": "中捷资源",
+"board": 1
+},
+{
+"ts_code": "603956.SH",
+"name": "威派格",
+"board": 1
+},
+{
+"ts_code": "002530.SZ",
+"name": "金财互联",
+"board": 1
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 5,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "603119.SH",
+"name": "浙江荣泰",
+"board": 1
+},
+{
+"ts_code": "300473.SZ",
+"name": "德尔股份",
+"board": 1
+},
+{
+"ts_code": "603293.SH",
+"name": "埃泰克",
+"board": 1
+},
+{
+"ts_code": "001311.SZ",
+"name": "多利科技",
+"board": 1
+}
+]
+},
+{
+"name": "计算机设备",
+"up": 5,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "000066.SZ",
+"name": "中国长城",
+"board": 1
+},
+{
+"ts_code": "002912.SZ",
+"name": "中新赛克",
+"board": 1
+},
+{
+"ts_code": "688489.SH",
+"name": "三未信安",
+"board": 1
+},
+{
+"ts_code": "605118.SH",
+"name": "力鼎光电",
+"board": 1
+}
+]
+}
+]
 }
 ]
 }
