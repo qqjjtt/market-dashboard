@@ -2607,14 +2607,26 @@
 },
 {
 "date": "20261221",
-"time": "09:15",
+"time": "09:00",
 "region": "cn",
 "item": "cn_lpr",
-"label": "LPR",
-"period": null,
+"label": "LPR · 十二月",
+"period": "十二月",
 "major": true,
+"value": "3.50%",
+"pre": "3.50%",
+"fore": "3.50%"
+},
+{
+"date": "20261223",
+"time": "21:30",
+"region": "us",
+"item": "us_claims",
+"label": "初请失业金人数",
+"period": null,
+"major": false,
 "value": null,
-"pre": "3.00%",
+"pre": "181K",
 "fore": null
 },
 {
@@ -2699,6 +2711,42 @@
 "major": false,
 "value": null,
 "pre": "4.0%",
+"fore": null
+},
+{
+"date": "20270109",
+"time": "09:30",
+"region": "cn",
+"item": "cn_cpi_mom",
+"label": "CPI 月率 · 十二月",
+"period": "十二月",
+"major": false,
+"value": null,
+"pre": "-0.2%",
+"fore": null
+},
+{
+"date": "20270109",
+"time": "09:30",
+"region": "cn",
+"item": "cn_cpi_yoy",
+"label": "CPI 年率 · 十二月",
+"period": "十二月",
+"major": true,
+"value": null,
+"pre": "0.6%",
+"fore": null
+},
+{
+"date": "20270109",
+"time": "09:30",
+"region": "cn",
+"item": "cn_ppi_yoy",
+"label": "PPI 年率 · 十二月",
+"period": "十二月",
+"major": true,
+"value": null,
+"pre": "5.3%",
 "fore": null
 },
 {
