@@ -21493,6 +21493,131 @@
 ]
 }
 ]
+},
+{
+"v": 2,
+"date": "20261222",
+"date_fmt": "2026-12-22",
+"date_md": "12/22",
+"up_count": 32,
+"multi_count": 12,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "000573.SZ",
+"name": "粤宏远Ａ",
+"primary_concept": "",
+"sw_l2": "房地产开发"
+}
+],
+"concept": [],
+"sw": [
+{
+"name": "汽车零部件",
+"up": 6,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603293.SH",
+"name": "埃泰克",
+"board": 2
+},
+{
+"ts_code": "002406.SZ",
+"name": "远东传动",
+"board": 1
+},
+{
+"ts_code": "603178.SH",
+"name": "圣龙股份",
+"board": 1
+},
+{
+"ts_code": "002101.SZ",
+"name": "广东鸿图",
+"board": 1
+}
+]
+},
+{
+"name": "农化制品",
+"up": 3,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000525.SZ",
+"name": "红太阳",
+"board": 2
+},
+{
+"ts_code": "603360.SH",
+"name": "百傲化学",
+"board": 2
+},
+{
+"ts_code": "603395.SH",
+"name": "红四方",
+"board": 1
+}
+]
+},
+{
+"name": "房地产开发",
+"up": 2,
+"multi": 2,
+"max": 4,
+"stocks": [
+{
+"ts_code": "000573.SZ",
+"name": "粤宏远Ａ",
+"board": 4
+},
+{
+"ts_code": "000736.SZ",
+"name": "中交发展",
+"board": 2
+}
+]
+},
+{
+"name": "休闲食品",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603777.SH",
+"name": "来伊份",
+"board": 2
+},
+{
+"ts_code": "603719.SH",
+"name": "良品铺子",
+"board": 1
+}
+]
+},
+{
+"name": "调味发酵品",
+"up": 2,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "603696.SH",
+"name": "安记食品",
+"board": 1
+},
+{
+"ts_code": "603755.SH",
+"name": "日辰股份",
+"board": 1
+}
+]
+}
+]
 }
 ]
 }
