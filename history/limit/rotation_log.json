@@ -21205,11 +21205,152 @@
 {
 "ts_code": "002045.SZ",
 "name": "国光电器",
-"primary_concept": "",
+"primary_concept": "端侧AI",
 "sw_l2": "消费电子"
 }
 ],
-"concept": [],
+"concept": [
+{
+"name": "AI应用",
+"up": 27,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002724.SZ",
+"name": "海洋王",
+"board": 3
+},
+{
+"ts_code": "601360.SH",
+"name": "三六零",
+"board": 1
+},
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"board": 1
+},
+{
+"ts_code": "002439.SZ",
+"name": "启明星辰",
+"board": 1
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 21,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "000573.SZ",
+"name": "粤宏远Ａ",
+"board": 3
+},
+{
+"ts_code": "603360.SH",
+"name": "百傲化学",
+"board": 2
+},
+{
+"ts_code": "603955.SH",
+"name": "灵动股份",
+"board": 1
+},
+{
+"ts_code": "603119.SH",
+"name": "浙江荣泰",
+"board": 1
+}
+]
+},
+{
+"name": "数字经济",
+"up": 17,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002583.SZ",
+"name": "海能达",
+"board": 3
+},
+{
+"ts_code": "002368.SZ",
+"name": "太极股份",
+"board": 3
+},
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"board": 1
+},
+{
+"ts_code": "300674.SZ",
+"name": "宇信科技",
+"board": 1
+}
+]
+},
+{
+"name": "量子科技",
+"up": 12,
+"multi": 1,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002583.SZ",
+"name": "海能达",
+"board": 3
+},
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"board": 1
+},
+{
+"ts_code": "300674.SZ",
+"name": "宇信科技",
+"board": 1
+},
+{
+"ts_code": "603232.SH",
+"name": "格尔软件",
+"board": 1
+}
+]
+},
+{
+"name": "AI安全",
+"up": 7,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "601360.SH",
+"name": "三六零",
+"board": 1
+},
+{
+"ts_code": "002439.SZ",
+"name": "启明星辰",
+"board": 1
+},
+{
+"ts_code": "300229.SZ",
+"name": "拓尔思",
+"board": 1
+},
+{
+"ts_code": "002912.SZ",
+"name": "中新赛克",
+"board": 1
+}
+]
+}
+],
 "sw": [
 {
 "name": "软件开发",
