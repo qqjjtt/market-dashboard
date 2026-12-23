@@ -2297,18 +2297,6 @@
 "date": "20261125",
 "time": "21:30",
 "region": "us",
-"item": "us_gdp",
-"label": "实际 GDP 年化季率 · 第三季度",
-"period": "第三季度",
-"major": false,
-"value": "4.3%",
-"pre": "2.2%",
-"fore": "3.4%"
-},
-{
-"date": "20261125",
-"time": "21:30",
-"region": "us",
 "item": "us_pce_yoy",
 "label": "PCE 年率 · 十月",
 "period": "十月",
@@ -2625,7 +2613,7 @@
 "label": "初请失业金人数",
 "period": null,
 "major": false,
-"value": null,
+"value": "181K",
 "pre": "181K",
 "fore": null
 },
@@ -2637,9 +2625,21 @@
 "label": "核心 PCE 月率 · 十一月",
 "period": "十一月",
 "major": false,
-"value": null,
+"value": "0.2%",
 "pre": "0.3%",
 "fore": null
+},
+{
+"date": "20261223",
+"time": "21:30",
+"region": "us",
+"item": "us_gdp",
+"label": "实际 GDP 年化季率 · 第三季度",
+"period": "第三季度",
+"major": false,
+"value": "4.3%",
+"pre": "4.3%",
+"fore": "4.3%"
 },
 {
 "date": "20261223",
@@ -2649,8 +2649,8 @@
 "label": "PCE 年率 · 十一月",
 "period": "十一月",
 "major": false,
-"value": null,
-"pre": "3.8%",
+"value": "3.8%",
+"pre": "3.9%",
 "fore": null
 },
 {
@@ -2747,6 +2747,54 @@
 "major": true,
 "value": null,
 "pre": "5.3%",
+"fore": null
+},
+{
+"date": "20270113",
+"time": "21:30",
+"region": "us",
+"item": "us_core_cpi_mom",
+"label": "核心 CPI 月率 · 十二月",
+"period": "十二月",
+"major": false,
+"value": null,
+"pre": "0.2%",
+"fore": null
+},
+{
+"date": "20270113",
+"time": "21:30",
+"region": "us",
+"item": "us_core_cpi_yoy",
+"label": "核心 CPI 年率 · 十二月",
+"period": "十二月",
+"major": false,
+"value": null,
+"pre": "2.9%",
+"fore": null
+},
+{
+"date": "20270113",
+"time": "21:30",
+"region": "us",
+"item": "us_cpi_mom",
+"label": "CPI 月率 · 十二月",
+"period": "十二月",
+"major": false,
+"value": null,
+"pre": "-0.1%",
+"fore": null
+},
+{
+"date": "20270113",
+"time": "21:30",
+"region": "us",
+"item": "us_cpi_yoy",
+"label": "CPI 年率 · 十二月",
+"period": "十二月",
+"major": true,
+"value": null,
+"pre": "3.7%",
 "fore": null
 },
 {
