@@ -21757,11 +21757,137 @@
 {
 "ts_code": "000573.SZ",
 "name": "粤宏远Ａ",
-"primary_concept": "",
+"primary_concept": "机器人概念",
 "sw_l2": "房地产开发"
 }
 ],
-"concept": [],
+"concept": [
+{
+"name": "芯片",
+"up": 7,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002918.SZ",
+"name": "蒙娜丽莎",
+"board": 2
+},
+{
+"ts_code": "003043.SZ",
+"name": "华亚智能",
+"board": 1
+},
+{
+"ts_code": "002584.SZ",
+"name": "西陇科学",
+"board": 1
+},
+{
+"ts_code": "603335.SH",
+"name": "迪生力",
+"board": 1
+}
+]
+},
+{
+"name": "农业",
+"up": 4,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "002086.SZ",
+"name": "东方海洋",
+"board": 1
+},
+{
+"ts_code": "600467.SH",
+"name": "好当家",
+"board": 1
+},
+{
+"ts_code": "001278.SZ",
+"name": "一彬科技",
+"board": 1
+},
+{
+"ts_code": "002696.SZ",
+"name": "百洋股份",
+"board": 1
+}
+]
+},
+{
+"name": "地产链",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002918.SZ",
+"name": "蒙娜丽莎",
+"board": 2
+},
+{
+"ts_code": "603221.SH",
+"name": "爱丽家居",
+"board": 1
+},
+{
+"ts_code": "003012.SZ",
+"name": "东鹏控股",
+"board": 1
+}
+]
+},
+{
+"name": "并购重组",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "000795.SZ",
+"name": "英洛华",
+"board": 2
+},
+{
+"ts_code": "003039.SZ",
+"name": "顺控发展",
+"board": 1
+},
+{
+"ts_code": "002005.SZ",
+"name": "德豪润达",
+"board": 1
+}
+]
+},
+{
+"name": "海峡两岸",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603696.SH",
+"name": "安记食品",
+"board": 2
+},
+{
+"ts_code": "603122.SH",
+"name": "合富中国",
+"board": 1
+},
+{
+"ts_code": "300056.SZ",
+"name": "中创环保",
+"board": 1
+}
+]
+}
+],
 "sw": [
 {
 "name": "汽车零部件",
