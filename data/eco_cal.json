@@ -2798,6 +2798,30 @@
 "fore": null
 },
 {
+"date": "20270114",
+"time": "21:30",
+"region": "us",
+"item": "us_ppi_mom",
+"label": "PPI 月率 · 十二月",
+"period": "十二月",
+"major": false,
+"value": null,
+"pre": "-0.1%",
+"fore": null
+},
+{
+"date": "20270114",
+"time": "21:30",
+"region": "us",
+"item": "us_ppi_yoy",
+"label": "PPI 年率 · 十二月",
+"period": "十二月",
+"major": true,
+"value": null,
+"pre": "5.7%",
+"fore": null
+},
+{
 "date": "20270128",
 "time": "02:00",
 "region": "us",
