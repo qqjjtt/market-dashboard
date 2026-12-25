@@ -2667,6 +2667,18 @@
 },
 {
 "date": "20261231",
+"time": "03:00",
+"region": "us",
+"item": "us_fomc_minutes",
+"label": "FOMC 会议纪要",
+"period": null,
+"major": true,
+"value": null,
+"pre": null,
+"fore": null
+},
+{
+"date": "20261231",
 "time": "09:30",
 "region": "cn",
 "item": "cn_pmi_mfg",
@@ -2687,6 +2699,18 @@
 "major": false,
 "value": null,
 "pre": "49.7",
+"fore": null
+},
+{
+"date": "20261231",
+"time": "21:30",
+"region": "us",
+"item": "us_claims",
+"label": "初请失业金人数",
+"period": null,
+"major": false,
+"value": null,
+"pre": "181K",
 "fore": null
 },
 {
