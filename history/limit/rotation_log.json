@@ -22532,6 +22532,287 @@
 ]
 }
 ]
+},
+{
+"v": 2,
+"date": "20261228",
+"date_fmt": "2026-12-28",
+"date_md": "12/28",
+"up_count": 44,
+"multi_count": 6,
+"max_board": 3,
+"leaders": [
+{
+"ts_code": "002212.SZ",
+"name": "天融信",
+"primary_concept": "数字经济",
+"sw_l2": "软件开发"
+}
+],
+"concept": [
+{
+"name": "数字经济",
+"up": 5,
+"multi": 4,
+"max": 3,
+"stocks": [
+{
+"ts_code": "002212.SZ",
+"name": "天融信",
+"board": 3
+},
+{
+"ts_code": "600120.SH",
+"name": "浙江东方",
+"board": 2
+},
+{
+"ts_code": "002474.SZ",
+"name": "榕基软件",
+"board": 2
+},
+{
+"ts_code": "002235.SZ",
+"name": "安妮股份",
+"board": 2
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 5,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002645.SZ",
+"name": "华宏科技",
+"board": 2
+},
+{
+"ts_code": "000837.SZ",
+"name": "秦川机床",
+"board": 1
+},
+{
+"ts_code": "002520.SZ",
+"name": "日发精机",
+"board": 1
+},
+{
+"ts_code": "605566.SH",
+"name": "福莱蒽特",
+"board": 1
+}
+]
+},
+{
+"name": "光通信",
+"up": 5,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "002491.SZ",
+"name": "通鼎互联",
+"board": 1
+},
+{
+"ts_code": "600105.SH",
+"name": "永鼎股份",
+"board": 1
+},
+{
+"ts_code": "688635.SH",
+"name": "长进光子",
+"board": 1
+},
+{
+"ts_code": "000890.SZ",
+"name": "法尔胜",
+"board": 1
+}
+]
+},
+{
+"name": "核电",
+"up": 5,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "603169.SH",
+"name": "兰石重装",
+"board": 1
+},
+{
+"ts_code": "002255.SZ",
+"name": "海陆重工",
+"board": 1
+},
+{
+"ts_code": "001332.SZ",
+"name": "锡装股份",
+"board": 1
+},
+{
+"ts_code": "002785.SZ",
+"name": "万里石",
+"board": 1
+}
+]
+},
+{
+"name": "光纤概念",
+"up": 4,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "002491.SZ",
+"name": "通鼎互联",
+"board": 1
+},
+{
+"ts_code": "688635.SH",
+"name": "长进光子",
+"board": 1
+},
+{
+"ts_code": "000890.SZ",
+"name": "法尔胜",
+"board": 1
+},
+{
+"ts_code": "002522.SZ",
+"name": "浙江众成",
+"board": 1
+}
+]
+}
+],
+"sw": [
+{
+"name": "专用设备",
+"up": 4,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "603169.SH",
+"name": "兰石重装",
+"board": 1
+},
+{
+"ts_code": "003036.SZ",
+"name": "泰坦股份",
+"board": 1
+},
+{
+"ts_code": "001332.SZ",
+"name": "锡装股份",
+"board": 1
+},
+{
+"ts_code": "301053.SZ",
+"name": "远信工业",
+"board": 1
+}
+]
+},
+{
+"name": "通用设备",
+"up": 4,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "000837.SZ",
+"name": "秦川机床",
+"board": 1
+},
+{
+"ts_code": "002520.SZ",
+"name": "日发精机",
+"board": 1
+},
+{
+"ts_code": "603969.SH",
+"name": "银龙股份",
+"board": 1
+},
+{
+"ts_code": "002633.SZ",
+"name": "申科股份",
+"board": 1
+}
+]
+},
+{
+"name": "电池",
+"up": 3,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "603026.SH",
+"name": "石大胜华",
+"board": 1
+},
+{
+"ts_code": "600241.SH",
+"name": "时代万恒",
+"board": 1
+},
+{
+"ts_code": "000695.SZ",
+"name": "滨海能源",
+"board": 1
+}
+]
+},
+{
+"name": "通信设备",
+"up": 3,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "002491.SZ",
+"name": "通鼎互联",
+"board": 1
+},
+{
+"ts_code": "600105.SH",
+"name": "永鼎股份",
+"board": 1
+},
+{
+"ts_code": "688635.SH",
+"name": "长进光子",
+"board": 1
+}
+]
+},
+{
+"name": "IT服务",
+"up": 2,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002474.SZ",
+"name": "榕基软件",
+"board": 2
+},
+{
+"ts_code": "000555.SZ",
+"name": "神州信息",
+"board": 1
+}
+]
+}
+]
 }
 ]
 }
