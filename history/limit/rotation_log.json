@@ -22813,6 +22813,302 @@
 ]
 }
 ]
+},
+{
+"v": 2,
+"date": "20261229",
+"date_fmt": "2026-12-29",
+"date_md": "12/29",
+"up_count": 60,
+"multi_count": 7,
+"max_board": 4,
+"leaders": [
+{
+"ts_code": "002212.SZ",
+"name": "天融信",
+"primary_concept": "数字经济",
+"sw_l2": "软件开发"
+}
+],
+"concept": [
+{
+"name": "数字经济",
+"up": 23,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002212.SZ",
+"name": "天融信",
+"board": 4
+},
+{
+"ts_code": "002439.SZ",
+"name": "启明星辰",
+"board": 1
+},
+{
+"ts_code": "002583.SZ",
+"name": "海能达",
+"board": 1
+},
+{
+"ts_code": "000066.SZ",
+"name": "中国长城",
+"board": 1
+}
+]
+},
+{
+"name": "机器人概念",
+"up": 13,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002520.SZ",
+"name": "日发精机",
+"board": 2
+},
+{
+"ts_code": "000837.SZ",
+"name": "秦川机床",
+"board": 2
+},
+{
+"ts_code": "603166.SH",
+"name": "福达股份",
+"board": 1
+},
+{
+"ts_code": "002708.SZ",
+"name": "光洋股份",
+"board": 1
+}
+]
+},
+{
+"name": "AI应用",
+"up": 11,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002212.SZ",
+"name": "天融信",
+"board": 4
+},
+{
+"ts_code": "002439.SZ",
+"name": "启明星辰",
+"board": 1
+},
+{
+"ts_code": "002912.SZ",
+"name": "中新赛克",
+"board": 1
+},
+{
+"ts_code": "300996.SZ",
+"name": "普联软件",
+"board": 1
+}
+]
+},
+{
+"name": "网络安全",
+"up": 8,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "000066.SZ",
+"name": "中国长城",
+"board": 1
+},
+{
+"ts_code": "002396.SZ",
+"name": "星网锐捷",
+"board": 1
+},
+{
+"ts_code": "300996.SZ",
+"name": "普联软件",
+"board": 1
+},
+{
+"ts_code": "600271.SH",
+"name": "航天信息",
+"board": 1
+}
+]
+},
+{
+"name": "量子科技",
+"up": 6,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002212.SZ",
+"name": "天融信",
+"board": 4
+},
+{
+"ts_code": "002583.SZ",
+"name": "海能达",
+"board": 1
+},
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"board": 1
+},
+{
+"ts_code": "002935.SZ",
+"name": "天奥电子",
+"board": 1
+}
+]
+}
+],
+"sw": [
+{
+"name": "软件开发",
+"up": 7,
+"multi": 1,
+"max": 4,
+"stocks": [
+{
+"ts_code": "002212.SZ",
+"name": "天融信",
+"board": 4
+},
+{
+"ts_code": "002439.SZ",
+"name": "启明星辰",
+"board": 1
+},
+{
+"ts_code": "300996.SZ",
+"name": "普联软件",
+"board": 1
+},
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"board": 1
+}
+]
+},
+{
+"name": "汽车零部件",
+"up": 6,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "603166.SH",
+"name": "福达股份",
+"board": 1
+},
+{
+"ts_code": "002708.SZ",
+"name": "光洋股份",
+"board": 1
+},
+{
+"ts_code": "002553.SZ",
+"name": "南方精工",
+"board": 1
+},
+{
+"ts_code": "002048.SZ",
+"name": "宁波华翔",
+"board": 1
+}
+]
+},
+{
+"name": "计算机设备",
+"up": 6,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "002912.SZ",
+"name": "中新赛克",
+"board": 1
+},
+{
+"ts_code": "000066.SZ",
+"name": "中国长城",
+"board": 1
+},
+{
+"ts_code": "603496.SH",
+"name": "恒为科技",
+"board": 1
+},
+{
+"ts_code": "002197.SZ",
+"name": "证通电子",
+"board": 1
+}
+]
+},
+{
+"name": "通用设备",
+"up": 4,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002520.SZ",
+"name": "日发精机",
+"board": 2
+},
+{
+"ts_code": "000837.SZ",
+"name": "秦川机床",
+"board": 2
+},
+{
+"ts_code": "002819.SZ",
+"name": "东方中科",
+"board": 1
+},
+{
+"ts_code": "603270.SH",
+"name": "金帝股份",
+"board": 1
+}
+]
+},
+{
+"name": "专用设备",
+"up": 3,
+"multi": 1,
+"max": 2,
+"stocks": [
+{
+"ts_code": "603169.SH",
+"name": "兰石重装",
+"board": 2
+},
+{
+"ts_code": "600444.SH",
+"name": "国机通用",
+"board": 1
+},
+{
+"ts_code": "300521.SZ",
+"name": "爱司凯",
+"board": 1
+}
+]
+}
+]
 }
 ]
 }

@@ -2714,6 +2714,18 @@
 "fore": "189K"
 },
 {
+"date": "20270107",
+"time": "21:30",
+"region": "us",
+"item": "us_claims",
+"label": "初请失业金人数",
+"period": null,
+"major": false,
+"value": null,
+"pre": null,
+"fore": null
+},
+{
 "date": "20270108",
 "time": "21:30",
 "region": "us",
