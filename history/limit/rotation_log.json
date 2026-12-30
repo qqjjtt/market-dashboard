@@ -23109,6 +23109,277 @@
 ]
 }
 ]
+},
+{
+"v": 2,
+"date": "20261230",
+"date_fmt": "2026-12-30",
+"date_md": "12/30",
+"up_count": 41,
+"multi_count": 8,
+"max_board": 3,
+"leaders": [
+{
+"ts_code": "600665.SH",
+"name": "天地源",
+"primary_concept": "地产链",
+"sw_l2": "房地产开发"
+}
+],
+"concept": [
+{
+"name": "数字经济",
+"up": 8,
+"multi": 3,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002912.SZ",
+"name": "中新赛克",
+"board": 2
+},
+{
+"ts_code": "002439.SZ",
+"name": "启明星辰",
+"board": 2
+},
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"board": 2
+},
+{
+"ts_code": "600850.SH",
+"name": "电科数字",
+"board": 1
+}
+]
+},
+{
+"name": "锂电池",
+"up": 8,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "603906.SH",
+"name": "龙蟠科技",
+"board": 1
+},
+{
+"ts_code": "603026.SH",
+"name": "石大胜华",
+"board": 1
+},
+{
+"ts_code": "600241.SH",
+"name": "时代万恒",
+"board": 1
+},
+{
+"ts_code": "603876.SH",
+"name": "鼎胜新材",
+"board": 1
+}
+]
+},
+{
+"name": "AI应用",
+"up": 6,
+"multi": 3,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002912.SZ",
+"name": "中新赛克",
+"board": 2
+},
+{
+"ts_code": "002439.SZ",
+"name": "启明星辰",
+"board": 2
+},
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"board": 2
+},
+{
+"ts_code": "002474.SZ",
+"name": "榕基软件",
+"board": 1
+}
+]
+},
+{
+"name": "地产链",
+"up": 6,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600665.SH",
+"name": "天地源",
+"board": 3
+},
+{
+"ts_code": "000402.SZ",
+"name": "金 融 街",
+"board": 2
+},
+{
+"ts_code": "605318.SH",
+"name": "法狮龙",
+"board": 1
+},
+{
+"ts_code": "600881.SH",
+"name": "亚泰集团",
+"board": 1
+}
+]
+},
+{
+"name": "中字头",
+"up": 6,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "601068.SH",
+"name": "中铝国际",
+"board": 1
+},
+{
+"ts_code": "002116.SZ",
+"name": "中国海诚",
+"board": 1
+},
+{
+"ts_code": "601106.SH",
+"name": "中国一重",
+"board": 1
+},
+{
+"ts_code": "000151.SZ",
+"name": "中成股份",
+"board": 1
+}
+]
+}
+],
+"sw": [
+{
+"name": "电池",
+"up": 7,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "603906.SH",
+"name": "龙蟠科技",
+"board": 1
+},
+{
+"ts_code": "603026.SH",
+"name": "石大胜华",
+"board": 1
+},
+{
+"ts_code": "600241.SH",
+"name": "时代万恒",
+"board": 1
+},
+{
+"ts_code": "301292.SZ",
+"name": "海科新源",
+"board": 1
+}
+]
+},
+{
+"name": "软件开发",
+"up": 3,
+"multi": 2,
+"max": 2,
+"stocks": [
+{
+"ts_code": "002439.SZ",
+"name": "启明星辰",
+"board": 2
+},
+{
+"ts_code": "003029.SZ",
+"name": "吉大正元",
+"board": 2
+},
+{
+"ts_code": "600654.SH",
+"name": "中安科",
+"board": 1
+}
+]
+},
+{
+"name": "小金属",
+"up": 3,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "001257.SZ",
+"name": "盛龙股份",
+"board": 1
+},
+{
+"ts_code": "000688.SZ",
+"name": "国城矿业",
+"board": 1
+},
+{
+"ts_code": "002378.SZ",
+"name": "章源钨业",
+"board": 1
+}
+]
+},
+{
+"name": "房地产开发",
+"up": 2,
+"multi": 2,
+"max": 3,
+"stocks": [
+{
+"ts_code": "600665.SH",
+"name": "天地源",
+"board": 3
+},
+{
+"ts_code": "000402.SZ",
+"name": "金 融 街",
+"board": 2
+}
+]
+},
+{
+"name": "IT服务",
+"up": 2,
+"multi": 0,
+"max": 1,
+"stocks": [
+{
+"ts_code": "600850.SH",
+"name": "电科数字",
+"board": 1
+},
+{
+"ts_code": "002474.SZ",
+"name": "榕基软件",
+"board": 1
+}
+]
+}
+]
 }
 ]
 }
