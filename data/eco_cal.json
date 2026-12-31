@@ -2685,7 +2685,7 @@
 "label": "官方制造业 PMI · 十二月",
 "period": "十二月",
 "major": false,
-"value": null,
+"value": "49.5",
 "pre": "49.4",
 "fore": "49.4"
 },
@@ -2697,7 +2697,7 @@
 "label": "官方非制造业 PMI · 十二月",
 "period": "十二月",
 "major": false,
-"value": null,
+"value": "50.0",
 "pre": "49.7",
 "fore": "49.7"
 },
